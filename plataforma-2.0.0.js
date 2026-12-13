@@ -1,6 +1,6 @@
 /* Capacidades locais do Laudos Juju: substitui o runtime do claude.ai (window.claude.use) por
    db (IndexedDB), sample (ponte local 127.0.0.1:47831) e downloads. Adaptado do 00-plataforma do site Laudos.
-   Fase 1: sem voz, Notion, TASY, PACS, Worker nem login Google. */
+   Fase 1: só armazenamento, ponte local e downloads. */
 (() => {
   "use strict";
   const COLS = ["protocolos", "exemplos", "regras", "casos", "config", "corretor", "abas"];

@@ -2,6 +2,8 @@
    nenhum e-mail fica no código. O app, o banco local e os scripts só são montados/lidos depois de a sessão ser aceita. */
 (() => {
   "use strict";
+  document.getElementById("entradaDemora").remove();   // este arquivo chegou: o aviso de demora não é mais preciso
+  if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
   const K = { sessao: "laudos_juju_sessao", pato: "pato_google_sessao", worker: "laudos_juju_worker", acesso: "laudos_juju_acesso", ignorar: "laudos_juju_ignorar" };
   const PADRAO = "https://pato-auth.artur123452010.workers.dev";   // URL pública do Worker (a mesma do Pato)
   const $ = id => document.getElementById(id);
@@ -43,10 +45,13 @@
   const msg = (t, erro) => { const s = $("entradaMsg"); s.textContent = t || ""; s.className = "status" + (erro ? " err" : ""); };
   const carregar = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.async = false; s.onload = ok; s.onerror = () => no(new Error("Não foi possível carregar " + src)); document.body.append(s); });
   async function montar(){
-    const tpl = $("appTpl");
-    document.body.insertBefore(tpl.content.cloneNode(true), $("protosDefault"));
-    $("entrada").remove(); tpl.remove();
-    await carregar("plataforma.js"); await carregar("app.js");
+    // os arquivos levam a versão no nome: ou vêm todos da mesma, ou o app não abre
+    const tpl = $("appTpl"), entrada = $("entrada"), montado = [...tpl.content.cloneNode(true).childNodes];
+    try{
+      await carregar("plataforma-2.0.0.js");
+      $("protosDefault").before(...montado); entrada.remove();
+      await carregar("app-2.0.0.js"); tpl.remove();
+    }catch(e){ montado.forEach(n => n.remove()); if (!entrada.isConnected) document.body.prepend(entrada); mostrar("offline", "Uma parte do site não chegou. Confira a internet e tente de novo."); }
   }
   async function verificar(s){
     const r = await fetch(s.url + "/laudos-juju/acesso", { headers: { Authorization: "Bearer " + s.sessionToken }, cache: "no-store", signal: AbortSignal.timeout(8000) });

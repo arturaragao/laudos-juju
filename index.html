@@ -1,22 +1,29 @@
 <!doctype html>
-<html lang="pt-BR" data-palette="sonho">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<!-- Só roda script do próprio site, do login do Google e do cdnjs (leitor do protocolo do CAP, com integrity); só fala com o Worker, o Google e este computador (ponte do Gemini). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com/ajax/libs/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://pato-auth.artur123452010.workers.dev https://accounts.google.com/gsi/ http://127.0.0.1:*; frame-src https://accounts.google.com/gsi/; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Laudos Juju</title>
 <meta name="theme-color" content="#FAF5F7">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icones/laudos-juju-192.png">
 <link rel="apple-touch-icon" href="icones/laudos-juju-192.png">
-<link rel="stylesheet" href="app.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="app-2.0.0.css">
+<style>html{background:#faf5f7}html.noite{background:#17131a}#entradaDemora{animation:demora 0s 12s both}@keyframes demora{from{visibility:hidden}to{visibility:visible}}</style>
 </head>
 <body>
 <!-- Tela de entrada: o app (template abaixo), o banco local e os scripts só são montados/lidos depois que a sessão Google é aceita (entrada.js). -->
 <div class="entrada" id="entrada" role="main">
   <div class="entrada-card">
-    <span class="brand"><i aria-hidden="true"></i>Laudos Juju</span>
+    <span class="brand"><img src="icones/laudos-juju-192.png" alt="">Laudos</span>
     <h1>Entrar</h1>
     <p id="entradaTxt">Verificando acesso…</p>
+    <p id="entradaDemora">Não foi possível abrir. Confira a internet e recarregue a página.</p>
     <div id="entradaGoogle"></div>
     <div class="entrada-botoes">
       <button class="btn primary" id="entradaEntrar" type="button" hidden>Entrar com Google</button>
@@ -27,204 +34,201 @@
   </div>
 </div>
 <template id="appTpl">
-<div class="app">  <header class="top">
-    <span class="brand"><i aria-hidden="true"></i>Laudos Juju</span>
-    <div class="abas" id="abas" role="tablist" aria-label="Casos abertos"></div>
-    <button class="icon-btn aba-nova" id="abaNova" type="button" title="Nova aba (Alt+N)" aria-label="Nova aba" aria-keyshortcuts="Alt+N"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-    <span class="spacer"></span>
-    <!-- botões antigos do topo: seguem existindo (a paleta e a coluna de ícones os acionam), mas fora da barra -->
-    <span id="legadoTop" hidden>
-    <button class="btn small" id="capUpBtn" type="button" title="Envie o PDF ou Word do protocolo do CAP: a máscara correspondente é criada ou atualizada">Atualizar máscara pelo PDF do CAP</button>
-    <input type="file" id="capFile" accept=".pdf,.docx,.txt,application/pdf" multiple hidden>
-    <button class="btn small ghost" id="histBtn" type="button">Histórico</button>
-    <button class="btn small ghost" id="tplBtn" type="button">Modelo do laudo</button>
-    <button class="icon-btn gear" id="setBtn" type="button" title="Configurações" aria-label="Configurações"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
-    </span>
-  </header>
-
-  <main class="shell" id="shell">
-    <aside class="col" id="protoPanel" aria-label="Máscaras">
+<div class="app">
+  <div class="side-rail" id="sideRail"><button class="rail-btn" id="railBtn" type="button" aria-label="Mostrar a lista de máscaras" title="Máscaras"></button></div>
+  <main class="grid" id="grid">
+    <section class="col" aria-label="Máscaras" id="examCol">
       <div class="col-head"><span class="label">Máscaras</span><span class="spacer"></span>
-        <button class="btn ghost small" id="editProtos" type="button" title="Editar máscaras (ou dê dois cliques numa máscara)">Editar</button>
-        <button class="icon-btn" id="sideBtn" type="button" title="Esconder a lista de máscaras" aria-label="Esconder a lista de máscaras"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
+        <button class="icon-btn" id="pinBtn" type="button" title="Recolher a lista para o lado" aria-label="Recolher a lista de máscaras"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
       </div>
-      <input class="field search" id="busca" type="search" placeholder="Buscar (ex.: mama, gleason, rim)" autocomplete="off" aria-label="Buscar máscara">
-      <div class="scroll"><div class="plist" id="plist"></div></div>
-    </aside>
-    <div class="splitter v" id="splitSide" role="separator" aria-orientation="vertical" aria-label="Largura da lista de máscaras" tabindex="0" title="Arraste para ajustar · dois cliques para o padrão"></div>
-    <button class="side-rail" id="rail" type="button" aria-label="Mostrar a lista de máscaras" title="Mostrar máscaras"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg><span>Máscaras</span></button>
-    <div class="work" id="work"></div>
-    <nav class="trilho" id="trilho" aria-label="Ferramentas rápidas">
-      <button type="button" class="tr-btn" id="trCopiar" title="Copiar laudo (Ctrl+C no laudo)" aria-label="Copiar laudo" aria-keyshortcuts="Control+C"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg></button>
-      <button type="button" class="tr-btn" id="trFerr" title="Ferramentas e calculadoras (Alt+C)" aria-label="Ferramentas e calculadoras" aria-keyshortcuts="Alt+C"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></button>
-      <button type="button" class="tr-btn" id="trChat" title="Conversar com a IA (Alt+I)" aria-label="Conversar com a IA" aria-keyshortcuts="Alt+I"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg></button>
-      <button type="button" class="tr-btn" id="trHist" title="Histórico de casos (Alt+H)" aria-label="Histórico de casos" aria-keyshortcuts="Alt+H"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></button>
-      <button type="button" class="tr-btn" id="trCorr" title="Corretor: comparar com a versão do preceptor (Alt+R)" aria-label="Corretor" aria-keyshortcuts="Alt+R"><svg viewBox="0 0 24 24"><path d="M4 8h9M4 12h6M4 16h9"/><path d="M15.5 16.5l5-5 1.5 1.5-5 5-2 .5z"/></svg></button>
-      <span class="spacer"></span>
-      <button type="button" class="tr-btn" id="trConfig" title="Configurações (Ctrl+,)" aria-label="Configurações" aria-keyshortcuts="Control+,"><svg viewBox="0 0 24 24"><path d="M5 7h9M18 7h1M5 17h1M10 17h9"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
-    </nav>
-  </main>
+      <div class="exams" id="exams"></div>
+    </section>
+    <div class="splitter v" id="splitSide" role="separator" aria-orientation="vertical" aria-label="Redimensionar a lista de máscaras" tabindex="0" title="Arraste para redimensionar · dois cliques para o padrão"></div>
 
-  <footer class="sb">
-    <span>Microscopia: <b>Alt+S</b></span>
-    <span>Paleta: <b>Ctrl+K</b></span>
-    <span>Ferramentas: <b>Alt+C</b></span>    <span>Preencher: <b>Ctrl+Enter</b></span>
-    <span>Gerar laudo: <b>Ctrl+Shift+Enter</b></span>
-    <span id="claudeState">Claude: conectando…</span>
-    <span id="dbState"></span>
-    <button type="button" class="sync-btn" id="syncState" data-estado="local" aria-label="Sincronia com a nuvem"><span class="sync-dot"></span><span class="sync-txt">Local</span></button>
-    <span class="versao" id="versaoApp">v1.2.0</span>
-    <span class="spacer"></span>
-    <button class="btn ghost small" id="layoutReset" type="button" style="padding:1px 8px">Restaurar layout</button>
-    <button class="btn ghost small" id="themeBtn" type="button" style="padding:1px 8px">Tema</button>
-  </footer>
+    <div class="work stack" id="work">
+    <section class="col" aria-label="Laudo" id="laudoCol">
+      <div class="col-head">
+        <span class="label">Laudo</span>
+        <span class="mask-chip" id="maskChip" role="status" aria-label="Máscara selecionada"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5M6 13h3"/></svg><span id="maskChipTx"></span></span>
+        <span class="spacer"></span>
+        <button class="btn ghost small" id="histBtn" type="button">Histórico</button>
+      </div>
+
+      <div class="pane" id="paneLaudo">
+        <div class="fmt-bar" data-target="laudo" aria-label="Formatação">
+          <select class="fmt-sel" id="fontSel" aria-label="Fonte" title="Fonte do trecho selecionado"></select>
+          <select class="fmt-sel" id="sizeSel" aria-label="Tamanho" title="Tamanho do trecho selecionado"></select>
+          <span class="fmt-sep" aria-hidden="true"></span>
+          <button type="button" data-cmd="bold" title="Negrito (Ctrl+B)"><b>B</b></button>
+          <button type="button" data-cmd="underline" title="Sublinhado (Ctrl+U)"><u>U</u></button>
+          <button type="button" data-cmd="italic" title="Itálico (Ctrl+I)"><i>I</i></button>
+          <span class="fmt-sep" aria-hidden="true"></span>
+          <button type="button" data-cmd="justifyLeft" title="Alinhar à esquerda" aria-label="Alinhar à esquerda"><svg viewBox="0 0 16 16"><path d="M2 3h12M2 6.5h8M2 10h12M2 13.5h8"/></svg></button>
+          <button type="button" data-cmd="justifyCenter" title="Centralizar" aria-label="Centralizar"><svg viewBox="0 0 16 16"><path d="M2 3h12M4 6.5h8M2 10h12M4 13.5h8"/></svg></button>
+          <button type="button" data-cmd="justifyFull" title="Justificar" aria-label="Justificar"><svg viewBox="0 0 16 16"><path d="M2 3h12M2 6.5h12M2 10h12M2 13.5h12"/></svg></button>
+          <span class="fmt-sep" aria-hidden="true"></span>
+          <button type="button" data-cmd="insertOrderedList" title="Lista numerada" aria-label="Lista numerada"><svg viewBox="0 0 16 16"><path d="M6 3.5h8M6 8h8M6 12.5h8"/><text x="1" y="5.2">1</text><text x="1" y="9.7">2</text><text x="1" y="14.2">3</text></svg></button>
+          <button type="button" data-cmd="insertUnorderedList" title="Lista com marcadores" aria-label="Lista com marcadores"><svg viewBox="0 0 16 16"><path d="M6 3.5h8M6 8h8M6 12.5h8"/><circle cx="2.5" cy="3.5" r="1.1"/><circle cx="2.5" cy="8" r="1.1"/><circle cx="2.5" cy="12.5" r="1.1"/></svg></button>
+        </div>
+        <div class="rs-box" id="laudoBox"><div class="sheet-wrap"><div id="laudo" class="sheet" contenteditable="true" spellcheck="true" data-placeholder="O laudo aparece aqui em Arial 12, pronto para colar. Escolha uma máscara ou escreva direto na folha."></div></div><span class="rs-grip" data-box="laudoBox" role="separator" aria-orientation="horizontal" aria-label="Redimensionar a folha do laudo" tabindex="0" title="Arraste para mudar a altura · dois cliques para o padrão"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 5 5 14M14 9.5 9.5 14M14 13.5 13.5 14"/></svg></span></div>
+        <div class="bar">
+          <button class="btn primary" id="copiar" type="button" title="Copia o laudo formatado para o Word (Ctrl+C sem texto selecionado)">Copiar laudo</button>
+          <button class="btn ghost" id="undoBtn" type="button" title="Voltar para a alteração anterior" aria-label="Voltar para a alteração anterior"><svg viewBox="0 0 16 16" class="ico"><path d="M5.5 3.5 2.5 6.5l3 3"/><path d="M2.5 6.5h7a4 4 0 0 1 0 8h-2"/></svg></button>
+          <div class="ver-wrap">
+            <button class="btn ghost" id="verBtn" type="button" aria-expanded="false">Versões <span id="verCount" class="meta"></span></button>
+            <ul class="ver-menu" id="verMenu" hidden></ul>
+          </div>
+        </div>
+        <div class="status" id="status" role="status"></div>
+      </div>
+    </section>
+    </div>
+  </main>
 </div>
 
-<!-- Painéis (o layout os distribui) -->
-<div id="panelStore" hidden>
-  <section class="panel col" data-panel="micro" aria-label="Microscopia">
-    <div class="col-head" data-drag="micro">
-      <span class="grip" aria-hidden="true">⠿</span><span class="label">Microscopia</span>
-      <span class="meta clip" id="microProto"></span>
-      <span class="spacer"></span>
-      <select class="fmt-sel" id="microVar" hidden aria-label="Variante da microscopia padrão" title="Esta máscara tem mais de um texto padrão: escolha a variante" style="max-width:300px"></select>
-      <button class="btn small" id="addMask" type="button" title="Acrescenta a microscopia de outra máscara (outro órgão ou frasco) no mesmo texto">+ Outra máscara</button>
-      <button class="btn small ghost" id="microTpl" type="button" title="Recoloca o texto padrão da máscara na microscopia">Máscara padrão</button>
-      <button class="btn small primary" id="novoCaso" type="button">+ Novo caso</button>
-    </div>
-    <div class="pbody micro-body">
-      <div class="micro-ed" id="micro" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="Microscopia" data-placeholder="Escolha uma máscara: o texto padrão aparece aqui. Clique nas lacunas destacadas para escolher as opções."></div>
-      <div class="bar">
-        <button class="btn primary" id="preencher" type="button">Preencher checklist <span class="k">Ctrl+Enter</span></button>
-        <label class="toggle"><input type="checkbox" id="autoFill" checked> Preencher sozinho ao pausar a digitação</label>
-        <span class="spacer"></span>
-        <span class="meta" id="gapCount"></span>
-        <button class="btn ghost small" id="nextBlank" type="button" title="Abre a próxima lacuna vazia (Tab também funciona)">Próxima lacuna <span class="k">Tab</span></button>
+<!-- Configurações -->
+<div class="modal" id="setModal" hidden role="dialog" aria-modal="true" aria-labelledby="setTitle">
+  <div class="modal-card">
+    <div class="col-head"><span class="label" id="setTitle">Configurações</span><span class="spacer"></span><button class="btn ghost small" data-close="setModal" type="button">Fechar</button></div>
+    <div class="calc-body">
+      <span class="label">Layout da tela</span>
+      <div class="form-grid">
+        <label>Disposição<select class="field" id="setLayout"><option value="stack">Folha central e painéis</option><option value="side">Compacta</option></select></label>
+        <label>Largura da lista de máscaras <span class="meta" id="sideVal"></span><input type="range" id="setSide" min="180" max="460" step="10"></label>
+        <label>Lista de máscaras<select class="field" id="setCollapse"><option value="0">Fixa na tela</option><option value="1">Recolhida ao lado</option></select></label>
       </div>
-      <div class="status" id="fillStatus" role="status"></div>
-      <div class="notas-wrap">
-        <div class="bar"><span class="label">Notas padrão</span><span class="meta">um clique marca · dois cliques edita</span><span class="spacer"></span><button class="btn ghost small" id="notaAdd" type="button">+ Nota</button></div>
+      <p class="voz-help" style="margin:0">Ajuste a largura dos painéis. Ctrl+E recolhe a lista de máscaras; Ctrl+Shift+L alterna o compacto.</p>
+      <div class="bar"><button class="btn small" id="layoutReset" type="button">Restaurar layout padrão</button></div>
+      <span class="label">Formatação padrão do laudo</span>
+      <div class="form-grid">
+        <label>Fonte<select class="field" id="setFont"></select></label>
+        <label>Tamanho<select class="field" id="setSize"></select></label>
+      </div>
+      <p class="voz-help" style="margin:0">Vale para a folha e para o que é copiado.</p>
+      <span class="label">Cópia de segurança</span>
+      <div class="bar"><button class="btn small" id="bkDown" type="button">Baixar cópia de segurança</button><button class="btn small" id="bkUp" type="button">Restaurar cópia de segurança</button><input type="file" id="bkFile" accept=".json,application/json" aria-label="Arquivo da cópia de segurança" hidden><span class="status" id="bkMsg" role="status"></span>
+        <div id="bkPlano" hidden><p class="voz-help" id="bkResumo"></p><button class="btn small primary" id="bkSim" type="button">Trazer para cá</button> <button class="btn small" id="bkNao" type="button">Cancelar</button></div></div>
+      <span class="label">Aparência</span>
+      <div class="form-grid">
+        <label>Tamanho da folha do laudo <span class="meta" id="zoomVal"></span><input type="range" id="setZoom" min="80" max="170" step="5"></label>
+      </div>
+      <label class="chk-line"><input type="checkbox" id="setFoco"> Modo foco</label>
+      <div>
+        <span class="label">Atalhos de teclado</span>
+        <p class="voz-help">Defina atalhos adicionais. As teclas F do rodapé são trocadas logo abaixo.</p>
+        <ul class="voz-list" id="keyList"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="histModal" hidden role="dialog" aria-modal="true" aria-labelledby="histTitle">
+  <div class="modal-card wide">
+    <div class="col-head"><span class="label" id="histTitle">Histórico de laudos</span><span class="spacer"></span><button class="btn ghost small" data-close="histModal" type="button">Fechar</button></div>
+    <div class="split">
+      <div class="split-side">
+        <div id="histDays" class="pick-list"></div>
+      </div>
+      <div class="split-main">
+        <input class="field" id="histBusca" type="search" placeholder="Buscar no dia (ex.: apendicite)" autocomplete="off">
+        <ul id="histList" class="voz-list"></ul>
+        <div class="sheet hist-view" id="histView" hidden></div>
+        <div class="bar" id="histBar" hidden>
+          <button class="btn primary small" id="histCopy" type="button">Copiar</button>
+          <button class="btn small" id="histOpen" type="button">Retomar este laudo</button>
+          <span class="voz-msg" id="histMsg" role="status"></span>
+        </div>
+        <p class="voz-help">Tudo o que você escreve é salvo sozinho, a cada poucos segundos, com as versões de cada laudo. Um laudo novo começa no "+" das abas ou ao escolher outra máscara.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal" id="syncModal" hidden role="dialog" aria-modal="true" aria-labelledby="syncTitle">
+  <div class="modal-card">
+    <div class="col-head"><span class="label" id="syncTitle">Sincronia com a nuvem</span><span class="spacer"></span><button class="btn ghost small" data-close="syncModal" type="button">Fechar</button></div>
+    <div class="calc-body">
+      <p class="hint" id="syncInfo"></p>
+      <div class="bar"><button class="btn primary" id="syncEntrar" type="button" hidden>Entrar de novo</button><button class="btn" id="syncAgora" type="button" hidden>Sincronizar agora</button><button class="btn ghost" id="syncSair" type="button" hidden>Sair</button><span class="status" id="syncMsg" role="status"></span></div>
+      <div class="sync-caixa" id="syncSairBox" hidden>
+        <p>Sair desta conta? Os dados continuam neste aparelho, a menos que você escolha apagá-los.</p>
+        <div class="bar"><button class="btn primary" id="syncSairManter" type="button">Sair e manter os dados neste aparelho</button><button class="btn" id="syncSairApagar" type="button">Sair e apagar os dados deste aparelho</button><button class="btn ghost" id="syncSairVoltar" type="button">Voltar</button></div>
+      </div>
+      <div class="sync-caixa" id="syncConta" hidden>
+        <p id="syncContaMsg"></p>
+        <div class="bar" id="syncContaBtns"><button class="btn primary" id="syncUsarNuvem" type="button">Usar os dados da nuvem neste aparelho</button><button class="btn ghost" id="syncContaCancelar" type="button">Cancelar</button></div>
+        <div id="syncContaBox" hidden>
+          <p>Os dados deste aparelho serão apagados e trocados pelos da nuvem desta conta. Quer baixar antes um backup (arquivo JSON)?</p>
+          <div class="bar"><button class="btn primary" id="syncSubBackup" type="button">Baixar backup e substituir</button><button class="btn" id="syncSubSem" type="button">Substituir sem backup</button><button class="btn ghost" id="syncContaVoltar" type="button">Voltar</button></div>
+        </div>
+      </div>
+      <label class="sync-opcao"><input type="checkbox" id="syncTexto"> <span>Sincronizar também casos, correções e dicionário</span></label>
+      <p class="hint sync-aviso" id="syncAviso">O texto vai para um repositório privado e fica no histórico mesmo depois de apagado. Não digite nome, prontuário, número do exame nem data de nascimento. O filtro automático (CPF, datas, números depois de prontuário, registro, exame, atendimento e convênio, e linhas Nome:/Paciente:/Mãe:) não pega tudo. Desligado, só vão para a nuvem as máscaras editadas, as configurações e as regras digitadas por você; os rascunhos das abas nunca saem deste aparelho.</p>
+    </div>
+  </div>
+</div>
+<div class="gap-pop" id="gapPop" hidden role="dialog" aria-label="Opções da lacuna"></div>
+
+<!-- Painel da direita: checklist, microscopia, notas e IHQ. O módulo 149 o leva para o trilho. -->
+<section id="v2Checklist" class="v2-panel v2-check" aria-label="Checklist" hidden>
+  <div class="v2-check-cab"><h2 id="checkLabel">Checklist</h2><button type="button" id="prog" class="prog" title="Ir ao próximo obrigatório que falta · F4" hidden></button><button type="button" id="limparForm" hidden>Limpar</button></div>
+  <div id="checkConfere" class="v2-check-confere" role="status" hidden></div>
+  <div id="checkOferta" class="v2-check-oferta" role="status" hidden></div>
+  <div class="pbody" id="checkRola">
+    <p class="hint" id="checkVazio">Escolha uma máscara: os itens do checklist aparecem aqui e escrevem o diagnóstico e o resumo na folha.</p>
+    <p class="v2-check-cap" id="pCap"></p>
+    <div id="form"></div>
+    <div class="micro-body">
+      <div id="micro" hidden></div>
+      <div class="v2-check-bloco"><h3>Microscopia</h3>
+        <label class="lab" id="microVarL">Variante do texto padrão<select class="field" id="microVar"></select></label>
+        <button type="button" id="addMask" title="Acrescenta a microscopia de outra máscara (outro órgão ou frasco) no mesmo laudo">+ Outra máscara neste caso</button></div>
+      <div class="v2-check-bloco"><h3>Notas<button type="button" id="notaAdd">+ Nota</button></h3>
+        <p class="hint">Um clique marca, dois cliques editam.</p>
         <div class="notas" id="notasBox"></div>
-        <label class="toggle" style="font-size:12.5px"><input type="checkbox" id="casoConsenso"> Caso submetido à reunião de consenso (frase no fim do laudo)</label>
+        <label class="toggle"><input type="checkbox" id="casoConsenso"> Caso submetido à reunião de consenso</label>
         <details class="box imuno" id="imunoBox">
           <summary><span class="label" style="color:var(--text)">Painel de imuno-histoquímica</span> <span class="meta" id="imunoMeta"></span></summary>
           <div class="box-body">
             <div class="imuno-row">
               <label class="lab grow">Suspeita / finalidade<select class="field" id="imunoPainel"></select></label>
-              <button class="btn small" id="imunoClaude" type="button" title="O Claude lê a microscopia e sugere um painel inicial">Sugerir com Claude</button>
             </div>
             <p class="hint" id="imunoHint"></p>
             <div class="imuno-grid" id="imunoGrid"></div>
             <div id="ihqHost" hidden></div>
-            <div class="bar"><input class="field" id="imunoAdd" type="text" placeholder="+ outro marcador (Enter)" autocomplete="off" style="flex:1;min-width:140px"><button class="btn ghost small" id="imunoLimpar" type="button">Desmarcar todos</button></div>
+            <div class="bar"><input class="field" id="imunoAdd" type="text" placeholder="+ outro marcador (Enter)" autocomplete="off" style="flex:1;min-width:140px"><button class="btn small" id="imunoClaude" type="button" title="O Gemini lê a microscopia e propõe um painel; você marca os que for pedir">Sugerir com o Gemini</button><button class="btn ghost small" id="imunoLimpar" type="button">Desmarcar todos</button></div>
             <label class="lab" id="imunoTextoWrap">Texto da nota no laudo<textarea class="field" id="imunoTexto" rows="3"></textarea></label>
             <label class="toggle" id="imunoOnWrap"><input type="checkbox" id="imunoOn"> Incluir no laudo como nota</label>
           </div>
         </details>
-        <label class="label" for="nota">Nota livre</label>
-        <textarea class="field" id="nota" placeholder="Comentário que entra no laudo (opcional)"></textarea>
       </div>
     </div>
-  </section>
-
-  <section class="panel col" data-panel="check" aria-label="Checklist">
-    <div class="col-head" data-drag="check">
-      <span class="grip" aria-hidden="true">⠿</span><span class="label" id="checkLabel">Checklist CAP</span>
-      <button class="prog" id="prog" type="button" title="Ir para o próximo item obrigatório pendente">0/0</button>
-      <span class="spacer"></span>
-      <button class="btn small ghost" id="limparForm" type="button">Limpar</button>
-      <button class="btn small" id="verLaudo" type="button" hidden>Ver laudo</button>
-      <button class="btn small primary" id="gerarTop" type="button" title="Monta o laudo completo com o Claude">Gerar laudo</button>
-    </div>
-    <div class="pbody">
-      <div class="proto-title"><h1 id="pTitle">Selecione um protocolo</h1><span class="meta" id="pCap"></span></div>
-      <p class="legend" id="checkLegend"><span class="dot pink"></span>falta preencher (obrigatório no CAP) <span class="dot ok"></span>preenchido <span class="dot ai"></span>preenchido pelo Claude a partir da microscopia</p>
-      <div id="form"></div>
-      <div class="gen-box">
-        <p class="hint" id="genHint">Terminou o checklist? O Claude monta o laudo completo no seu formato e ele abre numa janela para você revisar e copiar.</p>
-        <button class="btn primary big" id="gerar" type="button">Gerar laudo <span class="k">Ctrl+Shift+Enter</span></button>
-        <div class="status" id="genStatus" role="status"></div>
+  </div>
+</section>
+<div class="modal" id="addModal" hidden role="dialog" aria-modal="true" aria-labelledby="addTitle">
+  <div class="modal-card narrow add-card">
+    <div class="col-head"><span class="label" id="addTitle">Adicionar outra máscara à microscopia</span><span class="spacer"></span><button class="btn ghost small" data-close="addModal" type="button">Fechar</button></div>
+    <div class="mbody add-body">
+      <div class="add-pick">
+        <input class="field" id="addBusca" type="search" placeholder="Buscar máscara (ovário, tuba, linfonodo…)" aria-label="Buscar máscara">
+        <div class="plist scroll" id="addList"></div>
       </div>
-    </div>
-  </section>
-
-</div>
-<div class="modal laudo-modal" id="laudoModal" hidden role="dialog" aria-modal="true" aria-labelledby="laudoTitle">
-  <section class="laudo-card">
-    <div class="col-head">
-      <span class="label" id="laudoTitle">Laudo</span><span class="meta" id="laudoInfo"></span><span class="spacer"></span>
-      <button class="btn small" id="parar" type="button" hidden>Parar</button>
-      <button class="btn small ghost" id="laudoHide" type="button" title="Voltar para a microscopia e o checklist (Esc)">Voltar ao caso</button>
-    </div>
-    <div class="laudo-grid">
-      <div class="laudo-main">
-      <div class="fmt-bar" aria-label="Formatação do laudo">
-        <select class="fmt-sel" id="fontSel" aria-label="Fonte do trecho selecionado" title="Fonte do trecho selecionado"></select>
-        <select class="fmt-sel" id="sizeSel" aria-label="Tamanho do trecho selecionado" title="Tamanho do trecho selecionado"></select>
-        <span class="fmt-sep" aria-hidden="true"></span>
-        <button type="button" data-cmd="bold" title="Negrito (Ctrl+B)" aria-label="Negrito"><b>B</b></button>
-        <button type="button" data-cmd="italic" title="Itálico (Ctrl+I)" aria-label="Itálico"><i>I</i></button>
-        <button type="button" data-cmd="underline" title="Sublinhado (Ctrl+U)" aria-label="Sublinhado"><u>U</u></button>
-        <span class="fmt-sep" aria-hidden="true"></span>
-        <button type="button" data-cmd="justifyLeft" title="Alinhar à esquerda" aria-label="Alinhar à esquerda"><svg viewBox="0 0 16 16"><path d="M2 3h12M2 6.5h8M2 10h12M2 13.5h8"/></svg></button>
-        <button type="button" data-cmd="justifyCenter" title="Centralizar" aria-label="Centralizar"><svg viewBox="0 0 16 16"><path d="M2 3h12M4 6.5h8M2 10h12M4 13.5h8"/></svg></button>
-        <button type="button" data-cmd="justifyRight" title="Alinhar à direita" aria-label="Alinhar à direita"><svg viewBox="0 0 16 16"><path d="M2 3h12M6 6.5h8M2 10h12M6 13.5h8"/></svg></button>
-        <button type="button" data-cmd="justifyFull" title="Justificar" aria-label="Justificar"><svg viewBox="0 0 16 16"><path d="M2 3h12M2 6.5h12M2 10h12M2 13.5h12"/></svg></button>
-        <span class="fmt-sep" aria-hidden="true"></span>
-        <button type="button" data-cmd="insertOrderedList" title="Lista numerada" aria-label="Lista numerada"><svg viewBox="0 0 16 16"><path d="M6 3.5h8M6 8h8M6 12.5h8"/><text x="1" y="5.2">1</text><text x="1" y="9.7">2</text><text x="1" y="14.2">3</text></svg></button>
-        <button type="button" data-cmd="insertUnorderedList" title="Lista com marcadores" aria-label="Lista com marcadores"><svg viewBox="0 0 16 16"><path d="M6 3.5h8M6 8h8M6 12.5h8"/><circle cx="2.5" cy="3.5" r="1.1"/><circle cx="2.5" cy="8" r="1.1"/><circle cx="2.5" cy="12.5" r="1.1"/></svg></button>
-        <button type="button" data-cmd="caps" title="CAIXA ALTA no trecho selecionado" aria-label="Caixa alta">AA</button>
-      </div>
-      <div class="sheet-wrap"><div id="laudo" class="sheet" contenteditable="true" spellcheck="true" data-placeholder="O laudo aparece aqui no formato do modelo, pronto para colar no Word. Dá para editar direto na folha."></div></div>
-      </div>
-      <aside class="laudo-side">
-      <div class="bar">
-        <button class="btn primary" id="copiar" type="button" title="Sem nada selecionado, Ctrl+C copia o laudo inteiro">Copiar laudo <span class="k">Ctrl+C</span></button>
-        <button class="btn" id="conferir" type="button">Conferir com Claude</button>
-        <span class="spacer"></span>
-        <span class="meta" id="fmtLabel">Arial 12</span>
-      </div>
-      <div class="status" id="status" role="status"></div>
-      <div class="box review" id="reviewBox">
-        <div class="box-head"><span class="label">Conferência</span> <span class="meta" id="revCount"></span></div>
-        <div class="box-body" id="reviewBody"></div>
-      </div>
-      <div class="box" id="chatBox">
-        <div class="box-head"><span class="label">Claude</span> <span class="meta">dúvidas sobre o caso</span></div>
-        <div class="box-body">
-          <div class="chat" id="chat"><div class="msg hint">Pergunte sobre o caso na tela: classificação OMS, critérios de grau, estadiamento, imuno-histoquímica a pedir.</div></div>
-          <textarea class="field" id="pergunta" style="min-height:60px" placeholder="Ex.: esse brotamento muda a conduta num pT1? Que painel de IHQ pedir?"></textarea>
-          <div class="bar"><button class="btn primary small" id="enviar" type="button">Enviar</button><span class="spacer"></span><button class="btn ghost small" id="limparChat" type="button">Limpar conversa</button></div>
+      <div class="add-opts">
+        <p class="hint">O checklist continua sendo o do tumor principal (<b id="addMain"></b>). A máscara escolhida só acrescenta texto na microscopia.</p>
+        <div class="add-row">
+          <label>Frasco<select class="field" id="addNum"></select></label>
+          <label class="grow">Identificação<input class="field" id="addLabel" placeholder="Ex.: Ovário direito"></label>
         </div>
+        <label class="toggle" id="addFirstWrap"><input type="checkbox" id="addFirst" checked> Numerar também o texto atual como 1)</label>
+        <label class="grow" id="addFirstLabelWrap">Identificação do frasco 1<input class="field" id="addFirstLabel" placeholder="Ex.: Útero"></label>
+        <fieldset class="seg-field"><legend>Onde entra</legend>
+          <label class="toggle"><input type="radio" name="addWhere" value="fim" checked> No fim da microscopia</label>
+          <label class="toggle"><input type="radio" name="addWhere" value="cursor" id="addCursor"> Onde está o cursor</label>
+        </fieldset>
+        <div class="bar"><button class="btn primary" id="addOk" type="button" disabled>Adicionar</button><button class="btn" data-close="addModal" type="button">Cancelar</button><span class="status" id="addMsg" role="status"></span></div>
       </div>
-      <details class="box" id="rulesBox">
-        <summary><span class="label" style="color:var(--text)">Meu estilo</span> <span class="meta" id="ruleCount"></span></summary>
-        <div class="box-body">
-          <p class="hint">Regras que o Claude segue ao gerar o laudo. As marcadas "aprendida" vieram das suas edições antes de copiar. Ex.: "escrever 'margens cirúrgicas livres de neoplasia'".</p>
-          <div class="bar"><input class="field" id="novaRegra" style="flex:1" type="text" autocomplete="off" placeholder="Nova regra (Enter salva)"><button class="btn small" id="addRegra" type="button">Salvar</button></div>
-          <ul class="rules" id="ruleList"></ul>
-        </div>
-      </details>
-      </aside>
-    </div>
-  </section>
-</div>
-<div class="drop-hint" id="dropHint" hidden></div>
-<div class="gap-pop" id="gapPop" hidden role="dialog" aria-label="Opções da lacuna"></div>
-
-<!-- Atualização pelo PDF -->
-<div class="modal" id="capModal" hidden role="dialog" aria-modal="true" aria-labelledby="capTitle">
-  <div class="modal-card narrow">
-    <div class="col-head"><span class="label" id="capTitle">Atualizar máscaras pelo protocolo do CAP</span><span class="spacer"></span><button class="btn ghost small" data-close="capModal" type="button">Fechar</button></div>
-    <div class="mbody">
-      <p class="hint">Baixe o protocolo no site do CAP (PDF ou Word) e envie aqui. A página lê o CASE SUMMARY, o Claude traduz para o português e a máscara do mesmo protocolo é atualizada sozinha (ou criada, se for nova). A versão anterior fica guardada para voltar se precisar.</p>
-      <div class="bar"><button class="btn primary" id="capPick" type="button">Escolher arquivo(s)</button><span class="meta">PDF, Word (.docx) ou texto</span></div>
-      <ul class="caplog" id="capLog"></ul>
     </div>
   </div>
 </div>
-
-<!-- Editor de máscaras -->
 <div class="modal" id="protoModal" hidden role="dialog" aria-modal="true" aria-labelledby="protoTitle">
   <div class="modal-card xwide">
     <div class="col-head"><span class="label" id="protoTitle">Editar máscara</span><span class="spacer"></span>
@@ -232,7 +236,7 @@
       <button class="btn primary small" id="pSalvar" type="button">Salvar máscara</button>
       <button class="btn ghost small" data-close="protoModal" type="button">Fechar</button></div>
     <div class="split">
-      <div class="split-side"><input class="field" id="busca2" type="search" placeholder="Buscar" aria-label="Buscar máscara" autocomplete="off"><div class="plist" id="plist2" style="padding:0"></div><button class="btn small" id="pNovo" type="button">+ Nova máscara</button></div>
+      <div class="split-side"><input class="field" id="busca2" type="search" placeholder="Buscar" aria-label="Buscar máscara" autocomplete="off"><div class="plist" id="plist2" style="padding:0"></div><button class="btn small" id="pNovo" type="button">+ Nova máscara</button><button class="btn small" id="capUpBtn" type="button">Protocolo do CAP…</button></div>
       <div class="split-main">
         <div class="form-grid">
           <label>Nome<input class="field" id="mTitulo" type="text" autocomplete="off"></label>
@@ -306,160 +310,18 @@
     </div>
   </div>
 </div>
-
-<!-- Configurações -->
-<div class="modal" id="setModal" hidden role="dialog" aria-modal="true" aria-labelledby="setTitle">
+<div class="modal" id="capModal" hidden role="dialog" aria-modal="true" aria-labelledby="capTitle">
   <div class="modal-card narrow">
-    <div class="col-head"><span class="label" id="setTitle">Configurações</span><span class="spacer"></span><button class="btn ghost small" data-close="setModal" type="button">Fechar</button></div>
-    <div class="mbody settings">
-      <fieldset><legend>Aparência</legend>
-        <div class="form-grid">
-          <label>Tema<select class="field" data-cfg="theme"><option value="">Do sistema</option><option value="light">Claro</option><option value="dark">Escuro</option></select></label>
-          <label>Letra da microscopia <span class="meta" data-out="microSize"></span><input type="range" min="13" max="22" step="1" data-cfg="microSize"></label>
-          <label>Zoom da folha do laudo <span class="meta" data-out="zoom"></span><input type="range" min="80" max="140" step="5" data-cfg="zoom"></label>
-        </div>
-      </fieldset>
-      <fieldset><legend>Preenchimento</legend>
-        <label class="toggle"><input type="checkbox" data-cfg="autoFill"> Preencher o checklist sozinho a partir da microscopia</label>
-        <label>Esperar depois da última edição <span class="meta" data-out="autoDelay"></span><input type="range" min="1" max="8" step="0.5" data-cfg="autoDelay"></label>
-        <label class="toggle"><input type="checkbox" data-cfg="autoCalc"> Calcular pT, pN e grau automaticamente quando o campo estiver vazio</label>
-        <label class="toggle"><input type="checkbox" data-cfg="notasOn"> Já deixar marcadas as notas padrão indicadas em cada máscara</label>
-        <label class="toggle"><input type="checkbox" data-cfg="tabGap"> Tab abre a próxima lacuna da microscopia</label>
-        <label class="toggle"><input type="checkbox" data-cfg="autoNext"> Depois de escolher uma opção, abrir a próxima lacuna vazia</label>
-      </fieldset>
-      <fieldset><legend>Laudo</legend>
-        <label class="toggle"><input type="checkbox" data-cfg="caps"> Diagnóstico em CAIXA ALTA</label>
-        <label class="toggle"><input type="checkbox" data-cfg="learn"> Aprender com minhas edições ao copiar o laudo (estrutura, negrito, espaçamento e frases)</label>
-        <div class="form-grid"><label>Diagnóstico no laudo<select class="field" data-cfg="diagMode"><option value="tipo">Só o diagnóstico (ex.: CARCINOMA NEUROENDÓCRINO DE PEQUENAS CÉLULAS)</option><option value="completo">Diagnóstico com grau, tamanho, margens e pTNM</option></select></label></div>
-        <label class="toggle"><input type="checkbox" data-cfg="tnmDefs"> Descrever o significado de pT, pN e pM no laudo</label>
-        <label class="toggle"><input type="checkbox" data-cfg="refLine"> Linha final com a referência do protocolo CAP e do AJCC</label>
-        <div class="form-grid">
-          <label>Títulos das seções do resumo<select class="field" data-cfg="sec"><option value="caps">Em caixa alta e negrito</option><option value="none">Sem títulos</option></select></label>
-          <label>Rótulos<select class="field" data-cfg="lab"><option value="frase">Frases (Margens: livres.)</option><option value="plain">Campo: valor</option><option value="bold">Campo em negrito: valor</option><option value="dash">- Campo: valor</option></select></label>
-          <label>Lacunas não escolhidas<select class="field" data-cfg="gapMode"><option value="blank">Aparecem como ____</option><option value="drop">Somem da frase</option></select></label>
-        </div>
-        <button class="btn small" id="openTpl" type="button">Editar modelo e fonte do laudo…</button>
-      </fieldset>
-      <fieldset><legend>Claude</legend>
-        <div class="form-grid">
-          <label>Ao gerar o laudo<select class="field" data-cfg="tier"><option value="quick">Rápido</option><option value="default">Equilibrado</option><option value="complex">Máximo (mais lento)</option></select></label>
-        </div>
-        <label class="toggle"><input type="checkbox" data-cfg="autoConf"> Conferir com o Claude automaticamente depois de gerar o laudo</label>
-        <label class="toggle"><input type="checkbox" data-cfg="confCopy"> Conferir com o Claude antes de copiar</label>
-      </fieldset>
-      <fieldset><legend>Início e dados</legend>
-        <div class="form-grid">
-          <label>Máscara ao abrir a página<select class="field" data-cfg="startMask"></select></label>
-        </div>
-        <div class="bar">
-          <button class="btn small" id="bkDown" type="button">Baixar backup (máscaras, regras e modelo)</button>
-          <label class="btn small" for="bkFile" style="cursor:pointer">Restaurar backup</label><input type="file" id="bkFile" accept=".json,application/json" hidden>
-          <button class="btn small" id="layoutReset2" type="button">Restaurar layout</button>
-        </div>
-        <span class="status" id="bkMsg" role="status"></span>
-      </fieldset>
-    </div>
-  </div>
-</div>
-
-<!-- Modelo -->
-<div class="modal" id="addModal" hidden role="dialog" aria-modal="true" aria-labelledby="addTitle">
-  <div class="modal-card narrow add-card">
-    <div class="col-head"><span class="label" id="addTitle">Adicionar outra máscara à microscopia</span><span class="spacer"></span><button class="btn ghost small" data-close="addModal" type="button">Fechar</button></div>
-    <div class="mbody add-body">
-      <div class="add-pick">
-        <input class="field" id="addBusca" type="search" placeholder="Buscar máscara (ovário, tuba, linfonodo…)" aria-label="Buscar máscara">
-        <div class="plist scroll" id="addList"></div>
-      </div>
-      <div class="add-opts">
-        <p class="hint">O checklist continua sendo o do tumor principal (<b id="addMain"></b>). A máscara escolhida só acrescenta texto na microscopia.</p>
-        <div class="add-row">
-          <label>Frasco<select class="field" id="addNum"></select></label>
-          <label class="grow">Identificação<input class="field" id="addLabel" placeholder="Ex.: Ovário direito"></label>
-        </div>
-        <label class="toggle" id="addFirstWrap"><input type="checkbox" id="addFirst" checked> Numerar também o texto atual como 1)</label>
-        <label class="grow" id="addFirstLabelWrap">Identificação do frasco 1<input class="field" id="addFirstLabel" placeholder="Ex.: Útero"></label>
-        <fieldset class="seg-field"><legend>Onde entra</legend>
-          <label class="toggle"><input type="radio" name="addWhere" value="fim" checked> No fim da microscopia</label>
-          <label class="toggle"><input type="radio" name="addWhere" value="cursor" id="addCursor"> Onde está o cursor</label>
-        </fieldset>
-        <div class="bar"><button class="btn primary" id="addOk" type="button" disabled>Adicionar</button><button class="btn" data-close="addModal" type="button">Cancelar</button><span class="status" id="addMsg" role="status"></span></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="modal" id="tplModal" hidden role="dialog" aria-modal="true" aria-labelledby="tplTitle">
-  <div class="modal-card narrow">
-    <div class="col-head"><span class="label" id="tplTitle">Modelo do laudo e formato</span><span class="spacer"></span><button class="btn ghost small" data-close="tplModal" type="button">Fechar</button></div>
+    <div class="col-head"><span class="label" id="capTitle">Atualizar máscaras pelo protocolo do CAP</span><span class="spacer"></span><button class="btn ghost small" data-close="capModal" type="button">Fechar</button></div>
     <div class="mbody">
-      <p class="syntax">Marcadores: <code>{microscopia}</code> <code>{diagnostico}</code> <code>{nota}</code> <code>{sinoptico}</code> <code>{protocolo}</code> <code>{cap}</code> <code>{ajcc}</code>. O resumo sinóptico entra em bloco próprio, sem título. Linha em CAIXA ALTA terminada em ":" sai em negrito. Linhas cujo marcador ficar vazio são removidas.</p>
-      <textarea class="field" id="tplTexto" spellcheck="false" aria-label="Modelo do laudo"></textarea>
-      <div class="form-grid">
-        <label>Fonte padrão<select class="field" id="setFont"></select></label>
-        <label>Tamanho padrão<select class="field" id="setSize"></select></label>
-      </div>
-      <div class="bar"><button class="btn primary" id="tplSalvar" type="button">Salvar</button><button class="btn" id="tplPadrao" type="button">Voltar ao padrão</button><span class="status" id="tplMsg" role="status"></span></div>
+      <p class="hint">Baixe o protocolo no site do CAP (PDF ou Word) e abra aqui. O arquivo é lido neste navegador: aparecem o código, a versão e quais máscaras usam esse protocolo.</p>
+      <div class="bar"><input type="file" id="capFile" accept=".pdf,.docx,.txt" multiple hidden><button class="btn primary" id="capPick" type="button">Escolher arquivo(s)</button><span class="meta">PDF, Word (.docx) ou texto</span></div>
+      <ul class="caplog" id="capLog"></ul>
     </div>
   </div>
 </div>
-
-<!-- Histórico -->
-<div class="modal" id="histModal" hidden role="dialog" aria-modal="true" aria-labelledby="histTitle">
-  <div class="modal-card">
-    <div class="col-head"><span class="label" id="histTitle">Histórico de laudos</span><span class="spacer"></span><button class="btn ghost small" data-close="histModal" type="button">Fechar</button></div>
-    <div class="split">
-      <div class="split-side"><ul class="hlist" id="hList"></ul></div>
-      <div class="split-main">
-        <div class="hprev" id="hPrev"><p style="color:#777">Escolha um laudo na lista.</p></div>
-        <div class="bar"><button class="btn primary" id="hAbrir" type="button" disabled>Reabrir este caso</button><button class="btn" id="hCopiar" type="button" disabled>Copiar laudo</button><button class="btn" id="hExcluir" type="button" disabled>Excluir</button><span class="status" id="hMsg" role="status"></span></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Sincronia -->
-<div class="modal" id="syncModal" hidden role="dialog" aria-modal="true" aria-labelledby="syncTitle">
-  <div class="modal-card narrow">
-    <div class="col-head"><span class="label" id="syncTitle">Sincronia com a nuvem</span><span class="spacer"></span><button class="btn ghost small" data-close="syncModal" type="button">Fechar</button></div>
-    <div class="cor-corpo">
-      <p class="hint" id="syncInfo"></p>
-      <div class="bar"><button class="btn primary" id="syncEntrar" type="button" hidden>Entrar de novo</button><button class="btn" id="syncAgora" type="button" hidden>Sincronizar agora</button><button class="btn ghost" id="syncSair" type="button" hidden>Sair</button><span class="status" id="syncMsg" role="status"></span></div>
-      <div class="sync-caixa" id="syncSairBox" hidden>
-        <p>Sair desta conta? Os dados continuam neste aparelho, a menos que você escolha apagá-los.</p>
-        <div class="bar"><button class="btn primary" id="syncSairManter" type="button">Sair e manter os dados neste aparelho</button><button class="btn" id="syncSairApagar" type="button">Sair e apagar os dados deste aparelho</button><button class="btn ghost" id="syncSairVoltar" type="button">Voltar</button></div>
-      </div>
-      <div class="sync-caixa" id="syncConta" hidden>
-        <p id="syncContaMsg"></p>
-        <div class="bar" id="syncContaBtns"><button class="btn primary" id="syncUsarNuvem" type="button">Usar os dados da nuvem neste aparelho</button><button class="btn ghost" id="syncContaCancelar" type="button">Cancelar</button></div>
-        <div id="syncContaBox" hidden>
-          <p>Os dados deste aparelho serão apagados e trocados pelos da nuvem desta conta. Quer baixar antes um backup (arquivo JSON)?</p>
-          <div class="bar"><button class="btn primary" id="syncSubBackup" type="button">Baixar backup e substituir</button><button class="btn" id="syncSubSem" type="button">Substituir sem backup</button><button class="btn ghost" id="syncContaVoltar" type="button">Voltar</button></div>
-        </div>
-      </div>
-      <label class="sync-opcao"><input type="checkbox" id="syncTexto"> <span>Sincronizar também casos e correções</span></label>
-      <p class="hint sync-aviso" id="syncAviso">O texto vai para um repositório privado e fica no histórico mesmo depois de apagado. Não digite nome, prontuário, número do exame nem data de nascimento. O filtro automático (CPF, datas, números depois de prontuário, registro, exame, atendimento e convênio, e linhas Nome:/Paciente:/Mãe:) não pega tudo. Desligado, só vão para a nuvem as máscaras editadas, as configurações e as regras digitadas por você; os rascunhos das abas nunca saem deste aparelho.</p>
-    </div>
-  </div>
-</div>
-<!-- Corretor -->
-<div class="modal" id="corModal" hidden role="dialog" aria-modal="true" aria-labelledby="corTitle">
-  <div class="modal-card xwide">
-    <div class="col-head"><span class="label" id="corTitle">Corretor: seu laudo x versão do preceptor</span><span class="spacer"></span><button class="btn ghost small" data-close="corModal" type="button">Fechar</button></div>
-    <div class="cor-corpo">
-      <div class="cor-entrada">
-        <label class="cor-col"><span class="label">Seu laudo</span><textarea class="field" id="corA" rows="9" spellcheck="false" placeholder="Cole aqui o laudo que você fez"></textarea></label>
-        <label class="cor-col"><span class="label">Versão final do preceptor</span><textarea class="field" id="corB" rows="9" spellcheck="false" placeholder="Cole aqui a versão corrigida"></textarea></label>
-      </div>
-      <div class="bar"><button class="btn primary" id="corComparar" type="button">Comparar</button><button class="btn" id="corSalvar" type="button" disabled>Salvar o par</button><button class="btn" id="corEnsinar" type="button" disabled>Ensinar estilo (IA)</button><button class="btn ghost" id="corLimpar" type="button">Limpar</button><span class="status" id="corMsg" role="status"></span></div>
-      <div class="cor-saida" id="corSaida" hidden>
-        <div class="cor-diff" id="corDiff" aria-label="Diferenças palavra a palavra"></div>
-        <div class="cor-mud" id="corMud"></div>
-      </div>
-      <div class="cor-salvos"><span class="label">Pares salvos <span id="corN"></span></span><ul class="hlist" id="corLista"></ul></div>
-    </div>
-  </div>
-</div>
+<!-- O que o motor ainda consulta e não tem tela própria: a nota livre da v1 virou nota do caso; a sugestão de painel volta com o Gemini (entrega 3). -->
+<div id="motorHosts" hidden><span id="pTitle"></span><textarea id="nota"></textarea></div>
 </template>
 
 <script type="text/plain" id="protosDefault">@id mama-inv-res
@@ -2998,8 +2860,9 @@ pN : Não aplicável | pNX = Os linfonodos regionais não podem ser avaliados | 
 @titulo Carcinoma espinocelular cutâneo (cabeça e pescoço)
 @grupo Pele
 @topo Pele
-@cap Skin.cSCC H&N (confira a versão vigente no site do CAP)
+@cap HN.Skin_Cutaneous 1.2.0.0 (abr/2026)
 @calc cec
+@ref CAP. Protocol for the Examination of Specimens from Patients with Cutaneous Carcinoma of the Head and Neck, HN.Skin_Cutaneous 1.2.0.0 (abr/2026): https://www.cap.org/wp-content/uploads/protocols/HN.Skin_Cutaneous_1.2.0.0.REL_CAPCP.pdf
 @micro <p>Cortes histológicos de pele exibem neoplasia epitelial maligna constituída por {ninhos e cordões de células escamosas atípicas com queratinização e pérolas córneas|células escamosas atípicas com queratinização focal|células fusiformes atípicas (padrão sarcomatoide)|células escamosas com acantólise}, originada na epiderme, compatível com carcinoma espinocelular {bem diferenciado|moderadamente diferenciado|pouco diferenciado}.</p><p>A neoplasia mede {#mm} na maior dimensão, com profundidade de invasão de {#mm}, {restrita à derme|alcançando o tecido subcutâneo|ultrapassando a gordura subcutânea}. Invasão perineural {não identificada|presente, em nervo com menos de 0,1 mm, restrita à derme|presente, em nervo de 0,1 mm ou mais ou abaixo da derme}. Invasão linfovascular {não identificada|presente}.</p><p>As margens periféricas estão {livres|comprometidas pelo carcinoma invasivo|comprometidas por carcinoma in situ}, a mais próxima distando {#mm}; a margem profunda está {livre|comprometida}, distando {#mm}.</p>
 ## Procedimento
 Procedimento* : Excisão | Excisão ampla / reexcisão | Biópsia por punch | Biópsia por shaving | Biópsia incisional | Cirurgia de Mohs | Outro (especificar)
@@ -3024,7 +2887,7 @@ Total de linfonodos examinados : #
 Linfonodos comprometidos : #
 Extensão extranodal : Não identificada | Presente | Não aplicável
 ## Classificação pTNM (AJCC 8ª ed.)
-pT* : pTX = O tumor primário não pode ser avaliado | pTis = Carcinoma in situ | pT1 = Tumor com até 2 cm na maior dimensão | pT2 = Tumor maior que 2 cm e até 4 cm | pT3 = Tumor maior que 4 cm, ou erosão óssea mínima, ou invasão perineural, ou invasão profunda (mais de 6 mm ou além da gordura subcutânea) | pT4a = Tumor com invasão macroscópica do osso cortical ou medular | pT4b = Tumor com invasão da base do crânio e/ou de forame da base do crânio
+pT* : pTX = O tumor primário não pode ser avaliado | pTis = Carcinoma in situ | pT1 = Tumor com até 2 cm na maior dimensão | pT2 = Tumor maior que 2 cm e até 4 cm | pT3 = Tumor maior que 4 cm, ou erosão óssea mínima, ou invasão perineural (nervo de 0,1 mm ou mais, ou abaixo da derme), ou invasão profunda (mais de 6 mm ou além da gordura subcutânea) | pT4a = Tumor com invasão macroscópica do osso cortical ou medular | pT4b = Tumor com invasão da base do crânio e/ou de forame da base do crânio
 pN : Não aplicável | pNX = Os linfonodos regionais não podem ser avaliados | pN0 = Sem metástase em linfonodos regionais | pN1 = Metástase em um linfonodo ipsilateral de até 3 cm, sem extensão extranodal | pN2a = Metástase em um linfonodo ipsilateral de até 3 cm com extensão extranodal, ou maior que 3 cm e até 6 cm sem extensão extranodal | pN2b = Metástases em múltiplos linfonodos ipsilaterais, nenhum maior que 6 cm, sem extensão extranodal | pN2c = Metástases em linfonodos bilaterais ou contralaterais, nenhum maior que 6 cm, sem extensão extranodal | pN3a = Metástase em linfonodo maior que 6 cm, sem extensão extranodal | pN3b = Metástase em linfonodo maior que 3 cm com extensão extranodal, ou em múltiplos linfonodos ipsilaterais, contralaterais ou bilaterais com extensão extranodal
 @id pele-cbc
 @titulo Carcinoma basocelular (modelo sem protocolo CAP)
@@ -4236,7 +4099,6 @@ Considerar : Repetição da punção (EUS-FNA/FNB) em caso de dúvida clínica; 
 ## Diagnóstico
 Diagnóstico* : Conteúido de cisto | Outro (especificar)
 </script>
-<script src="entrada.js"></script>
-<script>if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js").catch(function(){});</script>
+<script src="entrada-2.0.0.js"></script>
 </body>
 </html>
