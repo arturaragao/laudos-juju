@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="app-3.0.5.css">
+<link rel="stylesheet" href="app-3.0.6.css">
 <style>html{background:#faf5f7}html.noite{background:#17131a}#entradaDemora{animation:demora 0s 12s both}@keyframes demora{from{visibility:hidden}to{visibility:visible}}</style>
 </head>
 <body>
@@ -186,8 +186,8 @@
         <p class="hint">Um clique marca, dois cliques editam.</p>
         <div class="notas" id="notasBox"></div>
         <label class="toggle"><input type="checkbox" id="casoConsenso"> Caso submetido à reunião de consenso</label>
-        <details class="box imuno" id="imunoBox">
-          <summary><span class="label" style="color:var(--text)">Painel de imuno-histoquímica</span> <span class="meta" id="imunoMeta"></span></summary>
+        <details class="box imuno" id="imunoBox" open>
+          <summary><span class="label" style="color:var(--text)">Painel de imuno-histoquímica</span><span class="meta" id="imunoMeta"></span><label class="toggle imuno-on-top" id="imunoOnWrap"><input type="checkbox" id="imunoOn"> Incluir no laudo</label></summary>
           <div class="box-body">
             <div class="imuno-row">
               <label class="lab grow">Suspeita / finalidade<select class="field" id="imunoPainel"></select></label>
@@ -197,7 +197,6 @@
             <div id="ihqHost" hidden></div>
             <div class="bar"><input class="field" id="imunoAdd" type="text" placeholder="+ outro marcador (Enter)" autocomplete="off" style="flex:1;min-width:140px"><button class="btn small" id="imunoClaude" type="button" title="O Gemini lê a microscopia e propõe um painel; você marca os que for pedir">Sugerir com o Gemini</button><button class="btn ghost small" id="imunoLimpar" type="button">Desmarcar todos</button></div>
             <label class="lab" id="imunoTextoWrap">Texto da nota no laudo<textarea class="field" id="imunoTexto" rows="3"></textarea></label>
-            <label class="toggle" id="imunoOnWrap"><input type="checkbox" id="imunoOn"> Incluir no laudo como nota</label>
           </div>
         </details>
       </div>
@@ -334,10 +333,10 @@
 @ref WHO Classification of Tumours Editorial Board. Breast tumours. 6th ed. (beta). Lyon: IARC, 2026: https://tumourclassification.iarc.who.int
 @ref Elston CW, Ellis IO. Histopathology 1991;19:403-410 (sistema de Nottingham). Allison KH et al. J Clin Oncol 2020;38:1346-1366 (RE/RP, ASCO/CAP).
 @micro <p>Cortes histológicos exibem neoplasia epitelial maligna infiltrativa, constituída por {células dispostas em túbulos, cordões e ninhos sólidos|células dispostas predominantemente em ninhos sólidos|células dispostas em fila indiana e isoladas, discoesas|células em arranjos cribriformes e tubulares|células dispostas em ninhos com polaridade invertida (padrão micropapilar)|células flutuando em lagos de mucina|células fusiformes e/ou escamosas, com matriz|células de citoplasma apócrino}, com atipia nuclear {discreta|moderada|acentuada}, compatível com {carcinoma invasivo de tipo não especial|carcinoma lobular invasivo, clássico|carcinoma lobular invasivo, variante pleomórfica|carcinoma misto, de tipo não especial e lobular|carcinoma tubular|carcinoma cribriforme invasivo|carcinoma mucinoso|carcinoma micropapilar invasivo|carcinoma apócrino|carcinoma metaplásico|carcinoma papilífero sólido invasivo|carcinoma adenoide cístico|carcinoma secretor|__}.</p><p>Pelo sistema de Nottingham, observam-se formação tubular {1|2|3}, pleomorfismo nuclear {1|2|3} e contagem mitótica {1|2|3} ({#} mitoses em 10 campos de grande aumento, campo de {#mm} de diâmetro), correspondendo ao grau histológico {1|2|3}. O maior foco invasivo contíguo mede {#mm} e a neoplasia é {unifocal|multifocal, com focos de características semelhantes|multifocal, com focos de características distintas}.</p><p>Carcinoma ductal in situ {não identificado|associado, de grau nuclear baixo|associado, de grau nuclear intermediário|associado, de grau nuclear alto}{, restrito à área do carcinoma invasivo|, entremeado ao carcinoma invasivo e estendendo-se além dele|, separado do carcinoma invasivo|}{, com necrose focal|, com necrose central tipo comedo|}. {Carcinoma lobular in situ não identificado|Carcinoma lobular in situ clássico associado|Carcinoma lobular in situ pleomórfico associado|Hiperplasia lobular atípica associada|Hiperplasia ductal atípica associada}. Invasão angiolinfática {não identificada|presente, focal|presente, extensa}. Microcalcificações {não identificadas|presentes no carcinoma invasivo|presentes no carcinoma ductal in situ|presentes em tecido não neoplásico}.</p><p>{Mamilo e pele não incluídos no espécime.|Pele e mamilo sem comprometimento neoplásico.|Pele com invasão neoplásica da derme, sem ulceração.|Pele com ulceração e/ou nódulos satélites neoplásicos.|Mamilo com doença de Paget.|__}</p><p>As margens cirúrgicas estão {livres de neoplasia|comprometidas pelo carcinoma invasivo|comprometidas pelo carcinoma ductal in situ}; a mais próxima ({anterior|posterior|superior|inferior|medial|lateral}) dista {#mm} do carcinoma invasivo.</p><p>Linfonodos: {#} examinado(s), {todos livres de metástase|com macrometástase em __|com micrometástase em __|com células tumorais isoladas em __}{, sem extensão extranodal|, com extensão extranodal|}.</p>
+@desejavel Carcinoma misto (OMS): quando o tipo especial ocupa entre 10% e 90% do tumor, relatar os dois componentes e o percentual do tipo especial (ex.: "30% lobular"); os biomarcadores de ambos os componentes devem ser relatados. Tipos especiais "puros" (tubular, cribriforme, mucinoso, micropapilar) exigem mais de 90% do tumor.
+@desejavel Tamanho: medir o maior foco contíguo, sem incluir CDIS nem satélites separados por mais de 5 mm. Se biópsia prévia mostrou foco invasivo maior que o da peça, usar a maior dimensão da biópsia para o pT (não somar os dois).
+@desejavel Pós-neoadjuvância: sem carcinoma invasivo residual e com CDIS residual = ypTis; sem nenhum carcinoma = ypT0. Relatar o RCB (calculadora do MD Anderson) quando houver carga residual.
 @nota A pesquisa de receptores hormonais (estrógeno e progesterona), HER2 e Ki-67 será relatada em laudo complementar de imuno-histoquímica.
-@nota? Carcinoma misto (OMS): quando o tipo especial ocupa entre 10% e 90% do tumor, relatar os dois componentes e o percentual do tipo especial (ex.: "30% lobular"); os biomarcadores de ambos os componentes devem ser relatados. Tipos especiais "puros" (tubular, cribriforme, mucinoso, micropapilar) exigem mais de 90% do tumor.
-@nota? Tamanho: medir o maior foco contíguo, sem incluir CDIS nem satélites separados por mais de 5 mm. Se biópsia prévia mostrou foco invasivo maior que o da peça, usar a maior dimensão da biópsia para o pT (não somar os dois).
-@nota? Pós-neoadjuvância: sem carcinoma invasivo residual e com CDIS residual = ypTis; sem nenhum carcinoma = ypT0. Relatar o RCB (calculadora do MD Anderson) quando houver carga residual.
 ## Procedimento
 Procedimento* : Excisão (sem localização) | Excisão com localização (fio/marcador) | Setorectomia / quadrantectomia | Mastectomia total | Mastectomia poupadora de pele | Mastectomia poupadora de mamilo | Reexcisão / ampliação de margens | Outro (especificar) | Não especificado
 Lateralidade* : Direita | Esquerda | Não especificada
@@ -434,9 +433,9 @@ pM : Não aplicável (não pode ser determinado no espécime) | pM1 = Metástase
 @ref CAP. Protocol for the Examination of Biopsy Specimens From Patients With Invasive Carcinoma of the Breast, Breast.Invasive.Bx 1.3.0.0 (jun/2026; recomendado, não obrigatório para acreditação): https://www.cap.org/wp-content/uploads/2026/06/Breast.Invasive.Bx_1.3.0.0.REL_CAPCP.pdf
 @ref WHO Classification of Tumours Editorial Board. Breast tumours. 6th ed. (beta). Lyon: IARC, 2026: https://tumourclassification.iarc.who.int
 @micro <p>Fragmentos de parênquima mamário exibem neoplasia epitelial maligna infiltrativa, constituída por {células dispostas em túbulos, cordões e ninhos sólidos|células dispostas predominantemente em ninhos sólidos|células em fila indiana e isoladas, discoesas|células em arranjos cribriformes|células dispostas em ninhos com polaridade invertida (padrão micropapilar)|células flutuando em lagos de mucina}, compatível com {carcinoma invasivo de tipo não especial|carcinoma lobular invasivo, clássico|carcinoma lobular invasivo, variante pleomórfica|carcinoma misto, de tipo não especial e lobular|carcinoma mucinoso|carcinoma tubular|carcinoma micropapilar invasivo|carcinoma apócrino|carcinoma metaplásico|__}.</p><p>Pelo sistema de Nottingham, observam-se formação tubular {1|2|3}, pleomorfismo nuclear {1|2|3} e contagem mitótica {1|2|3} (grau histológico {1|2|3} nesta amostra, passível de reavaliação na peça cirúrgica). A maior extensão contínua de carcinoma invasivo em um fragmento mede {#mm}.</p><p>Carcinoma ductal in situ {não identificado|associado, de grau nuclear baixo|associado, de grau nuclear intermediário|associado, de grau nuclear alto}{, com necrose focal|, com necrose central tipo comedo|}. {Carcinoma lobular in situ não identificado|Carcinoma lobular in situ clássico associado|Carcinoma lobular in situ pleomórfico associado|Hiperplasia lobular atípica associada|Hiperplasia ductal atípica associada|Atipia epitelial plana associada}. Invasão angiolinfática {não identificada|presente|não avaliável na amostra}. Microcalcificações {não identificadas|presentes no carcinoma|presentes em tecido não neoplásico}.</p>
+@desejavel Em biópsia, tipos especiais "puros" (tubular, mucinoso, cribriforme) só devem ser usados se o material for compatível com o diagnóstico caso toda a lesão tivesse o mesmo aspecto na peça (não de alto grau, sem mistura com tipo não especial). Microinvasão não é tipo histológico.
+@desejavel Não somar a extensão de fragmentos diferentes; a maior extensão em um único fragmento pode servir de base para o pT se a peça tiver menos carcinoma invasivo (fora do cenário neoadjuvante).
 @nota A pesquisa de receptores hormonais (estrógeno e progesterona), HER2 e Ki-67 será relatada em laudo complementar de imuno-histoquímica.
-@nota? Em biópsia, tipos especiais "puros" (tubular, mucinoso, cribriforme) só devem ser usados se o material for compatível com o diagnóstico caso toda a lesão tivesse o mesmo aspecto na peça (não de alto grau, sem mistura com tipo não especial). Microinvasão não é tipo histológico.
-@nota? Não somar a extensão de fragmentos diferentes; a maior extensão em um único fragmento pode servir de base para o pT se a peça tiver menos carcinoma invasivo (fora do cenário neoadjuvante).
 ## Procedimento
 Procedimento* : Biópsia por agulha grossa (core biopsy) | Biópsia assistida a vácuo (mamotomia) | Punção aspirativa por agulha fina | Biópsia incisional | Outro (especificar) | Não especificado
 Lateralidade* : Direita | Esquerda | Não especificada
@@ -474,8 +473,8 @@ Biomarcadores (RE, RP, HER2, Ki-67) : Ver laudo complementar | Pendentes (especi
 @ref CAP. Protocol for the Examination of Resection Specimens From Patients With Ductal Carcinoma In Situ of the Breast, Breast.DCIS 4.5.0.1 (jun/2026): https://www.cap.org/wp-content/uploads/2026/06/Breast.DCIS_4.5.0.1.REL_CAPCP.pdf
 @ref WHO Classification of Tumours Editorial Board. Breast tumours. 6th ed. (beta). Lyon: IARC, 2026: https://tumourclassification.iarc.who.int
 @micro <p>Cortes histológicos exibem proliferação epitelial atípica intraductal, com padrão arquitetural {cribriforme|sólido|micropapilar|papilífero|comedo|cribriforme e sólido|__}, de grau nuclear {baixo|intermediário|alto}, com necrose {ausente|focal (pontual)|central tipo comedo}, compatível com carcinoma ductal in situ.</p><p>A lesão mede {#mm} em sua maior extensão, estimada por {medida em uma única lâmina|número de blocos sequenciais acometidos|correlação macroscópica}. Microcalcificações {não identificadas|presentes no carcinoma ductal in situ|presentes em tecido não neoplásico}. Não se identifica carcinoma invasivo nos cortes examinados{, com inclusão total da peça|, com inclusão parcial da peça|}. {Sem lesões adicionais|Carcinoma lobular in situ associado|Hiperplasia ductal atípica associada|Atipia epitelial plana associada}.</p><p>As margens cirúrgicas estão {livres|comprometidas}; a mais próxima ({anterior|posterior|superior|inferior|medial|lateral}) dista {#mm} do carcinoma ductal in situ.</p>
+@desejavel Reportar a extensão do CDIS (maior dimensão, por avaliação macroscópica e microscópica) e o tamanho de componentes papilíferos in situ quando relevante. Carcinoma papilífero encapsulado e sólido sem invasão convencional são classificados como pTis (CDIS); Paget com CDIS subjacente = pTis (CDIS). Se a biópsia prévia tiver invasão ou microinvasão, usar a máscara de carcinoma invasivo.
 @nota A pesquisa de receptor de estrógeno no carcinoma ductal in situ poderá ser relatada em laudo complementar.
-@nota? Reportar a extensão do CDIS (maior dimensão, por avaliação macroscópica e microscópica) e o tamanho de componentes papilíferos in situ quando relevante. Carcinoma papilífero encapsulado e sólido sem invasão convencional são classificados como pTis (CDIS); Paget com CDIS subjacente = pTis (CDIS). Se a biópsia prévia tiver invasão ou microinvasão, usar a máscara de carcinoma invasivo.
 ## Procedimento
 Procedimento* : Excisão (sem localização) | Excisão com localização (fio/marcador) | Setorectomia / quadrantectomia | Mastectomia total | Mastectomia poupadora de pele | Mastectomia poupadora de mamilo | Reexcisão / ampliação de margens | Outro (especificar) | Não especificado
 Lateralidade* : Direita | Esquerda | Não especificada
@@ -537,8 +536,8 @@ Lesões adicionais :: Não identificadas | Carcinoma lobular in situ clássico |
 @ref Wolff AC et al. HER2 Testing in Breast Cancer: ASCO/CAP Guideline Focused Update. J Clin Oncol 2023;41:3867-3872 (Arch Pathol Lab Med 2023;147:993-1000).
 @ref Nielsen TO et al. Assessment of Ki67 in Breast Cancer: Updated Recommendations From the International Ki67 in Breast Cancer Working Group. J Natl Cancer Inst 2021;113:808-819.
 @micro <p>Estudo imuno-histoquímico realizado no bloco {__}, com controles externos e internos {adequados|com coloração esperada}.</p><p>Receptor de estrógeno: {positivo (mais de 10%)|positivo baixo (1 a 10%)|negativo (menos de 1%)}, em {#%} das células neoplásicas, com intensidade {fraca|moderada|forte}. Receptor de progesterona: {positivo|negativo}, em {#%} das células neoplásicas, com intensidade {fraca|moderada|forte}.</p><p>HER2: escore {0 (ausência de coloração de membrana)|0 com coloração de membrana incompleta e tênue em até 10% das células (HER2-ultralow)|1+ (HER2-low)|2+ (duvidoso)|3+ (positivo)}{, com hibridização in situ não amplificada (grupo 5)|, com hibridização in situ amplificada (grupo 1)|, com hibridização in situ do grupo 2|, com hibridização in situ do grupo 3|, com hibridização in situ do grupo 4|}. Ki-67: {#%}.</p>
-@nota? RE positivo baixo (1–10%): há dados limitados sobre o benefício da endocrinoterapia nesses casos; relatar como "positivo baixo" e incluir o comentário padronizado da diretriz ASCO/CAP.
-@nota? HER2 1+ ou 2+ com ISH negativo (HER2-low) e 0 com coloração tênue em até 10% (HER2-ultralow) podem ter relevância terapêutica no cenário metastático; escore 0 sem coloração não.
+@desejavel RE positivo baixo (1–10%): há dados limitados sobre o benefício da endocrinoterapia nesses casos; relatar como "positivo baixo" e incluir o comentário padronizado da diretriz ASCO/CAP.
+@desejavel HER2 1+ ou 2+ com ISH negativo (HER2-low) e 0 com coloração tênue em até 10% (HER2-ultralow) podem ter relevância terapêutica no cenário metastático; escore 0 sem coloração não.
 ## Amostra
 Amostra testada* : Biópsia por agulha grossa | Peça cirúrgica | Metástase (especificar sítio) | Outro (especificar)
 Bloco testado : ___
@@ -619,7 +618,7 @@ Malignidade* : Ausência de malignidade neste material | Presença de malignidad
 @ref CAP. Protocol for the Examination of Resection Specimens From Patients With Phyllodes Tumor of the Breast, Breast.Phyllodes 1.2.0.0 (set/2026; obrigatório para acreditação nos tumores malignos, opcional nos benignos e borderline): https://www.cap.org/wp-content/uploads/2026/09/Breast.Phyllodes_1.2.0.0.REL_CAPCP.pdf
 @ref WHO Classification of Tumours Editorial Board. Breast tumours. 6th ed. (beta). Lyon: IARC, 2026: https://tumourclassification.iarc.who.int
 @micro <p>Cortes histológicos exibem neoplasia fibroepitelial com padrão intracanalicular exagerado e frondes foliáceas de estroma hipercelular revestidas por camadas luminal e mioepitelial. O estroma apresenta celularidade {discreta|moderada|acentuada}, atipia {ausente|discreta|moderada|acentuada}, {#} mitoses por 10 campos de grande aumento, {sem|com} supercrescimento estromal{ e elementos heterólogos malignos (__)|}{, sem necrose tumoral|, com necrose tumoral|}. As bordas são {bem delimitadas (expansivas)|focalmente infiltrativas|extensamente infiltrativas}.</p><p>Compatível com tumor filoide {benigno|borderline|maligno}, medindo {#cm}. As margens {estão livres, a mais próxima distando __ mm|estão comprometidas (__)}.</p>
-@nota? Tumor filoide maligno: pelo menos 4 de 5 características adversas (celularidade e atipia estromal acentuadas, supercrescimento estromal, borda infiltrativa, 10 ou mais mitoses por 10 campos) ou elemento heterólogo maligno (exceto lipossarcoma bem diferenciado isolado). Estadiamento pTNM (AJCC 8ª ed.) apenas para os malignos.
+@desejavel Tumor filoide maligno: pelo menos 4 de 5 características adversas (celularidade e atipia estromal acentuadas, supercrescimento estromal, borda infiltrativa, 10 ou mais mitoses por 10 campos) ou elemento heterólogo maligno (exceto lipossarcoma bem diferenciado isolado). Estadiamento pTNM (AJCC 8ª ed.) apenas para os malignos.
 ## Tumor
 Lateralidade* : Direita | Esquerda | Não especificada
 Procedimento* : Biópsia por agulha grossa | Excisão (menos que mastectomia total) | Mastectomia total | Outro (especificar)
@@ -913,6 +912,7 @@ Diagnóstico* : Hiperplasia adenofibromiomatosa | Outro (especificar)
 @essencial Invasão linfovascular, perineural, depósitos tumorais e brotamento tumoral
 @desejavel Imuno-histoquímica de MLH1, PMS2, MSH2 e MSH6 (reparo do DNA), em laudo complementar
 @desejavel KRAS, NRAS, BRAF V600E e HER2 na doença avançada, conforme indicação
+@desejavel Graduação em dois níveis (OMS 6ª ed.): alto grau quando há ao menos um foco sem formação glandular de 0,196 mm² (campo de 40×), fora da frente de invasão. Anel de sinete, micropapilar e adenoescamoso são de alto grau; medular tem grau não aplicável.
 @subtipo Mucinoso = lagos de mucina extracelular em mais de 50% do tumor >> neoplasia com glândulas e células flutuando em lagos de mucina extracelular, que ocupam mais de 50% do tumor
 @subtipo Células em anel de sinete = mais de 50% de células isoladas com vacúolo de mucina e núcleo deslocado >> neoplasia constituída por células em anel de sinete, isoladas e em pequenos grupos
 @subtipo Serrilhado = glândulas serrilhadas com citoplasma eosinofílico abundante >> neoplasia com glândulas de contorno serrilhado, revestidas por células com citoplasma eosinofílico abundante
@@ -924,7 +924,6 @@ Diagnóstico* : Hiperplasia adenofibromiomatosa | Outro (especificar)
 @incompativel Dukes; Astler-Coller = classificações em desuso; relatar pelo pTNM
 @nota Recomenda-se a pesquisa de deficiência das proteínas de reparo do DNA (MLH1, PMS2, MSH2 e MSH6) por imuno-histoquímica e/ou de instabilidade de microssatélites, a ser relatada em laudo complementar.
 @nota? Em doença avançada ou metastática, sugere-se a pesquisa de mutações de KRAS, NRAS e BRAF V600E e a avaliação de HER2, conforme indicação clínica.
-@nota? Graduação em dois níveis (OMS 6ª ed.): alto grau quando há ao menos um foco sem formação glandular de 0,196 mm² (campo de 40×), fora da frente de invasão. Anel de sinete, micropapilar e adenoescamoso são de alto grau; medular tem grau não aplicável.
 ## Espécime
 Procedimento* : Hemicolectomia direita | Colectomia transversa | Hemicolectomia esquerda | Sigmoidectomia | Ressecção anterior baixa | Colectomia abdominal total | Amputação abdominoperineal | Outro (especificar) | Não especificado
 ?se Sítio do tumor = Reto | Retossigmoide
@@ -1004,6 +1003,7 @@ Comentários : ___
 @essencial Margem profunda (pedículo) e margem mucosa lateral, com distância do carcinoma à margem
 @essencial Invasão linfovascular, perineural e brotamento tumoral
 @desejavel Imuno-histoquímica de MLH1, PMS2, MSH2 e MSH6, em laudo complementar
+@desejavel Não confundir com deslocamento epitelial (pseudoinvasão) no pedículo: glândulas de adenoma com lâmina própria, hemossiderina e mucina, sem desmoplasia.
 @subtipo Adenoma tubular = glândulas tubulares com displasia, sem vilosidades >> adenoma tubular
 @subtipo Adenoma tubuloviloso = mistura de glândulas tubulares e projeções vilosas (25 a 75%) >> adenoma tubuloviloso
 @subtipo Adenoma viloso = mais de 75% de projeções vilosas >> adenoma viloso
@@ -1012,7 +1012,6 @@ Comentários : ___
 @dif Carcinoma intramucoso = limitado à lâmina própria, sem passar a muscular da mucosa
 @incompativel Dukes; Astler-Coller = classificações em desuso; relatar pelo pTNM
 @nota Recomenda-se a pesquisa de deficiência das proteínas de reparo do DNA (MLH1, PMS2, MSH2 e MSH6) por imuno-histoquímica, a ser relatada em laudo complementar.
-@nota? Não confundir com deslocamento epitelial (pseudoinvasão) no pedículo: glândulas de adenoma com lâmina própria, hemossiderina e mucina, sem desmoplasia.
 ## Espécime
 Procedimento* : Biópsia excisional (polipectomia) | Ressecção endoscópica da mucosa (EMR) | Dissecção endoscópica da submucosa (ESD) | Excisão transanal em disco | Outro (especificar) | Não especificado
 Integridade do espécime : Íntegro | Fragmentado
@@ -1162,6 +1161,7 @@ Comentários : ___
 @essencial Invasão linfovascular e perineural; linfonodos examinados e comprometidos
 @desejavel Adenocarcinoma: HER2, reparo do DNA (MMR) e PD-L1 (CPS); carcinoma de células escamosas: PD-L1
 @desejavel Tumor pouco diferenciado da JEG: CK7 e CDX2 (glandular), CK5/6, p40 e p63 (escamoso), sinaptofisina, cromogranina e INSM1 (neuroendócrino)
+@desejavel Painel para tumor pouco diferenciado da JEG: CK7 e CDX2 (adenocarcinoma), CK5/6, p40 e p63 (escamoso), sinaptofisina, cromogranina e INSM1 (neuroendócrino).
 @subtipo Adenocarcinoma = glândulas atípicas com células colunares, em geral sobre esôfago de Barrett >> neoplasia com glândulas irregulares revestidas por células colunares atípicas
 @subtipo Carcinoma de células escamosas = ninhos de células com pontes intercelulares e queratinização >> neoplasia com ninhos e cordões de células escamosas atípicas, com pontes intercelulares
 @subtipo Basaloide = lóbulos sólidos de células pequenas, paliçada periférica e necrose em comedo >> neoplasia com lóbulos sólidos de células basaloides, paliçada periférica e necrose central
@@ -1177,7 +1177,6 @@ Comentários : ___
 @dif Metástase ou extensão de carcinoma gástrico ou pulmonar = fora da mucosa esofágica, com imuno-histoquímica (TTF-1, CDX2) compatível com a origem
 @incompativel Dukes = classificação em desuso; relatar pelo pTNM
 @nota Sugere-se a avaliação de HER2, proteínas de reparo do DNA (MMR) e PD-L1 (CPS) nos adenocarcinomas, e de PD-L1 nos carcinomas de células escamosas, em laudo complementar, conforme indicação clínica.
-@nota? Painel para tumor pouco diferenciado da JEG: CK7 e CDX2 (adenocarcinoma), CK5/6, p40 e p63 (escamoso), sinaptofisina, cromogranina e INSM1 (neuroendócrino).
 ## Procedimento
 Procedimento* : Esofagectomia | Esofagogastrectomia | Ressecção endoscópica | Outro (especificar) | Não especificado
 Localização do tumor* : Esôfago cervical | Terço superior torácico | Terço médio torácico | Terço inferior torácico | Junção esofagogástrica (epicentro até 2 cm na cárdia) | Estômago proximal / cárdia | Outro (especificar) | Esôfago, sem outra especificação
@@ -1246,6 +1245,7 @@ Comentários : ___
 @essencial Margens (colo, artéria mesentérica superior, colédoco, sulco da veia porta), invasão perineural e linfovascular e linfonodos
 @desejavel Perda de SMAD4 e padrão aberrante de p53 favorecem carcinoma ductal sobre glândulas reativas
 @desejavel Reparo do DNA (MMR) e encaminhamento para aconselhamento genético (BRCA1/2, PALB2)
+@desejavel Imuno útil: perda nuclear de SMAD4 (DPC4) e padrão aberrante de p53 favorecem adenocarcinoma ductal sobre glândulas reativas.
 @subtipo Coloide = mais de 50% de lagos de mucina com epitélio flutuante >> neoplasia com lagos de mucina extracelular, que ocupam mais de 50% do tumor
 @subtipo Adenoescamoso = componentes glandular e escamoso malignos (30% ou mais escamoso) >> neoplasia com componentes glandular e escamoso atípicos
 @subtipo Medular = lençóis sólidos com bordas pushing e infiltrado linfoide, sem glândulas >> neoplasia em lençóis sólidos, com bordas expansivas e infiltrado linfoide
@@ -1257,7 +1257,6 @@ Comentários : ___
 @dif Neoplasia sólida pseudopapilar = células discoesas com pseudopapilas, beta-catenina nuclear
 @incompativel adenocarcinoma ducto-lobular; Dukes = termos que não se aplicam ao pâncreas; relatar pelo pTNM
 @nota Sugere-se a pesquisa de proteínas de reparo do DNA (MMR) e o encaminhamento para aconselhamento e teste genético (BRCA1/2, PALB2), conforme diretrizes.
-@nota? Imuno útil: perda nuclear de SMAD4 (DPC4) e padrão aberrante de p53 favorecem adenocarcinoma ductal sobre glândulas reativas.
 ## Procedimento
 Procedimento* : Duodenopancreatectomia (Whipple) | Duodenopancreatectomia com preservação do piloro | Pancreatectomia distal | Pancreatectomia total | Pancreatectomia central | Biópsia excisional (enucleação) | Outro (especificar) | Não especificado
 Localização do tumor* : Cabeça | Processo uncinado | Colo | Corpo | Cauda | Outra (especificar) | Não pode ser determinado | Não especificado
@@ -1328,6 +1327,7 @@ Comentários : ___
 @essencial Margem proximal (base) e margem mesoapendicular; mucina acelular na margem não é margem positiva em LAMN/HAMN
 @desejavel Proteínas de reparo do DNA (MMR) nos adenocarcinomas, em laudo complementar
 @desejavel Pseudomixoma peritoneal: relatar a mucina acelular e, se houver, a presença de células neoplásicas nos depósitos peritoneais
+@desejavel LAMN × HAMN (OMS): HAMN exige atipia citológica de alto grau inequívoca em ≥ 10% das células; invasão infiltrativa com desmoplasia define adenocarcinoma.
 @subtipo LAMN = epitélio mucinoso de baixo grau, perda da muscular da mucosa e crescimento expansivo >> neoplasia mucinosa de baixo grau, com crescimento expansivo e sem invasão destrutiva
 @subtipo HAMN = atipia citológica de alto grau em 10% ou mais das células, sem invasão destrutiva >> neoplasia mucinosa com atipia de alto grau, de crescimento expansivo
 @subtipo Mucinoso = lagos de mucina com células neoplásicas e invasão destrutiva >> adenocarcinoma com lagos de mucina contendo células neoplásicas
@@ -1336,7 +1336,6 @@ Comentários : ___
 @dif Pólipo serrilhado ou adenoma apendicular = displasia confinada à mucosa, sem fibrose da parede nem crescimento expansivo mucinoso
 @dif Tumor neuroendócrino = ninhos de células com cromatina em sal e pimenta e sinaptofisina e cromogranina positivas
 @nota? Recomenda-se a pesquisa de proteínas de reparo do DNA (MMR) nos adenocarcinomas, em laudo complementar.
-@nota? LAMN × HAMN (OMS): HAMN exige atipia citológica de alto grau inequívoca em ≥ 10% das células; invasão infiltrativa com desmoplasia define adenocarcinoma.
 ## Espécime
 Procedimento* : Apendicectomia | Colectomia direita | Cecectomia | Outro (especificar)
 ## Tumor
@@ -1414,7 +1413,8 @@ Comentários : ___
 @dif Colangiocarcinoma intra-hepático = glândulas com mucina e estroma desmoplásico, CK7 e CK19 positivas
 @dif Metástase = padrão glandular ou neuroendócrino, sem diferenciação hepatocelular e glipican-3 e HepPar-1 negativos
 @incompativel hepatoma = o termo atual é carcinoma hepatocelular
-@nota? Quando houver mais de um grau, relatar o pior grau e o predominante. Imuno de apoio: glipican-3, glutamina sintetase (difusa), HSP70; CK7/CK19 para avaliar reação ductular (invasão estromal).
+@nota? A avaliação imuno-histoquímica complementar (glipican-3, glutamina sintetase, HSP70 e/ou CK7/CK19) poderá ser realizada para confirmação diagnóstica, se clinicamente indicada.
+@nota? Recomenda-se correlação com achados clínico-laboratoriais (alfa-fetoproteína e sorologias virais) e exames de imagem.
 ## Procedimento
 Procedimento* : Hepatectomia parcial / segmentectomia | Hepatectomia maior (lobectomia) | Transplante (explante) | Ressecção em cunha | Hepatectomia total | Outro (especificar) | Não especificado
 ## Tumor
@@ -3698,7 +3698,7 @@ Comentários : ___
 @sinoptico nao
 @diag Tireoide ({Procedimento}) – {Diagnóstico}[, medindo {Maior nódulo}][. {Achados associados}][. {Malignidade}].
 @micro <p>Cortes histológicos da tireoide exibem {múltiplos nódulos de folículos de tamanhos variados, com coloide abundante, fibrose, hemorragia e macrófagos, sem cápsula completa (doença nodular / hiperplasia nodular)|nódulo solitário completamente encapsulado, de padrão folicular, sem alterações nucleares do carcinoma papilífero e sem invasão capsular ou vascular (adenoma folicular)|nódulo encapsulado de células oncocíticas, sem invasão capsular ou vascular (adenoma de células oncocíticas)|nódulo encapsulado de padrão folicular com alterações nucleares do carcinoma papilífero, sem invasão, sem papilas verdadeiras e sem necrose (NIFTP)|infiltrado linfoplasmocitário difuso com centros germinativos e metaplasia oncocítica dos folículos (tireoidite linfocítica crônica)|parênquima tireoidiano sem alterações significativas}{, com tireoidite linfocítica focal|}. {Não se identifica malignidade nos cortes examinados|__}.</p>
-@nota? NIFTP exige exame de toda a interface cápsula–tumor e exclusão de invasão, papilas verdadeiras, necrose e mitoses aumentadas.
+@desejavel NIFTP exige exame de toda a interface cápsula–tumor e exclusão de invasão, papilas verdadeiras, necrose e mitoses aumentadas.
 ## Diagnóstico
 Procedimento* : tireoidectomia total | lobectomia direita | lobectomia esquerda | istmectomia | nodulectomia
 Diagnóstico* : doença nodular da tireoide (hiperplasia nodular) | adenoma folicular | adenoma de células oncocíticas | neoplasia folicular não invasiva com núcleos de tipo papilífero (NIFTP) | tireoidite linfocítica crônica (Hashimoto) | doença de Graves (hiperplasia difusa) | tireoide sem alterações significativas | Outro (especificar)
@@ -4312,7 +4312,7 @@ Neoplasia* : Ausência de neoplasia maligna neste material | Carcinoma presente 
 @sinoptico nao
 @diag Ovário {Lateralidade} – {Diagnóstico}[, medindo {Tamanho}][. {Achados adicionais}][. {Malignidade}].
 @micro <p>Cortes histológicos do ovário exibem {cisto revestido por camadas de células da granulosa e da teca, sem atipia (cisto folicular)|cisto com parede de células luteinizadas e conteúdo hemorrágico (corpo lúteo hemorrágico)|cisto revestido por epitélio de tipo endometrial com estroma endometrial e macrófagos com hemossiderina (endometrioma)|cisto revestido por epiderme com anexos cutâneos, tecido adiposo e outros tecidos maduros (teratoma cístico maduro)|cisto revestido por epitélio seroso ciliado de tipo tubário, sem estratificação ou atipia (cistoadenoma seroso)|cistos revestidos por epitélio seroso com estroma fibroso abundante (cistoadenofibroma seroso)|cisto multilocular revestido por epitélio mucinoso de tipo gastrointestinal, sem atipia (cistoadenoma mucinoso)|proliferação de células fusiformes com estroma colagenoso (fibroma)|proliferação de células de citoplasma pálido lipídico (tecoma)|proliferação serosa com papilas hierarquizadas, estratificação, destacamento de células e atipia leve a moderada, sem invasão destrutiva (tumor seroso borderline)|epitélio mucinoso estratificado com atipia leve a moderada, sem invasão estromal (tumor mucinoso borderline)|cápsula e estroma ovariano sem lesão cística significativa}{. Há microinvasão (foco menor que 5 mm)|. Superfície ovariana acometida|. Superfície ovariana livre|}. {Não se identifica malignidade nos cortes examinados|__}.</p>
-@nota? Tumor borderline: recomenda-se amostragem de 1 bloco por centímetro (2 por cm nos mucinosos) e avaliação de implantes e da superfície.
+@desejavel Tumor borderline: recomenda-se amostragem de 1 bloco por centímetro (2 por cm nos mucinosos) e avaliação de implantes e da superfície.
 ## Diagnóstico
 Lateralidade* : direito | esquerdo
 Diagnóstico* : cisto folicular | corpo lúteo hemorrágico | cisto de corpo lúteo | endometrioma (cisto endometriótico) | teratoma cístico maduro | cistoadenoma seroso | cistoadenofibroma seroso | cistoadenoma mucinoso | cistoadenoma seromucinoso | fibroma | tecoma | tumor de Brenner benigno | tumor seroso borderline | tumor seroso borderline, variante micropapilar | tumor mucinoso borderline | tumor seromucinoso borderline | ovário sem alterações significativas | Outro (especificar)
@@ -6338,7 +6338,7 @@ Comentários : ___
 @dif Neoplasia sólida pseudopapilar = beta-catenina nuclear, CD10 e perda de E-caderina
 @dif Carcinoma neuroendócrino = pouco diferenciado, TP53 e RB1 alterados
 @dif Metástase de carcinoma renal de células claras = PAX8 positivo, cromogranina negativa
-@nota? Em doença avançada, sugerir avaliação de DAXX/ATRX e MEN1 conforme a clínica.
+@nota? Em doença avançada, sugere-se avaliação de DAXX/ATRX e MEN1, conforme indicação clínica.
 ## Clínico
 História clínica :: Doença de von Hippel-Lindau | Neoplasia endócrina múltipla tipo 1 | Síndrome de câncer de pâncreas familiar | Síndrome hipoglicêmica | Eritema migratório necrolítico | Diarreia aquosa | Hipergastrinemia | Síndrome de Zollinger-Ellison | Outro (especificar) | Não especificado
 Tipo funcional do tumor neuroendócrino do pâncreas :: Insulinoma | Gastrinoma | VIPoma | Glucagonoma | Somatostatinoma | Tumor neuroendócrino produtor de ACTH | Tumor neuroendócrino produtor de serotonina | Outro (especificar) | Não aplicável (tumor não funcionante) | Não pode ser determinado (estado funcional desconhecido)
@@ -6538,6 +6538,7 @@ Comentários : ___
 @essencial Usar um escore validado e relatá-lo (Weiss ou Weiss modificado; no oncocítico, Lin-Weiss-Bisceglia).
 @essencial Dimensão, peso da glândula e extensão ao tecido periadrenal e órgãos vizinhos.
 @desejavel IHQ para confirmar origem cortical: SF1, inibina, melan-A; Ki-67.
+@desejavel Tumor em pediatria: o grau mitótico do checklist só vale para adultos; considerar critérios próprios para crianças.
 @subtipo Convencional = cortical com citoplasma eosinofílico ou claro, ninhos e lâminas >> neoplasia epitelial composta por células poligonais, de citoplasma eosinofílico ou claro e núcleo pleomórfico
 @subtipo Oncocítico = mais de 90% de células eosinofílicas granulares >> neoplasia composta por células de citoplasma amplo, eosinofílico e granular
 @subtipo Mixoide = matriz mixoide abundante >> cordões de células eosinofílicas imersos em matriz mixoide
@@ -6546,7 +6547,6 @@ Comentários : ___
 @dif Feocromocitoma = ninhos (Zellballen), cromogranina e GATA3 positivos, SF1 negativo
 @dif Metástase (carcinoma renal de células claras, melanoma, pulmão) = SF1 e melan-A negativos, clínica de primário
 @incompativel zellballen; sustentacular = padrão de feocromocitoma/paraganglioma, não de carcinoma cortical
-@nota? Tumor em pediatria: o grau mitótico do checklist só vale para adultos; considerar critérios próprios para crianças.
 ## Clínico
 Faixa etária do paciente : Adulto (mais de 18 anos) | Pediátrico (18 anos ou menos)
 História clínica (especificar) : ___
@@ -6616,12 +6616,12 @@ Comentários : ___
 @essencial Tumores múltiplos: relatar cada um.
 @desejavel IHQ: GATA3, cromogranina, sinaptofisina; S100 nas sustentaculares; SDHB (perda orienta mutação de SDHx).
 @desejavel Sugerir aconselhamento genético: grande parte dos casos se associa a síndromes hereditárias.
+@desejavel Não há critério histológico seguro de malignidade: o diagnóstico de metástase decide a malignidade. Escores (PASS, GAPP) apenas estimam risco.
 @subtipo Feocromocitoma = paragangliomas da medula adrenal >> neoplasia em ninhos (Zellballen) na medula adrenal
 @subtipo Paraganglioma = fora da adrenal, com a mesma morfologia >> ninhos de células poligonais com células sustentaculares
 @dif Carcinoma adrenocortical = SF1 positivo, cromogranina negativa; sem Zellballen
 @dif Carcinoma de células renais ou metástase = citoqueratina e PAX8 positivos, GATA3 e sinaptofisina negativos
 @dif Tumor neuroendócrino (NET) = citoqueratina forte, sem sustentaculares
-@nota? Não há critério histológico seguro de malignidade: o diagnóstico de metástase decide a malignidade. Escores (PASS, GAPP) apenas estimam risco.
 ## Clínico
 História clínica :: História familiar de paraganglioma/feocromocitoma ou de síndrome genética (especificar) |  | História pessoal de paraganglioma/feocromocitoma ou síndrome genética (especificar)
 Status funcional* : Funcionante do ponto de vista bioquímico | Não funcionante (bioquimicamente não funcionante) | Análise bioquímica não realizada | Não conhecido (nenhuma informação fornecida) | Outro (especificar)
@@ -6803,12 +6803,12 @@ Comentários : ___
 @essencial Mencionar o padrão de invasão de Silva nos adenocarcinomas associados ao HPV.
 @desejavel p16 (bloqueio nuclear e citoplasmático difuso) e/ou HPV in situ/PCR para classificar como associado ao HPV.
 @desejavel IHQ neuroendócrina (sinaptofisina, cromogranina, CD56) se houver componente neuroendócrino.
+@desejavel Informar o tipo de espécime (conização, LEEP) e a orientação das margens, se houver.
 @subtipo Padrão A de Silva = glândulas bem delimitadas, sem invasão destrutiva >> Padrão A de Silva: glândulas bem delimitadas, sem invasão destrutiva do estroma.
 @subtipo Padrão C de Silva = invasão difusa, com glândulas fusionadas e reação desmoplásica >> Padrão C de Silva: invasão destrutiva, com glândulas fusionadas e desmoplasia.
 @dif Lesão escamosa intraepitelial de alto grau (HSIL) = sem invasão do estroma, membrana basal preservada
 @dif Adenocarcinoma in situ = glândulas atípicas sem invasão do estroma
 @dif Endometriose/hiperplasia microglandular = sem atipia nem mitoses atípicas
-@nota? Informar o tipo de espécime (conização, LEEP) e a orientação das margens, se houver.
 ## Espécime
 Procedimento* : Conização com bisturi frio | Excisão com alça eletrocirúrgica (LEEP) / excisão em alça grande da zona de transformação (LLETZ) | Outro (especificar) | Não especificado
 ## Tumor
@@ -7641,6 +7641,7 @@ Comentários : ___
 @essencial Contar fragmentos e quantificar a extensão do tumor (mm e porcentagem de cada fragmento).
 @essencial Registrar carcinoma intraductal, padrão cribriforme, invasão perineural, extensão extraprostática, invasão de vesícula seminal se presente.
 @desejavel IHQ: p63/CK de alto peso molecular e AMACR (racemase) em lesões duvidosas; PSA e NKX3.1 em tumores indiferenciados.
+@desejavel Em biópsias, registre se há invasão de tecido extraprostático (gordura) no fragmento.
 @subtipo Padrão cribriforme = ilhas arredondadas de glândulas fusionadas, com lúmen em crivo >> Glândulas fusionadas em padrão cribriforme, sem camada basal.
 @subtipo Carcinoma intraductal = proliferação dentro de ductos preservados, com camada basal >> Proliferação atípica em ductos preexistentes, com células basais preservadas.
 @dif Atrofia parcial = glândulas pequenas com camada basal e núcleos sem atipia
@@ -7648,7 +7649,6 @@ Comentários : ___
 @dif PIN de alto grau = proliferação em ácinos, com camada basal presente
 @dif Adenose = lóbulo circunscrito de glândulas pequenas com camada basal
 @incompativel gleason 2; gleason 3+2; gleason 4+1 = escore total abaixo de 6 não se usa em biópsia
-@nota? Em biópsias, registre se há invasão de tecido extraprostático (gordura) no fragmento.
 ## Tumor
 Efeito do tratamento* :: Sem terapia pré-operatória conhecida | Não identificado | Efeito da radioterapia presente | Efeito da terapia hormonal presente | Outro(s) efeito(s) da terapia presente(s) (especificar) | Não pode ser determinado
 ?se Efeito do tratamento = Não pode ser determinado
@@ -8556,12 +8556,12 @@ Comentários : ___
 @essencial Invasão linfovascular, perineural, óssea, margens (distância ao tumor), linfonodos e extensão extranodal.
 @desejavel IHQ: p16 não define HPV na cavidade oral; só se necessário.
 @desejavel Displasia adjacente: grau.
+@desejavel Profundidade de invasão: medir da membrana basal normal adjacente à frente mais profunda, sem confundir com espessura do tumor.
 @subtipo Verrucoso = exofítico, bem diferenciado, borda empurrante >> Carcinoma verrucoso.
 @subtipo Basaloide = células pequenas com paliçada e necrose em comedo >> Carcinoma de células escamosas basaloide.
 @subtipo Fusocelular = células fusiformes pleomórficas >> Carcinoma escamoso fusocelular.
 @dif Hiperplasia pseudoepiteliomatosa = sem atipia significativa
 @dif Ulceração traumática = sem células atípicas infiltrando
-@nota? Profundidade de invasão: medir da membrana basal normal adjacente à frente mais profunda, sem confundir com espessura do tumor.
 ## Espécime
 Procedimento* :: Excisão | Glossectomia (especificar) | Ressecção da mucosa jugal (especificar) | Mandibulectomia (especificar) | Maxilectomia (especificar) | Palatectomia | Esvaziamento cervical (linfonodos) (especificar) | Outro (especificar) | Não especificado
 ## Tumor
@@ -9042,12 +9042,12 @@ Comentários : ___
 @essencial Registrar matriz (condroide, osteoide, fibrosa), necrose e mitoses.
 @essencial Correlacionar com imagem: localização, padrão de destruição e idade.
 @desejavel IHQ e molecular conforme o tipo: SATB2, CD99, FLI1/ERG, NKX2-2, H3F3A (tumor de células gigantes), IDH1/2, MDM2/CDK4, brachyury.
+@desejavel Registre o método de descalcificação.
 @dif Callus/fratura reparada = matriz osteoide irregular com osteoblastos sem atipia
 @dif Osteomielite = infiltrado inflamatório misto
 @dif Metástase = tumor epitelial ou outro primário; pesquisar história
 @dif Linfoma ou plasmocitoma = CD45 ou CD138 positivos
 @incompativel fnclcc = grau de partes moles, não de osso
-@nota? Registre o método de descalcificação.
 ## Clínico
 Síndrome associada : Síndrome de Li-Fraumeni | Síndrome de Mazabraud | Doença de Ollier | Síndrome de Maffucci | Exostoses múltiplas hereditárias | Outro (especificar) | Não especificado
 Achados radiológicos : Especificar | Não disponível
@@ -9416,10 +9416,10 @@ Comentários : ___
 @essencial Localização e lateralidade do espécime e tipo de procedimento.
 @desejavel IHQ: IDH1 R132H, ATRX, p53, H3 K27M, Ki-67, GFAP, OLIG2 conforme o caso.
 @desejavel Metilação, sequenciamento e 1p/19q quando a histologia não fecha o diagnóstico.
+@desejavel Gliomas difusos: sem IDH e H3 informados, escreva diagnóstico morfológico provisório e deixe a integração para o complementar.
 @dif Gliomas x reação gliótica = reação não tem atipia nem celularidade atípica contínua e mantém arquitetura
 @dif Metástase x tumor primário = IHQ e história clínica
 @dif Linfoma primário do SNC x glioma = padrão angiocêntrico, CD20 e CD45
-@nota? Gliomas difusos: sem IDH e H3 informados, escreva diagnóstico morfológico provisório e deixe a integração para o complementar.
 ## Clínico
 História de terapia prévia para esta neoplasia : Não administrado | Não conhecido | Administrado
 História de tumor prévio e/ou síndrome familiar (não a neoplasia atual) : Não conhecido | Conhecido (especificar) | Não especificado
@@ -10160,6 +10160,6 @@ Especificar o marcador e os resultados (repetir até 20 vezes) (IHQ de PD-L1) : 
 ## Comentários
 Comentários : ___
 </script>
-<script src="entrada-3.0.5.js"></script>
+<script src="entrada-3.0.6.js"></script>
 </body>
 </html>
