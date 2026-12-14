@@ -1280,6 +1280,8 @@ body.resizing * { cursor:col-resize!important; }
 .v2-grande .g-previa p { margin:0 0 5px!important; }
 .v2-grande .g-pe { flex:none; display:flex; align-items:center; gap:10px; padding:12px 20px; border-top:1px solid var(--p-linha); }
 .v2-grande .g-espaco { flex:1; }
+.v2-grande .g-atalhos { flex:1; text-align:center; font-size:11px; color:var(--muted); opacity:.85; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:0 8px; }
+.v2-grande .g-atalhos kbd { font:600 10.5px var(--f-body); color:var(--accent); background:transparent; border:0; padding:0; }
 .tutu-v2 .v2-grande .g-pe button { padding:9px 18px; border-radius:999px; font:600 13px var(--f-body); text-transform:none; letter-spacing:0; box-shadow:none; cursor:pointer; }
 .tutu-v2 .v2-grande .g-descartar { border:1px solid var(--line); background:transparent; color:var(--text); }
 .tutu-v2 .v2-grande .g-falta { border:0; background:var(--p-falta); color:var(--p-falta-tx); }
@@ -1297,6 +1299,7 @@ body.resizing * { cursor:col-resize!important; }
   .v2-grande .g-topo { padding:10px 14px; gap:10px; flex-wrap:wrap; } .v2-grande .g-prog i { width:90px; }
   #v2Checklist.em-grande { padding:0 14px; }
   .v2-grande .g-pe { padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px)); flex-wrap:wrap; }
+  .v2-grande .g-atalhos { display:none; }
   .v2-grande .g-concluir { flex:1 1 100%; order:-1; }
 }
 .gap-pop .row .meta { font:11.5px/1.4 var(--f-body); color:var(--muted); }
@@ -1395,8 +1398,9 @@ body.resizing * { cursor:col-resize!important; }
 .tutu-v2 .v2-grande .g-aba[aria-selected="true"] { background:var(--paper); color:var(--text); box-shadow:0 1px 3px rgba(40,30,60,.14); }
 .tutu-v2 .v2-grande .g-aba[hidden] { display:none; }
 .tutu-v2 .v2-grande .g-aba:focus-visible { outline:2px solid var(--focus); }
-.v2-grande .g-ajuda-foco { padding:12px 15px; border-radius:13px; background:var(--p-lilac); color:var(--text); font-size:13.5px; line-height:1.55; }
-.v2-grande .g-previa .ajuda-nome { font-size:13.5px; margin-bottom:5px; }
+.v2-grande .g-ajuda-foco { flex:none; margin-top:8px; max-height:44%; overflow:auto; padding:11px 13px; border-radius:13px; background:var(--p-lilac); color:var(--text); font-size:12.5px; line-height:1.5; scrollbar-width:thin; }
+.v2-grande .g-ajuda-foco .ajuda-nome { font-size:12.5px; margin-bottom:4px; }
+.v2-grande .g-ajuda-foco .ajuda-corpo p { font-size:12.5px!important; line-height:1.48!important; }
 .v2-grande .g-ajuda-foco[hidden], .v2-grande .g-guia-corpo[hidden], .v2-grande .g-previa-corpo[hidden] { display:none; }
 .v2-grande .g-previa .ajuda-corpo p, .v2-grande .g-previa .guia-sub p, .v2-grande .g-previa li { font-size:13.5px!important; line-height:1.5!important; }
 .v2-grande .g-guia-corpo .img-mini { width:calc(50% - 4px); }
