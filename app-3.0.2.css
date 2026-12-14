@@ -1192,12 +1192,15 @@ body.tutu-v2.sepia-night { --p-falta:#4a2735; --p-falta-tx:#f3bccd; --p-linha:rg
   #tutuApp:not(.compact) { --v2-rw:clamp(280px, var(--v2-right-width,440px), calc(100vw - 190px - 450px)); }
   #tutuApp.left-mini:not(.compact) { --v2-rw:clamp(280px, var(--v2-right-width,440px), calc(100vw - 56px - 450px)); }
 }
-#v2Right { position:relative; }
+#v2Right, #v2Left { position:relative; }
 .v2-alca { position:absolute; left:0; top:0; bottom:0; z-index:30; width:10px; cursor:col-resize; touch-action:none; outline:none; }
+.v2-alca-esq { left:auto; right:0; }
 .v2-alca::after { content:""; position:absolute; left:4px; top:0; bottom:0; width:2px; border-radius:2px; background:transparent; transition:background .15s ease; }
+.v2-alca-esq::after { left:auto; right:4px; }
 .v2-alca:hover::after, body.resizing .v2-alca::after { background:color-mix(in srgb, var(--accent) 45%, transparent); }
 .v2-alca:focus-visible::after { width:3px; left:3px; background:var(--focus); }
-#tutuApp.right-mini .v2-alca, #tutuApp.compact .v2-alca { display:none; }
+.v2-alca-esq:focus-visible::after { left:auto; right:3px; }
+#tutuApp.right-mini .v2-alca:not(.v2-alca-esq), #tutuApp.left-mini .v2-alca-esq, #tutuApp.compact .v2-alca { display:none; }
 body.resizing { cursor:col-resize; user-select:none; }
 body.resizing * { cursor:col-resize!important; }
 @media(max-width:760px) { .v2-alca { display:none!important; } }
@@ -1220,13 +1223,14 @@ body.resizing * { cursor:col-resize!important; }
 #form .frow:focus-within button[data-o] { position:relative; }
 /* o número é um selinho no canto da opção: não ocupa espaço, então nada desloca debaixo do mouse ao focar */
 #form .frow:focus-within button[data-o]:nth-child(-n+9)::before { content:counter(op); position:absolute; left:-3px; top:-7px; min-width:12px; padding:0 3px; border-radius:7px; background:var(--panel-2); color:var(--muted); font:600 9.5px/14px var(--f-body); text-align:center; pointer-events:none; }
-/* ---------- popover das lacunas: opção em foco bem visível ---------- */
-.gap-pop button.opt:focus { background:var(--accent); color:var(--paper); outline:none; }
-.gap-pop button.opt:focus .n { color:inherit; }
+/* ---------- teclado: foco nítido no checklist e no popover das lacunas ---------- */
+#form .fctl button[data-o]:focus { outline:2px solid var(--accent); outline-offset:1px; box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+.tutu-v2 .gap-pop button.opt:focus, .gap-pop button.opt:focus { background:var(--accent); color:var(--paper); outline:none; }
+.tutu-v2 .gap-pop button.opt:focus .n, .gap-pop button.opt:focus .n { color:inherit; }
 .gap-pop .row > button:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
 .gap-pop .row input:focus { border-color:var(--accent); outline:2px solid color-mix(in srgb, var(--accent) 35%, transparent); }
 /* ---------- checklist grande ---------- */
-.v2-grande { padding:0; border:1px solid var(--line); border-radius:20px; background:var(--panel); color:var(--text); font:13px/1.45 var(--f-body); width:min(1280px,96vw); height:92vh; max-width:none; max-height:none; box-shadow:0 24px 70px rgba(30,20,50,.28); overflow:hidden; }
+.v2-grande { padding:0; border:1px solid var(--line); border-radius:20px; background:var(--panel); color:var(--text); font:13px/1.45 var(--f-body); width:min(1560px,96vw); height:94vh; max-width:none; max-height:none; box-shadow:0 24px 70px rgba(30,20,50,.28); overflow:hidden; }
 .v2-grande[open] { display:flex; flex-direction:column; }
 .v2-grande::backdrop { background:rgba(40,30,60,.38); backdrop-filter:blur(2px); }
 .v2-grande .g-topo { flex:none; display:flex; align-items:center; gap:20px; padding:14px 20px; border-bottom:1px solid var(--p-linha); }
@@ -1237,10 +1241,10 @@ body.resizing * { cursor:col-resize!important; }
 .v2-grande .g-prog i { display:block; width:190px; height:8px; border-radius:999px; background:var(--panel-2); overflow:hidden; }
 .v2-grande .g-prog b { display:block; height:100%; border-radius:999px; background:var(--accent); transition:width .25s ease; }
 .tutu-v2 .v2-grande .g-x { flex:none; width:32px; height:32px; padding:0; border:0; border-radius:50%; background:var(--panel-2); color:var(--text); box-shadow:none; font-size:14px; cursor:pointer; }
-.v2-grande .g-corpo { flex:1; min-height:0; display:grid; grid-template-columns:210px minmax(0,1fr) 320px; }
-.v2-grande .g-indice, .v2-grande .g-previa { min-height:0; overflow:auto; padding:14px 12px; scrollbar-width:thin; }
+.v2-grande .g-corpo { flex:1; min-height:0; display:grid; grid-template-columns:var(--g-indice-w,200px) minmax(0,1fr) var(--g-previa-w,440px); }
+.v2-grande .g-indice, .v2-grande .g-previa { position:relative; min-height:0; overflow:auto; padding:14px 12px; scrollbar-width:thin; }
 .v2-grande .g-indice { display:flex; flex-direction:column; gap:3px; border-right:1px solid var(--p-linha); }
-.v2-grande .g-previa { border-left:1px solid var(--p-linha); padding:16px 18px; background:color-mix(in srgb, var(--paper) 55%, transparent); }
+.v2-grande .g-previa { border-left:1px solid var(--p-linha); padding:16px 20px; background:color-mix(in srgb, var(--paper) 60%, transparent); }
 .v2-grande h3 { margin:0 0 8px; font:600 11px/1.3 var(--f-body); letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
 .tutu-v2 .v2-grande .g-sec { display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; padding:8px 10px; border:0; border-radius:10px; background:transparent; color:var(--text); box-shadow:none; text-align:left; text-transform:none; letter-spacing:0; font:500 12.5px/1.35 var(--f-body); cursor:pointer; }
 .tutu-v2 .v2-grande .g-sec:hover { background:var(--panel-2); }
@@ -1262,7 +1266,7 @@ body.resizing * { cursor:col-resize!important; }
 #v2Checklist.em-grande .field { font-size:14px; padding:8px 12px; }
 .v2-grande .g-previa-corpo { display:flex; flex-direction:column; gap:14px; }
 .v2-grande .g-bloco-t { margin-bottom:4px; }
-.v2-grande .g-previa p, .v2-grande .g-previa div, .v2-grande .g-previa span { font-family:var(--f-body)!important; font-size:12.5px!important; line-height:1.5!important; color:var(--text); }
+.v2-grande .g-previa p, .v2-grande .g-previa div, .v2-grande .g-previa span { font-family:var(--f-body)!important; font-size:13.5px!important; line-height:1.55!important; color:var(--text); }
 .v2-grande .g-previa p { margin:0 0 5px!important; }
 .v2-grande .g-pe { flex:none; display:flex; align-items:center; gap:10px; padding:12px 20px; border-top:1px solid var(--p-linha); }
 .v2-grande .g-espaco { flex:1; }
@@ -1272,10 +1276,14 @@ body.resizing * { cursor:col-resize!important; }
 .tutu-v2 .v2-grande .g-falta.ok { background:var(--p-lilac); color:var(--accent); cursor:default; }
 .tutu-v2 .v2-grande .g-concluir { border:0; background:var(--accent); color:var(--paper); }
 .tutu-v2 .v2-grande .g-pe button:focus-visible, .tutu-v2 .v2-grande .g-x:focus-visible, .tutu-v2 .v2-grande .g-sec:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
-@media(max-width:1149px) { .v2-grande .g-corpo { grid-template-columns:210px minmax(0,1fr); } .v2-grande .g-previa { display:none; } }
+@media(max-width:1149px) {
+  .v2-grande .g-corpo { grid-template-columns:var(--g-indice-w,190px) minmax(0,1fr); grid-template-rows:minmax(0,1.35fr) minmax(240px,0.95fr); }
+  .v2-grande .g-previa { grid-column:1 / -1; border-left:0; border-top:1px solid var(--p-linha); padding:16px 22px; }
+  .v2-grande .g-alca-previa { display:none; }
+}
 @media(max-width:760px) {
   .v2-grande { width:100vw; height:100dvh; border-radius:0; border:0; }
-  .v2-grande .g-corpo { grid-template-columns:minmax(0,1fr); } .v2-grande .g-indice { display:none; }
+  .v2-grande .g-corpo { grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) minmax(180px,0.65fr); } .v2-grande .g-indice, .v2-grande .g-alca-indice { display:none; }
   .v2-grande .g-topo { padding:10px 14px; gap:10px; flex-wrap:wrap; } .v2-grande .g-prog i { width:90px; }
   #v2Checklist.em-grande { padding:0 14px; }
   .v2-grande .g-pe { padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px)); flex-wrap:wrap; }
@@ -1371,14 +1379,15 @@ body.resizing * { cursor:col-resize!important; }
 #v2Checklist.em-grande #guiaLat { display:none!important; }
 #v2Checklist.em-grande #checkConfere { flex:none; margin:14px 0 0; }
 .v2-grande .g-previa { display:flex; flex-direction:column; gap:12px; }
-.v2-grande .g-abas { display:flex; gap:4px; padding:3px; border-radius:999px; background:var(--panel-2); }
-.tutu-v2 .v2-grande .g-aba { flex:1; padding:6px 8px; border:0; border-radius:999px; background:transparent; color:var(--muted); box-shadow:none; font:600 11.5px var(--f-body); text-transform:none; letter-spacing:0; cursor:pointer; }
+.v2-grande .g-abas { display:flex; gap:4px; padding:4px; border-radius:999px; background:var(--panel-2); flex:none; }
+.tutu-v2 .v2-grande .g-aba { flex:1; padding:8px 12px; border:0; border-radius:999px; background:transparent; color:var(--muted); box-shadow:none; font:600 12.5px/1.2 var(--f-body); text-transform:none; letter-spacing:0; white-space:nowrap; cursor:pointer; }
 .tutu-v2 .v2-grande .g-aba[aria-selected="true"] { background:var(--paper); color:var(--text); box-shadow:0 1px 3px rgba(40,30,60,.14); }
 .tutu-v2 .v2-grande .g-aba[hidden] { display:none; }
 .tutu-v2 .v2-grande .g-aba:focus-visible { outline:2px solid var(--focus); }
-.v2-grande .g-ajuda-foco { padding:10px 12px; border-radius:12px; background:var(--p-lilac); color:var(--text); font-size:12.5px; line-height:1.45; }
+.v2-grande .g-ajuda-foco { padding:12px 15px; border-radius:13px; background:var(--p-lilac); color:var(--text); font-size:13.5px; line-height:1.55; }
+.v2-grande .g-previa .ajuda-nome { font-size:13.5px; margin-bottom:5px; }
 .v2-grande .g-ajuda-foco[hidden], .v2-grande .g-guia-corpo[hidden], .v2-grande .g-previa-corpo[hidden] { display:none; }
-.v2-grande .g-previa .ajuda-corpo p, .v2-grande .g-previa .guia-sub p, .v2-grande .g-previa li { font-size:12.5px!important; }
+.v2-grande .g-previa .ajuda-corpo p, .v2-grande .g-previa .guia-sub p, .v2-grande .g-previa li { font-size:13.5px!important; line-height:1.5!important; }
 .v2-grande .g-guia-corpo .img-mini { width:calc(50% - 4px); }
 @media(max-width:760px) { .ajuda-tip { max-width:calc(100vw - 16px); } .img-quadro { padding:12px 8px 4px; } .img-nav.ant { left:4px; } .img-nav.prox { right:4px; } }
 .v2-grande .g-prog[hidden] { display:none; }
