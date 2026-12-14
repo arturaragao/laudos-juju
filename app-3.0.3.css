@@ -350,7 +350,8 @@ body.tutu-v2 *::-webkit-scrollbar-corner, body.tutu-v2::-webkit-scrollbar-corner
 #v2Right > .v2-footer-actions { display:flex; flex-direction:column; flex-wrap:nowrap; align-items:stretch; flex-shrink:0; margin-top:auto; }
 #tutuApp.right-mini #v2Right > .v2-footer-actions { display:flex; flex-direction:column; flex-wrap:nowrap; align-items:stretch; flex-shrink:0; margin-top:auto; }
 @media(min-width:768px) {
-  #v2Right { overflow:hidden; min-height:0; }
+  #v2Left, #v2Right { overflow:hidden; min-height:0; }
+  #leftBody { flex:1 1 auto; min-height:0; overflow:hidden; }
   #v2Right > #rightToggle { order:-3; flex-shrink:0; }
   #v2Right > #rightTabs { order:-2; }
   #v2Right > .v2-footer-actions { order:1; }
@@ -465,7 +466,7 @@ body.tutu-v2.sepia-night #setModal.v2-settings { background:rgba(13,10,14,.68); 
 #tutuApp.compact #v2Center > .fmt-bar { position:static; }
 .tutu-v2 #tutuApp.focus-mode { grid-template-columns:0 minmax(0,1fr) 0; }
 #tutuApp.focus-mode #v2Left, #tutuApp.focus-mode #v2Right { visibility:hidden; }
-@media(max-width:1100px) { .tutu-v2 #tutuApp:not(.compact) { grid-template-columns:190px minmax(0,1fr) var(--v2-rw,280px); } .tutu-v2 #tutuApp.left-mini:not(.compact) { grid-template-columns:56px minmax(0,1fr) var(--v2-rw,280px); } .tutu-v2 #tutuApp.right-mini:not(.compact) { grid-template-columns:190px minmax(0,1fr) 64px; } .tutu-v2 #tutuApp.left-mini.right-mini:not(.compact) { grid-template-columns:56px minmax(0,1fr) 64px; } #v2Center { padding-inline:12px; } .tutu-v2 #laudo { padding-inline:28px; } }
+@media(max-width:1100px) { .tutu-v2 #tutuApp:not(.compact) { grid-template-columns:var(--v2-left-width,190px) minmax(0,1fr) var(--v2-rw,280px); } .tutu-v2 #tutuApp.left-mini:not(.compact) { grid-template-columns:56px minmax(0,1fr) var(--v2-rw,280px); } .tutu-v2 #tutuApp.right-mini:not(.compact) { grid-template-columns:var(--v2-left-width,190px) minmax(0,1fr) 64px; } .tutu-v2 #tutuApp.left-mini.right-mini:not(.compact) { grid-template-columns:56px minmax(0,1fr) 64px; } #v2Center { padding-inline:12px; } .tutu-v2 #laudo { padding-inline:28px; } }
 @media(prefers-reduced-motion:reduce) { .tutu-v2 *, .tutu-v2 *::before, .tutu-v2 *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
 @media print { body.tutu-v2 { overflow:visible; } .tutu-v2 #laudo { font:11pt Arial!important; color:#000; background:#fff; box-shadow:none; } #v2Top,#v2Left,#v2Right,#v2Footer,#commandPalette { display:none!important; } }
 .tutu-v2 #settingsTop { font-size: 17px; line-height: 1; padding: 3px 7px; min-width: 32px; min-height: 30px; }
@@ -918,7 +919,7 @@ body.tutu-v2:not(.sepia-night) #laudo { background:#ffffff; border-color:transpa
 #ferrDialog .ferr-ajuda-fixa:empty { display:block; background:transparent; border:1px dashed color-mix(in srgb, var(--p-lilac, #e9e2f5) 80%, transparent); }
 .tutu-v2 #tutuApp.v2-sem-lateral.right-mini { grid-template-columns:var(--v2-left-width,240px) minmax(0,1fr) 50px; }
 .tutu-v2 #tutuApp.v2-sem-lateral.left-mini.right-mini { grid-template-columns:56px minmax(0,1fr) 50px; }
-@media(max-width:1100px) { .tutu-v2 #tutuApp.v2-sem-lateral.right-mini:not(.compact) { grid-template-columns:190px minmax(0,1fr) 50px; } .tutu-v2 #tutuApp.v2-sem-lateral.left-mini.right-mini:not(.compact) { grid-template-columns:56px minmax(0,1fr) 50px; } }
+@media(max-width:1100px) { .tutu-v2 #tutuApp.v2-sem-lateral.right-mini:not(.compact) { grid-template-columns:var(--v2-left-width,190px) minmax(0,1fr) 50px; } .tutu-v2 #tutuApp.v2-sem-lateral.left-mini.right-mini:not(.compact) { grid-template-columns:56px minmax(0,1fr) 50px; } }
 #tutuApp.v2-sem-lateral #v2Right { padding:10px 4px; }
 #tutuApp.v2-sem-lateral #rightToggle, #tutuApp.v2-sem-lateral #rightTab0, #tutuApp.v2-sem-lateral #rightTab2 { display:none!important; }
 #tutuApp.v2-sem-lateral #rightTabs { background:transparent; padding:0; }
@@ -1043,6 +1044,17 @@ body.tutu-v2:not(.sepia-night) #caseTabs .case-close { color:#65596f; }
 .rv-card .rv-diff ins{color:color-mix(in srgb,var(--ok) 62%,var(--text))}
 .rv-card .rv-diff del,.corretor-diff del.rm{color:color-mix(in srgb,var(--crit) 80%,var(--text))}
 .rv-card .tag.t-warn{color:color-mix(in srgb,var(--warn) 62%,var(--text))}.rv-card .tag.t-ok{color:color-mix(in srgb,var(--ok) 62%,var(--text))}
+/* organização visual da folha do laudo na tela (preserva a cópia Arial 12 para o Word e a impressão) */
+@media screen {
+  body.tutu-v2:not(.sepia-night) #laudo { border:1px solid color-mix(in srgb, var(--line) 85%, transparent); box-shadow:0 2px 6px rgba(75,58,82,.05), 0 14px 36px -14px rgba(75,58,82,.16); }
+  .tutu-v2 #laudo { padding:46px 54px 70px; line-height:1.65; }
+  .tutu-v2 #laudo p, .tutu-v2 #laudo div { margin:0 0 8px; line-height:1.65; }
+  .tutu-v2 #laudo p:has(> br:only-child) { margin:0; line-height:.75; }
+  .tutu-v2 #laudo p:has(> b:only-child), .tutu-v2 #laudo p[data-k="#titulo"] { margin:22px 0 8px; padding-bottom:5px; border-bottom:1px solid color-mix(in srgb, var(--p-linha, var(--line)) 90%, transparent); letter-spacing:.04em; color:var(--accent); }
+  .tutu-v2 #laudo > p:first-child { margin-top:0; }
+  .tutu-v2 #laudo p[data-s="refs"] { color:var(--muted); line-height:1.5; margin-bottom:4px; }
+  #laudo .gap { padding:1px 7px; border-radius:7px; font-weight:500; }
+}
 
 /* Painel da direita (checklist, microscopia, notas, IHQ), editor de máscaras e prévia das calculadoras. Mesmos tokens e medidas da casca. */
 #tutuApp.v2-sem-lateral:not(.right-mini) #v2Right { padding:12px 10px; }
@@ -1189,11 +1201,12 @@ body.tutu-v2.sepia-night { --p-falta:#4a2735; --p-falta-tx:#f3bccd; --p-linha:rg
 /* ---------- largura: padrão 440 px, arrastável (158-v2-alca.js) e sempre com 420 px para a folha ---------- */
 #tutuApp { --v2-rw:clamp(300px, var(--v2-right-width,440px), calc(100vw - var(--v2-left-width,240px) - 450px)); }
 @media(max-width:1100px) {
-  #tutuApp:not(.compact) { --v2-rw:clamp(280px, var(--v2-right-width,440px), calc(100vw - 190px - 450px)); }
+  #tutuApp:not(.compact) { --v2-rw:clamp(280px, var(--v2-right-width,440px), calc(100vw - var(--v2-left-width,190px) - 450px)); }
   #tutuApp.left-mini:not(.compact) { --v2-rw:clamp(280px, var(--v2-right-width,440px), calc(100vw - 56px - 450px)); }
 }
 #v2Right, #v2Left { position:relative; }
-.v2-alca { position:absolute; left:0; top:0; bottom:0; z-index:30; width:10px; cursor:col-resize; touch-action:none; outline:none; }
+#v2Left { padding-right:14px; }
+.v2-alca { position:absolute; left:0; top:0; bottom:0; z-index:30; width:12px; cursor:col-resize; touch-action:none; outline:none; }
 .v2-alca-esq { left:auto; right:0; }
 .v2-alca::after { content:""; position:absolute; left:4px; top:0; bottom:0; width:2px; border-radius:2px; background:transparent; transition:background .15s ease; }
 .v2-alca-esq::after { left:auto; right:4px; }
@@ -1243,7 +1256,8 @@ body.resizing * { cursor:col-resize!important; }
 .tutu-v2 .v2-grande .g-x { flex:none; width:32px; height:32px; padding:0; border:0; border-radius:50%; background:var(--panel-2); color:var(--text); box-shadow:none; font-size:14px; cursor:pointer; }
 .v2-grande .g-corpo { flex:1; min-height:0; display:grid; grid-template-columns:var(--g-indice-w,200px) minmax(0,1fr) var(--g-previa-w,440px); }
 .v2-grande .g-indice, .v2-grande .g-previa { position:relative; min-height:0; overflow:auto; padding:14px 12px; scrollbar-width:thin; }
-.v2-grande .g-indice { display:flex; flex-direction:column; gap:3px; border-right:1px solid var(--p-linha); }
+.v2-grande .g-indice { display:flex; flex-direction:column; gap:6px; border-right:1px solid var(--p-linha); overflow:hidden; }
+.v2-grande .g-indice-lista { flex:1; min-height:0; overflow:auto; display:flex; flex-direction:column; gap:3px; scrollbar-width:thin; padding-right:4px; }
 .v2-grande .g-previa { border-left:1px solid var(--p-linha); padding:16px 20px; background:color-mix(in srgb, var(--paper) 60%, transparent); }
 .v2-grande h3 { margin:0 0 8px; font:600 11px/1.3 var(--f-body); letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
 .tutu-v2 .v2-grande .g-sec { display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; padding:8px 10px; border:0; border-radius:10px; background:transparent; color:var(--text); box-shadow:none; text-align:left; text-transform:none; letter-spacing:0; font:500 12.5px/1.35 var(--f-body); cursor:pointer; }
@@ -1253,7 +1267,8 @@ body.resizing * { cursor:col-resize!important; }
 .v2-grande .g-sec i.miss { background:var(--p-falta); color:var(--p-falta-tx); font-weight:600; }
 .v2-grande .g-meio { min-width:0; min-height:0; display:flex; flex-direction:column; }
 #v2Checklist.em-grande { flex:1; min-height:0; padding:0 26px; gap:0; background:transparent; border:0; }
-#v2Checklist.em-grande .v2-check-cab, #v2Checklist.em-grande #checkOferta, #v2Checklist.em-grande #checkVazio, #v2Checklist.em-grande .v2-check-cap, #v2Checklist.em-grande .micro-body, #v2Checklist.em-grande .v2-volta-folha { display:none!important; }
+#v2Checklist.em-grande .v2-check-cab, #v2Checklist.em-grande #checkOferta, #v2Checklist.em-grande #checkVazio, #v2Checklist.em-grande .v2-check-cap, #v2Checklist.em-grande .v2-volta-folha { display:none!important; }
+#v2Checklist.em-grande .micro-body { margin-top:12px; gap:12px; }
 #v2Checklist.em-grande .pbody { padding:18px 6px 24px 0; gap:12px; scrollbar-width:thin; }
 #v2Checklist.em-grande #form { gap:12px; }
 #v2Checklist.em-grande #form .sec > summary { padding:13px 18px; font-size:14px; }
@@ -1327,6 +1342,7 @@ body.resizing * { cursor:col-resize!important; }
 .guia-sub header { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:13px; }
 .guia-sub p { margin:0; font-size:12.5px; line-height:1.4; color:var(--text); }
 .tutu-v2 .guia-usar { padding:3px 12px; border-radius:999px; font-size:12px; }
+.tutu-v2 .guia-usar.usado { background:var(--accent); border-color:var(--accent); color:var(--paper); }
 .guia-imgs { display:flex; flex-wrap:wrap; gap:8px; }
 .guia-imgs.grande .img-mini { width:100%; }
 .guia-imgs.grande .img-mini-b { height:auto; min-height:150px; }
