@@ -1,4 +1,6 @@
-const VERSAO_APP = "2.0.0";
+const VERSAO_APP = "3.0.0";
+const AJUDA_DADOS = [{"campo":["Invasão linfovascular","Invasão linfática e/ou vascular","Invasão angiolinfática","Invasão linfática","Invasão do espaço linfovascular","Invasão angiovascular","Invasão linfática e/ou vascular de pequenos vasos"],"t":"Procure êmbolo tumoral dentro de espaço revestido por endotélio, fora da borda do tumor (em geral a até 1 mm). O êmbolo não tem o mesmo contorno do espaço; retração do estroma imita invasão porque copia o formato do tumor. Não precisa separar linfático de vaso sanguíneo.","fonte":"CAP Breast.Invasive.Res 4.11, nota I (Table 3)"},{"campo":["Invasão angiolinfática"],"so":["mama-inv","mama-cdis"],"t":"Critérios CAP: fora da borda do tumor, núcleos endoteliais visíveis no revestimento, êmbolo sem o contorno exato do espaço. Pode simular CDIS quando preenche o linfático. Focal x extensa não tem definição consensual: a máscara usa 1–2 vasos num bloco (focal) x mais de 2 vasos ou 2+ blocos (extensa).","fonte":"CAP Breast.Invasive.Res 4.11, nota I"},{"campo":["Invasão angiolinfática dérmica"],"t":"Êmbolos tumorais em linfáticos da derme. Importa pela relação com carcinoma inflamatório (T4d), que é diagnóstico clínico-patológico: eritema e edema difusos em um terço ou mais da pele da mama. Não use para T4d só pelo achado histológico.","fonte":"CAP Breast.Invasive.Res 4.11, nota I e pT (T4d)"},{"campo":["Invasão linfática e/ou vascular"],"so":["colon"],"t":"Reporte separadamente invasão de pequenos vasos (parede fina, sem camada muscular ou lâmina elástica: linfáticos, capilares, vênulas) e invasão venosa (vaso com parede muscular). Pequenos vasos se associam a metástase linfonodal. D2-40 ajuda a achar linfático.","fonte":"CAP ColoRectal 4.4, nota G (Lymphatic and/or Vascular Invasion)"},{"campo":["Invasão linfovascular"],"so":["melanoma"],"t":"Células de melanoma no lúmen de vaso sanguíneo ou linfático. CD31, CD34, ERG ou D2-40 ajudam a destacar o lúmen. Por convenção AJCC não afeta o pT: os focos não entram na espessura de Breslow.","fonte":"CAP Skin.Inv_Melanoma.Res 1.2, nota Lymphovascular invasion"},{"campo":["Invasão do espaço linfovascular"],"so":["endometrio"],"t":"Êmbolo tumoral em espaço com endotélio, geralmente na frente de invasão. Imitadores: retração, células deslocadas por artefato e padrão MELF. Se ficar em dúvida entre real e artefato, diga no laudo. Substancial: 5 ou mais vasos (OMS, FIGO 2023, ESGO); o CAP usa 4 num único corte e o ICCR, 3. Diga no laudo o critério usado.","fonte":"CAP Uterus 5.1, nota Lymphovascular Invasion"},{"campo":["Invasão perineural","Neurotropismo","Extensão/tipo de invasão perineural"],"t":"Tumor ao redor do nervo (circunferencial) ou dentro dele. Procure na periferia e na frente de invasão. Em melanoma é típico do desmoplásico, mas ocorre em qualquer subtipo, e o foco não entra no Breslow. No cólon, tem valor prognóstico independente (fator PN do AJCC).","fonte":"CAP Skin.Inv_Melanoma.Res 1.2, nota Neurotropism; CAP ColoRectal 4.4, nota G"},{"campo":["Neurotropismo"],"so":["melanoma"],"t":"Melanoma abraçando bainha nervosa (perineural) ou dentro do nervo, ou formando estruturas neuroides (transformação neural). Melhor reconhecida na periferia do tumor. Células perto do nervo sem envolver o nervo não bastam. Não entra na medida de Breslow; pode sugerir risco de recidiva local.","fonte":"CAP Skin.Inv_Melanoma.Res 1.2, nota Neurotropism"},{"campo":["Extensão extranodal","Linfonodos com extensão extranodal","Maior medida da extensão extranodal"],"t":"Tumor que rompe a cápsula do linfonodo e invade a gordura ou o tecido ao redor. Registre presença e, quando o campo pedir, a distância do ponto extranodal mais distante até a cápsula. Em cabeça e pescoço a ENE entra no N: siga os critérios de consenso do protocolo (HNCIG/HN-CLEAR)."},{"campo":["Distância da extensão extranodal à cápsula do linfonodo"],"t":"Meça da superfície externa da cápsula até o ponto mais distante do tumor fora do linfonodo, em mm. Em cabeça e pescoço a ENE é critério de N; siga a definição de consenso (HNCIG/HN-CLEAR) citada no protocolo."},{"campo":["Número de linfonodos com micrometástase*","Linfonodos com micrometástase","Total de linfonodos pélvicos com micrometástase","Total de linfonodos para-aórticos com micrometástase","Número de linfonodos sentinela pélvicos com micrometástase","Número de linfonodos sentinela para-aórticos com micrometástase"],"t":"Micrometástase: foco maior que 0,2 mm até 2 mm e/ou mais de 200 células num corte. Na mama, só micrometástases = pN1mi; havendo macrometástase em outro nó, os nós com micro entram na contagem de positivos. No colorretal, 0,2–2,0 mm também é micrometástase e o nó é considerado positivo.","fonte":"CAP Breast.Invasive.Res 4.11, nota M (Lymph Node Sampling)"},{"campo":["Linfonodos com células tumorais isoladas","Número de linfonodos com células tumorais isoladas","Total de linfonodos pélvicos com células tumorais isoladas","Total de linfonodos para-aórticos com células tumorais isoladas","Número de linfonodos sentinela pélvicos com células tumorais isoladas","Número de linfonodos sentinela para-aórticos com células tumorais isoladas"],"t":"Células isoladas ou grupos de até 0,2 mm, até 200 células num corte. O nó que só tem isso não entra na contagem de positivos: é pN0(i+). Informe quantos nós têm CTI. Exceção: no melanoma e no Merkel, qualquer célula tumoral no nó já conta como positivo.","fonte":"CAP Breast.Invasive.Res 4.11, nota M; CAP ColoRectal 4.4, nota Isolated Tumor Cells"},{"campo":["Linfonodos com macrometástase","Total de linfonodos pélvicos com macrometástase","Total de linfonodos para-aórticos com macrometástase","Número de linfonodos sentinela pélvicos com macrometástase","Número de linfonodos sentinela para-aórticos com macrometástase"],"t":"Macrometástase: foco maior que 2 mm. Na mama, o linfonodo cortado a cada 2 mm no eixo longo existe para não perder nenhuma delas, porque são as que mudam prognóstico.","fonte":"CAP Breast.Invasive.Res 4.11, nota M"},{"campo":["Tamanho do maior depósito metastático nodal","Tamanho do maior depósito metastático","Tamanho do maior depósito metastático em linfonodo sentinela","Tamanho do maior depósito metastático em linfonodo não sentinela","Tamanho do maior depósito metastático em linfonodo pélvico","Tamanho do maior depósito metastático em linfonodo para-aórtico","Maior depósito linfonodal","Maior foco metastático","Maior metástase"],"t":"Meça a maior dimensão de qualquer grupo de células contíguas (confluentes), esteja dentro do nó, saindo dele ou na gordura. O que define o N é o tamanho da metástase, não do linfonodo. Focos separados por tecido nodal normal são focos distintos: vale o maior isolado. Fibrose pós-terapia entre grupos não entra na medida.","fonte":"CAP Breast.Invasive.Res 4.11, nota M (Size of metastases) e RCB"},{"campo":["Efeito do tratamento nos linfonodos"],"t":"Pós-neoadjuvância: procure fibrose, histiócitos e depósitos pequenos dentro de cicatriz. Para pN conta só o maior foco contíguo residual, sem a fibrose que o separa de outros grupos. Nó sem metástase mas com cicatriz/histiócitos sugere resposta completa.","fonte":"CAP Breast.Invasive.Res 4.11, nota K (RCB Assessment of Regional Lymph Nodes)"},{"campo":["Linfonodos comprometidos","Total de linfonodos examinados","Linfonodos examinados","Número de linfonodos regionais com neoplasia","Total de linfonodos regionais examinados"],"t":"Cada linfonodo é contado separadamente. Conte como positivo só o que tem metástase maior que CTI. Nódulo tumoral na gordura sem tecido linfoide residual não é nó positivo no cólon/reto (é depósito tumoral). O número exigido de nós varia por órgão.","fonte":"CAP ColoRectal 4.4, nota Lymph Nodes Replaced by Tumor"},{"campo":["Linfonodos sentinela examinados","Número de linfonodos sentinela examinados","Amostragem linfonodal"],"so":["mama"],"t":"Sentinela é o nó marcado pelo cirurgião com radiofármaco ou corante; na mama, se forem retirados menos de 6 nós ao todo, usa-se o sufixo (sn). Nó não marcado palpável removido junto também pode ser sentinela. Nó axilar grosseiramente negativo: cortes de 2 mm em todo o nó.","fonte":"CAP Breast.Invasive.Res 4.11, nota M"},{"campo":["Sufixo T"],"opcao":["múltiplos tumores primários sincrônicos*"],"t":"(m): vários tumores primários sincrônicos no mesmo órgão. O pT vem do maior. Na mama, (m) vale para focos macroscopicamente distintos, não para satélites só microscópicos. Em pós-tratamento use o prefixo y, e em recidiva, r.","fonte":"CAP Breast.Invasive.Res 4.11, nota B e AJCC pT"},{"campo":["Sufixo N"],"opcao":["procedimento do linfonodo sentinela*"],"t":"(sn): estado dos linfonodos definido só por biópsia de sentinela (na mama, menos de 6 nós removidos). (f): metástase confirmada só por PAAF ou agulha grossa, sem ressecção do nó.","fonte":"CAP Breast.Invasive.Res 4.11, nota M"},{"campo":["pM","Metástase à distância"],"t":"pM1 exige confirmação histológica no sítio da metástase. 'pM0' não existe e 'MX' foi eliminado do TNM: sem prova microscópica de metástase, deixe cM0 ou sem categoria M.","fonte":"CAP Breast.Invasive.Res 4.11, nota pTNM (Pathologic M)"},{"campo":["pN"],"t":"N depende do tamanho da metástase, não do linfonodo. CTI (até 0,2 mm) = N0, exceto em melanoma e Merkel, em que já conta como positivo. Extensão direta do tumor para linfonodo regional conta como nó positivo. No cólon/reto, nódulo na gordura sem tecido linfoide é depósito tumoral (N1c se não houver nó positivo).","fonte":"CAP ColoRectal 4.4, nota Lymph Nodes Replaced by Tumor; CAP Breast.Invasive.Res 4.11, nota pTNM"},{"campo":["Classificação pTNM"],"t":"Prefixo y: tumor já tratado (neoadjuvância); r: recidiva depois de intervalo livre de doença; m: múltiplos tumores. Segundo primário fora da janela de estadiamento (cerca de 4 meses) não leva y. Estágio prognóstico é do médico assistente, não do patologista.","fonte":"CAP Breast.Invasive.Res 4.11, nota pTNM"},{"campo":["Grau histológico (Nottingham)"],"so":["mama-inv"],"t":"Nottingham = formação tubular + pleomorfismo nuclear + mitoses, cada um de 1 a 3. Soma 3–5 grau 1, 6–7 grau 2, 8–9 grau 3. Todo carcinoma invasivo é graduado. Mitoses: 10 campos consecutivos na área mais ativa, só figuras claras (sem núcleos hipercromáticos, cariorréticos ou apoptóticos).","fonte":"CAP Breast.Invasive.Res 4.11, nota E (Histologic Grade)"},{"campo":["Formação tubular (Nottingham)"],"so":["mama"],"t":"Fração do tumor que forma túbulos com luz evidente: mais de 75% = 1; 10–75% = 2; menos de 10% = 3. Avalie o tumor todo, não só a área mais bem diferenciada.","fonte":"CAP Breast.Invasive.Res 4.11, nota E"},{"campo":["Pleomorfismo nuclear (Nottingham)"],"so":["mama"],"t":"Compare com núcleo de célula epitelial benigna: 1 = menor que 1,5x; 2 = 1,5 a 2x; 3 = maior que 2x, vesiculoso, nucléolo evidente. Gradue na área de maior atipia.","fonte":"CAP Breast.Invasive.Res 4.11, nota E"},{"campo":["Contagem mitótica (Nottingham)"],"so":["mama"],"t":"O escore depende do diâmetro do SEU campo de grande aumento, não de um número fixo. Exemplo com campo de 0,50 mm: até 7 mitoses = 1; 8–14 = 2; 15 ou mais = 3. Meça o campo e use a tabela do CAP. Conte 10 campos contíguos no ponto de maior atividade.","fonte":"CAP Breast.Invasive.Res 4.11, nota E (Table 1)"},{"campo":["Diâmetro do campo de grande aumento (para o escore mitótico)"],"t":"Meça com régua transparente ou micrômetro. Constante = ocular x objetiva x diâmetro do campo de pequeno aumento; diâmetro do campo de 40x = constante / (ocular x 40). Área = pi x raio ao quadrado.","fonte":"CAP Breast.Invasive.Res 4.11, nota E (Measuring the Size of a HPF)"},{"campo":["Mitoses em 10 campos (área de maior atividade)"],"t":"Conte os 10 campos seguidos a partir do hotspot, só mitoses inequívocas. Não conte núcleos picnóticos, hipercromáticos, cariorréticos ou apoptóticos.","fonte":"CAP Breast.Invasive.Res 4.11, nota E"},{"campo":["Tamanho do maior foco invasivo"],"t":"Maior dimensão do maior foco invasivo contíguo, em mm, sem CDIS. Una imagem, macroscopia e microscopia para o pT. A olho nu o tamanho engana em lobular, pós-neoadjuvância e in situ. Focos separados por 5 mm ou mais podem ser contados como focos distintos.","fonte":"CAP Breast.Invasive.Res 4.11, nota B e F"},{"campo":["Tamanho do tumor","Tamanho tumoral","Dimensão tumoral máxima em centímetros","Maior dimensão clínica ou patológica"],"t":"Maior dimensão do tumor invasivo, medida da forma que o campo pede. Combine macroscopia, microscopia e imagem; se um bloco não pega a maior área, amostre mais. Componente in situ não entra (no pulmão, o lepídico também não).","fonte":"CAP Breast.Invasive.Res 4.11, nota F (Tumor Size)"},{"campo":["Focalidade"],"so":["mama-inv"],"t":"Unifocal = um foco invasivo. Multifocal = mais de um: na mama, focos a 5 mm ou mais um do outro; satélites menores, êmbolo vascular e tumor fragmentado pela exérese podem gerar 'falsos' focos. Descreva se os focos são iguais ou diferentes (tipo, grau, biomarcadores).","fonte":"CAP Breast.Invasive.Res 4.11, nota B (Tumor Focality)"},{"campo":["Carcinoma ductal in situ (CDIS)"],"so":["mama"],"t":"Registre o CDIS junto ao invasivo: extensão (dentro, além ou separado do tumor), grau nuclear, necrose e padrão arquitetural. Grau nuclear e necrose predizem mais do que o padrão arquitetural.","fonte":"CAP Breast.DCIS 4.5, nota Architectural Pattern"},{"campo":["Necrose do CDIS"],"t":"Central (comedo): área de necrose expansiva no centro do ducto, visível em pequeno aumento, com fantasmas celulares e debris cariorréticos. Focal (puntiforme): focos pequenos, indistintos em pequeno aumento, ou célula isolada (<10%). Secreção também calcifica, mas não tem debris nucleares.","fonte":"CAP Breast.DCIS 4.5, nota Necrosis"},{"campo":["Grau nuclear do CDIS","Grau nuclear"],"t":"Avalia 6 aspectos nucleares. Grau 1: núcleos pequenos e monótonos (cerca de 1,5–2 hemácias), cromatina fina; grau 3: núcleos grandes (mais de 2,5 hemácias), pleomorfismo, nucléolos evidentes. Grau 2 é o intermediário. Grau alto costuma vir com necrose central."},{"campo":["Apenas microinvasão (≤1 mm)"],"t":"Microinvasão = invasão de até 1 mm. Em CDIS com microinvasão use o protocolo de carcinoma invasivo, incorporando o achado da biópsia anterior.","fonte":"CAP Breast.DCIS 4.5, escopo"},{"campo":["Margens para carcinoma invasivo"],"so":["mama"],"t":"Margem positiva: carcinoma invasivo ou CDIS na tinta, considerando também as margens adicionais ressecadas. Êmbolo em espaço linfovascular não conta. Informe qual margem (peça orientada) e a extensão do envolvimento. Registre a distância em mm; margem a até 2 mm é tratada como próxima na máscara, e a conduta cabe à equipe clínica.","fonte":"CAP Breast.Invasive.Res 4.11, nota L (Margins)"},{"campo":["Distância do carcinoma invasivo à margem mais próxima","Distância do tumor à margem mais próxima","Distância do tumor invasivo à margem mais próxima","Distância à margem mais próxima","Distância do carcinoma à margem mais próxima","Distância do tumor invasivo à margem do espécime mais próxima","Distância do tumor invasivo à superfície real da margem"],"t":"Meça no corte, em mm, da borda do tumor invasivo até a tinta (ou a superfície real da margem). Margem muito próxima na peça comprimida pelo raio X pode enganar; relate qual margem e a orientação.","fonte":"CAP Breast.Invasive.Res 4.11, nota L"},{"campo":["Extensão linear da margem comprometida","Extensão linear da margem comprometida por carcinoma","Focalidade do comprometimento da margem"],"t":"Relate o quanto a margem está envolvida: extensão linear do tumor na tinta e/ou número de focos e de blocos acometidos.","fonte":"CAP Breast.Invasive.Res 4.11, nota L"},{"campo":["Efeito do tratamento na mama"],"t":"Mama pós-neoadjuvância: ypT vem do maior foco único residual, e o leito fibroso ajuda a achar focos dispersos. Sem carcinoma invasivo e só CDIS = ypTis; sem tumor = ypT0. RCB não é válido para neoadjuvância endócrina.","fonte":"CAP Breast.Invasive.Res 4.11, nota K (Treatment Effect)"},{"campo":["Dimensão maior do leito tumoral com carcinoma residual (RCB)","Segunda maior dimensão do leito tumoral (RCB)"],"t":"Meça no leito a maior extensão de carcinoma invasivo residual confirmado ao microscópio, em duas dimensões. Não é o leito fibroso inteiro da macroscopia. Focos contíguos ou dispersos contam.","fonte":"CAP Breast.Invasive.Res 4.11, nota K (Figure K1)"},{"campo":["Celularidade tumoral global na área medida (RCB)","Percentual de doença in situ na área medida (RCB)"],"t":"Estime a celularidade global (invasivo + in situ) e a fração in situ; o cálculo subtrai o in situ para obter a celularidade do invasivo. Se só sobrar invasão vascular, a área com êmbolo é usada.","fonte":"CAP Breast.Invasive.Res 4.11, nota K"},{"campo":["Escore RCB","Classe RCB"],"t":"Use a calculadora do MD Anderson. NCCN recomenda relatar o RCB (categoria 2B). Não calcule escore/classe em neoadjuvância endócrina; parâmetros isolados, como celularidade, são opcionais.","fonte":"CAP Breast.Invasive.Res 4.11, nota K"},{"campo":["Pele"],"so":["mama"],"t":"Úlcera macroscópica e nódulos satélites cutâneos macroscópicos = pT4b. Invasão da derme/epiderme sem úlcera macroscópica não muda o pT. Satélites cutâneos costumam nascer de invasão linfovascular dérmica.","fonte":"CAP Breast.Invasive.Res 4.11, nota B, H e pT"},{"campo":["Invasão do músculo / parede torácica"],"so":["mama"],"t":"Músculo peitoral não altera o pT. Parede torácica (costelas, intercostais, serrátil anterior, sem o peitoral) = pT4a."},{"campo":["Microcalcificações"],"t":"Confirme que as calcificações alvo da biópsia estão na peça (radiografia). Se não aparecem nos cortes iniciais, faça níveis mais profundos e radiografia do bloco. Luz polarizada ajuda: oxalato de cálcio é birrefringente.","fonte":"CAP Breast.Invasive.Res 4.11, nota J (Microcalcifications)"},{"campo":["Tipo histológico"],"so":["mama-inv"],"t":"Tipos especiais puros (tubular, cribriforme, mucinoso) exigem 90% ou mais do tumor; menos que isso é misto. Metaplásico: especifique o subtipo (dois de baixo grau são favoráveis: adenoescamoso de baixo grau e fibromatose-símile). Raros vão em 'outro' com o nome da OMS.","fonte":"CAP Breast.Invasive.Res 4.11, nota D (Histologic Type)"},{"campo":["Tempo de isquemia fria ≤1 h e fixação em formalina 6–72 h"],"t":"Condição pré-analítica ASCO/CAP para RE, RP e HER2: isquemia fria até 1 hora e fixação em formol neutro tamponado por 6 a 72 horas. Fora disso o teste pode dar falso-negativo."},{"campo":["Resultado RE","Resultado RP","Porcentagem de células com positividade nuclear"],"t":"Positivo = 1% ou mais de núcleos tumorais corados, de qualquer intensidade. Entre 1% e 10% é 'baixo positivo'; descreva. Precisa de controle interno positivo; sem controle, repita ou ressalve. Informe também a intensidade média."},{"campo":["Intensidade média da coloração"],"t":"Fraca = 1+, moderada = 2+, forte = 3+, sempre como média do núcleo corado. A intensidade muda com a quantidade de proteína e o anticorpo.","fonte":"CAP Breast.Bmk 1.6, nota Intensity"},{"campo":["HER2 por imuno-histoquímica","Imuno-histoquímica para HER2","HER2","Sistema de escore da imuno-histoquímica para HER2"],"t":"Mama: 3+ = membrana completa, intensa, em mais de 10% das células. 2+ = completa fraca/moderada em mais de 10% (ou intensa em até 10%): vai para ISH. 1+ = incompleta e tênue em mais de 10%. 0 = sem coloração ou incompleta/tênue em até 10%. 1+ e 2+/ISH negativo = 'HER2-low'.","fonte":"CAP Breast.Bmk 1.6, notas HER2"},{"campo":["HER2 por imuno-histoquímica","Imuno-histoquímica para HER2","HER2","Sistema de escore da imuno-histoquímica para HER2"],"so":["estomago","esofago"],"t":"Gástrico/esofagogástrico: a coloração costuma ser basolateral ou lateral e incompleta, e vale mesmo assim. Ressecção: 3+ = forte em 10% ou mais das células. Biópsia: agrupamento de 5 ou mais células tumorais já conta, qualquer que seja a porcentagem. 2+ vai para ISH.","fonte":"CAP Gastric HER2 (biomarker) 2017, tabelas e nota"},{"campo":["Razão HER2/CEP17","Número médio de sinais de HER2 por célula","Número médio de sinais de HER2 por célula neoplásica","Número médio de sinais de CEP17 por célula"],"t":"ISH: combine a razão HER2/CEP17 com o número médio de sinais de HER2 por célula para achar o grupo ASCO/CAP (1 a 5). Os grupos 2, 3 e 4 pedem revisão: recontar, outro observador e IHQ concomitante."},{"campo":["Índice de marcação Ki-67","Índice Ki67","Ki-67","Metodologia do Ki-67"],"t":"Percentual de células tumorais com núcleo marcado, no hotspot de maior marcação (ainda sem método padronizado: contagem automática ou estimativa visual). Em NET: G1 abaixo de 3%, G2 de 3 a 20%, G3 acima de 20%. NET G3 bem diferenciado difere de carcinoma neuroendócrino pela morfologia.","fonte":"CAP Panc.Endo 5.0, nota Ki-67"},{"campo":["Status de PD-L1","Comentário sobre PD-L1","Interpretação da IHQ de PD-L1 22C3","Interpretação da IHQ de PD-L1 28-8","Interpretação da IHQ de PD-L1 SP142","Interpretação da IHQ de PD-L1 SP263"],"t":"Cada clone/plataforma tem seu ponto de corte e sua região de contagem. Use o clone aprovado para o tumor e o fármaco. Confirme tumor viável suficiente (para CPS e TPS costuma-se exigir pelo menos 100 células tumorais viáveis) e descreva o corte aplicado."},{"campo":["Número combinado de células tumorais e imunes marcadas por 100 células tumorais","Especificar a porcentagem de células imunes associadas ao tumor coradas"],"t":"CPS = (células PD-L1 positivas: tumorais, linfócitos e macrófagos) dividido pelo total de células tumorais viáveis, x 100, no máximo 100. Não é a soma de porcentagens; conte células, não áreas."},{"campo":["Especificar a porcentagem de células tumorais coradas"],"t":"TPS = porcentagem de células tumorais viáveis com marcação de membrana parcial ou completa, de qualquer intensidade. Células imunes não entram.","fonte":"CAP Lung.Bmk 2.2 (TPS)"},{"campo":["Brotamento tumoral","Número de brotos tumorais","Número de brotamentos tumorais"],"t":"Broto = célula única ou grupo de menos de 5 células na frente invasiva. Escolha o hotspot, conte numa área de 0,785 mm2 (objetiva de 20x em alguns microscópios; converta pela tabela ITBCC). Baixo 0–4, intermediário 5–9, alto 10 ou mais. Conte em H&E; IHQ só ajuda a enxergar. Não se aplica a mucinoso, anel de sinete ou pouco diferenciado puro.","fonte":"CAP ColoRectal 4.4, nota Tumor Budding (ITBCC 2016)"},{"campo":["Depósitos tumorais","Número de depósitos tumorais","Número de depósitos"],"t":"Nódulo de tumor na gordura peri-cólica/peri-retal sem tecido linfoide residual não é linfonodo positivo. É depósito tumoral (nódulo satélite) e, se nenhum nó estiver positivo, define N1c. Registre quantos.","fonte":"CAP ColoRectal 4.4, nota Lymph Nodes Replaced by Tumor"},{"campo":["Distância do carcinoma invasivo à margem radial"],"so":["colon"],"t":"Margem de tecido mole adventício mais próxima da maior penetração do tumor, nos segmentos sem revestimento peritoneal completo; no reto baixo é circunferencial. Avalie em todo carcinoma de reto. Margem radial positiva aumenta 3,5x a recidiva. Informe a distância em mm.","fonte":"CAP ColoRectal 4.4, nota Margins (radial)"},{"campo":["Efeito do tratamento"],"so":["colon","esofago","estomago"],"t":"Esquema de Ryan modificado: 0 = sem células viáveis; 1 = células isoladas ou raros grupos pequenos; 2 = regressão evidente, mas mais que isso; 3 = câncer extenso sem regressão. Só no tumor primário, nunca nos linfonodos. Amostre bem o leito; doença mínima tem prognóstico melhor.","fonte":"CAP ColoRectal 4.4, nota Tumor Regression Grade"},{"campo":["Extensão tumoral"],"so":["colon"],"t":"T4a = tumor na superfície da serosa (peritônio visceral). Aderência macroscópica sem tumor na aderência ao microscópio: pT1–T4a pela profundidade real, não cT4b. Reto abaixo da reflexão peritoneal tem margem radial de 360 graus.","fonte":"CAP ColoRectal 4.4, nota pTNM e Note A"},{"campo":["Grau histológico"],"so":["colon"],"t":"Pela fração de glândulas: bem diferenciado mais de 95%; moderadamente 50–95%; pouco menos de 50%; indiferenciado sem glândula ou mucina. Há muita variação entre observadores. Anel de sinete é grau alto.","fonte":"CAP ColoRectal 4.4, nota Histologic Grade"},{"campo":["Grau histológico"],"so":["estomago"],"t":"Grau 1: mais de 95% do tumor é glandular; grau 2: 50% a 95%; grau 3: 49% ou menos. Carcinoma de células em anel de sinete é grau 3. Carcinoma indiferenciado e neuroendócrino de pequenas células também entram no grau 3.","fonte":"CAP Stomach 4.4, nota Histologic Grade"},{"campo":["Resultado de MLH1","Resultado de MSH2","Resultado de MSH6","Resultado de PMS2","MLH1","MSH2","MSH6","PMS2","Imuno-histoquímica de MMR","Proteínas MMR"],"t":"Expressão nuclear. Só é perda se o controle interno (linfócitos, estroma, mucosa normal) estiver positivo. Perda de qualquer proteína = MMR deficiente (alta probabilidade de MSI-H). Perda de MLH1 costuma levar PMS2 junto; MSH2 com MSH6.","fonte":"CAP DNA.MMR.Bmk 1.0; Uterus 5.1, nota MMR IHC"},{"campo":["Instabilidade de microssatélites","Interpretação da instabilidade de microssatélites","Teste de instabilidade de microssatélites"],"t":"MSI-H = fenótipo de reparo deficiente por teste molecular (PCR/NGS). Em tumor com perda de MLH1, metilação do promotor de MLH1 e BRAF V600E apontam para causa esporádica; sua ausência pede aconselhamento por Lynch."},{"campo":["Análise de metilação do promotor de MLH1","BRAF"],"t":"Perda de MLH1 + metilação do promotor de MLH1 (ou mutação BRAF V600E no cólon) = causa esporádica provável. Sem isso, o achado sugere Lynch e justifica teste germinativo."},{"campo":["Configuração do pólipo","Tipo de pólipo em que surgiu o carcinoma"],"so":["colon-polipo","colon"],"t":"Pediculado tem haste (estratificação de Haggitt, níveis 0–4); séssil tem base larga, sem haste, e a profundidade na submucosa é medida direto. O tipo do pólipo de origem muda o risco de linfonodo e a conduta.","fonte":"CAP ColoRectal 4.4, nota Haggitt (referência)"},{"campo":["Distância do centro do tumor à junção esofagogástrica","Relação do tumor com a junção esofagogástrica"],"t":"AJCC 8ª ed.: tumor com epicentro no esôfago, na JEG ou até 2 cm abaixo dela, e que envolve a JEG, é estadiado como esofágico. Epicentro a mais de 2 cm, ou cárdia sem envolver a JEG, é estadiado como gástrico."},{"campo":["Taxa mitótica","Índice mitótico"],"t":"Conte só figuras de mitose inequívocas, na área de maior atividade, em campos contíguos, sem picnose, cariorrexe ou apoptose. A unidade muda conforme o tumor (mm2 ou 5 mm2 ou 2 mm2). Calibre o campo do seu microscópio."},{"campo":["Taxa mitótica","Índice mitótico","Mitoses"],"so":["gist"],"t":"GIST: conte em 5 mm2 de tumor (50 CGA em microscópio antigo; 20 a 25 CGA nos modernos). O corte entre baixo e alto grau é 5 mitoses por 5 mm2. Em biópsia, o material pode não ter 5 mm2 nem hotspot.","fonte":"CAP GIST 4.4, nota Histologic Grade"},{"campo":["Taxa mitótica","Índice mitótico","Mitoses"],"so":["pancreas","who-net-gi","apendice"],"t":"NET: mitoses por 2 mm2, avaliando pelo menos 10 mm2 no ponto de maior atividade. Calibre quantos CGA de 40x equivalem a 10 mm2 no seu microscópio. Só figuras claras. Junto com o Ki-67, define o grau.","fonte":"CAP Panc.Endo 5.0, nota Mitotic Rate"},{"campo":["Taxa mitótica","Índice mitótico","Índice mitótico dérmico","Mitoses"],"so":["melanoma"],"t":"Melanoma: conte no componente invasivo dérmico. Comece no hotspot e estenda a campos vizinhos sem sobreposição até 1 mm2. Sem hotspot, escolha uma mitose representativa e estenda. Se o invasivo ocupar menos de 1 mm2, registre o que achou (0,5 mm2 com 1 mitose = 1/mm2). Não mais é critério de T1, mas deve ser relatada.","fonte":"CAP Skin.Inv_Melanoma.Res 1.2, nota Mitotic Rate"},{"campo":["Estratificação de risco","Avaliação de risco"],"t":"O risco do GIST depende da localização, do tamanho, das mitoses por 5 mm2 e da ruptura. A estratificação de risco pressupõe tumor removido; em biópsia é pouco confiável, por falta de 5 mm2 e de hotspot.","fonte":"CAP GIST 4.4, nota Histologic Grade e biópsia"},{"campo":["Necrose tumoral","Necrose","Porcentagem de necrose","Extensão da necrose","Extensão da necrose tumoral","Porcentagem de necrose tumoral"],"t":"Necrose coagulativa do próprio tumor. Não conte a de biópsia prévia, embolização ou terapia neoadjuvante. Estime a fração do tumor. Em sarcoma (FNCLCC): 0 ausente, 1 menos de 50%, 2 50% ou mais. Em NET é sinal de agressividade.","fonte":"CAP Panc.Endo 5.0 e Soft.Tissue 4.2"},{"campo":["Escore de Gleason","Escore de Gleason total","Padrão de Gleason primário","Padrão de Gleason secundário"],"so":["prostata"],"t":"Biópsia: padrão predominante + o pior dos demais, em qualquer quantidade. Prostatectomia: predominante + segundo mais comum; padrão 5 com menos de 5% é relatado à parte, como minoritário (terciário), e com 5% ou mais entra como secundário.","fonte":"CAP Prostate 4.3, nota Gleason (tertiary and 3+4)"},{"campo":["Padrão terciário"],"t":"Padrão 5 como terciário (menos de 5%) em prostatectomia: laudar como 7 (3+4) 'com padrão 5 terciário minoritário', por exemplo. Se for 5% ou mais e o terceiro mais comum, passa a secundário.","fonte":"CAP Prostate 4.3, nota Gleason Score"},{"campo":["Porcentagem do padrão 4","Porcentagem do padrão 5","Percentual de padrão 4","Percentual de padrão 5"],"t":"Estime a % do tumor com padrão 4 (e 5). No Gleason 7, a % de padrão 4 e a presença de arquitetura cribriforme estratificam o prognóstico. Em múltiplos tumores, grade o dominante separado; não faça média entre os escores.","fonte":"CAP Prostate 4.3, nota Gleason Score"},{"campo":["Grupo de grau"],"t":"Grupo 1 = 6 (3+3); 2 = 3+4; 3 = 4+3; 4 = 8; 5 = 9–10. Em tumor com mais de 95% de glândulas mal formadas/fusionadas/cribriformes, ignore os menos de 5% de glândulas bem formadas: grupo 4.","fonte":"CAP Prostate 4.3, nota Grade Group"},{"campo":["Padrão cribriforme","Glândulas cribriformes"],"t":"Cribriforme (padrão 4, ISUP): lâmina confluente de células malignas com várias luzes bem visíveis em pequeno aumento, sem estroma entre as luzes. Comente sua presença sempre que o Gleason for 7, pelo pior prognóstico.","fonte":"CAP Prostate 4.3, nota Gleason pattern 4 (ISUP 2021)"},{"campo":["Carcinoma intraductal","CID incorporado ao grau"],"t":"Carcinoma intraductal (IDC-P): distinga de PIN de alto grau e de proliferação intraductal atípica. Não dê Gleason a IDC puro. Com invasivo associado, ISUP manda incorporar ao grau e GUPS manda não incorporar: diga qual critério usou.","fonte":"CAP Prostate 4.3, nota Intraductal Carcinoma"},{"campo":["Extensão extraprostática","Invasão da gordura periprostática","Margem comprometida em área de EEP","Comprometimento da margem por carcinoma invasivo em área de extensão extraprostática"],"t":"EEP: tumor misturado a gordura ou em tecido conjuntivo frouxo no plano da gordura, mesmo sem tocar adipócito. No ápice, anterior e colo vesical (pouca gordura) é tumor além do limite da glândula normal. Focal = poucas glândulas ou menos de 1 CGA em 1–2 cortes; não focal = mais extensa.","fonte":"CAP Prostate 4.3, nota Extraprostatic Extension"},{"campo":["Invasão do colo da bexiga","Invasão do colo vesical"],"t":"Glândulas neoplásicas entre os feixes grossos de músculo liso do colo vesical, sem tecido prostático benigno junto. Vale também para a margem 'colo vesical' separada. Microscópica já é pT3a.","fonte":"CAP Prostate 4.3, nota Bladder Neck"},{"campo":["Invasão de vesícula seminal"],"so":["prostata"],"t":"Conta como invasão (pT3b) o tumor na parede muscular da vesícula seminal fora da próstata, não só no ducto ejaculatório dentro da próstata. Cheque se o tumor realmente se aprofunda na parede, não apenas se aproxima da junção."},{"campo":["Percentual estimado da próstata comprometido pelo tumor","Porcentagem de tecido prostático comprometido por neoplasia","Maior dimensão do nódulo dominante"],"t":"Volume tumoral: pode-se estimar a olho, ou medir o nódulo dominante em 2 dimensões e informar blocos comprometidos / blocos totais. Não é independente do grau e do estágio, mas é pedido.","fonte":"CAP Prostate 4.3, nota Tumor Quantification"},{"campo":["pT"],"so":["prostata"],"t":"pT2 não tem subdivisão no AJCC 8. EEP = pT3a; invasão microscópica do colo vesical = pT3a; vesícula seminal = pT3b; bexiga (fora colo), reto ou parede pélvica = pT4. Margem positiva não muda o pT.","fonte":"CAP Prostate 4.3, nota pTNM e Bladder Neck"},{"campo":["pT"],"so":["mama-inv"],"t":"Tumor invasivo contíguo maior define o pT (CDIS não conta). Úlcera macroscópica/satélites cutâneos = T4b; parede torácica sem peitoral = T4a; derme sem úlcera não muda. Após neoadjuvância: ypT pelo maior foco residual. (m) se múltiplos, usando o maior.","fonte":"CAP Breast.Invasive.Res 4.11, nota B, F, K e pTNM"},{"campo":["pT"],"so":["melanoma"],"t":"Espessura de Breslow e ulceração definem o T. Mitoses não definem mais o T1 no AJCC 8, mas devem ser relatadas. Nível de Clark prediz menos e não define T. Satélites, neurotropismo e invasão vascular não entram na espessura.","fonte":"CAP Skin.Inv_Melanoma.Res 1.2, nota Breslow, Ulceration, Mitotic Rate"},{"campo":["pT"],"so":["tireoide"],"t":"pT3b = extensão extratireoidiana macroscópica em músculo estriado, que exige conferir macroscopia, ato operatório e imagem. Extensão extratireoidiana só microscópica não faz mais pT3.","fonte":"CAP Thyroid 4.4, nota Extrathyroidal Extension"},{"campo":["pT"],"so":["endometrio"],"t":"Invasão da metade interna do miométrio = pT1a; metade externa = pT1b (FIGO 2009). Invasão do estroma cervical = pT2. LVSI em cérvix, ovário, tuba ou paramétrio sem invasão estromal não muda o estágio.","fonte":"CAP Uterus 5.1, notas Myometrial Invasion e LVI"},{"campo":["pT"],"so":["colon"],"t":"pT4a = serosa (peritônio visceral). Aderência macroscópica sem tumor na aderência, ao microscópio, é pT1–T4a pela profundidade da parede. Depósitos tumorais não alteram o pT; contam em N1c.","fonte":"CAP ColoRectal 4.4, nota Staging notes"},{"campo":["Espessura de Breslow","Espessura tumoral máxima em milímetros","Espessura do tumor"],"t":"Meça perpendicular à superfície, do alto da camada granulosa (ou do fundo da úlcera) até o ponto mais profundo de invasão. Não meça por extensão periadnexal, exceto se for o único foco; não inclua satélites, neurotropismo nem invasão vascular. Use micrômetro ocular calibrado.","fonte":"CAP Skin.Inv_Melanoma.Res 1.2, nota Breslow Thickness"},{"campo":["Ulceração","Extensão da ulceração"],"so":["melanoma"],"t":"Só vale ulceração tumoral (não traumática); a causada por biópsia prévia não conta. Em melanoma in situ, ulceração não altera o estágio. A extensão (largura ou % da largura do invasivo) prediz melhor que presença/ausência.","fonte":"CAP Skin.Inv_Melanoma.Res 1.2, nota Ulceration"},{"campo":["Microssatélite","Microssatelitose"],"t":"Foco microscópico de melanoma descontínuo, ao lado ou abaixo do primário, separado por estroma normal. Fibrose ou inflamação entre o nódulo e o tumor não vale, pode ser regressão. Sem tamanho ou distância mínima. Muda o N e leva a pensar em reexcisão se estiver na margem.","fonte":"CAP Skin.Inv_Melanoma.Res 1.2, nota Satellites and Microsatellites"},{"campo":["Linfócitos infiltrantes de tumor","Linfócitos infiltrantes do tumor"],"t":"Só conta o linfócito que rodeia e rompe células tumorais do componente invasivo. Ausente: nenhum linfócito ou sem infiltrar. Não brisk: infiltração focal ou não ao longo de toda a base. Brisk: infiltração difusa de toda a base ou permeação difusa do tumor.","fonte":"CAP Skin.Inv_Melanoma.Res 1.2, nota Tumor-Infiltrating Lymphocytes"},{"campo":["Regressão tumoral","Regressão","Extensão da regressão tumoral"],"t":"Substituição do tumor por inflamação linfo-histiocitária, adelgaçamento da epiderme e fibrose não lamelada com melanófagos e telangiectasia. Regressão na margem periférica sugere doença residual além da margem e leva a considerar reexcisão.","fonte":"CAP Skin.Inv_Melanoma.Res 1.2, nota Regression"},{"campo":["Nível de invasão"],"t":"Nível de Clark: prediz menos que mitoses e ulceração e não entra no pT. Espessura de Breslow é o dado principal.","fonte":"CAP Skin.Inv_Melanoma.Res 1.2, nota Pathologic Staging"},{"campo":["Disseminação através de espaços aéreos"],"t":"STAS: grupos micropapilares, ninhos sólidos ou células isoladas além da borda do tumor, dentro de espaços aéreos do parênquima vizinho. É fator prognóstico independente (pior após ressecção limitada). Não entra na medida do tamanho. Diferencie de artefato de corte.","fonte":"CAP Lung 5.1, nota Histologic Type (STAS)"},{"campo":["Classificação do adenocarcinoma","Padrão histológico"],"t":"Classifique pelo padrão predominante e liste os demais em passos de 5%. Grau IASLC: G1 lepídico com menos de 20% de padrão de alto grau; G2 acinar ou papilar com menos de 20%; G3 qualquer tumor com 20% ou mais de sólido, micropapilar, cribriforme ou glandular complexo.","fonte":"CAP Lung 5.1, nota Histologic Grade (IASLC)"},{"campo":["Invasão da pleura visceral"],"t":"Presente se o tumor passa da camada elástica externa da pleura visceral (PL1) ou chega à superfície (PL2). Elástica (EVG) resolve os casos duvidosos. Em tumor até 3 cm muda pT1 para pT2a. Nódulo pleural não contíguo é M1a.","fonte":"CAP Lung 5.1, nota Visceral Pleural Invasion"},{"campo":["Tamanho do tumor invasivo"],"t":"Adenocarcinoma não mucinoso com componente lepídico: o pT usa só o tamanho do invasivo (qualquer padrão que não seja lepídico, ou células em estroma miofibroblástico). Se o invasivo não for um foco único, estime % invasiva x tamanho total. STAS não conta.","fonte":"CAP Lung 5.1, nota Tumor Size"},{"campo":["Extensão extratireoidiana"],"t":"A tireoide não tem cápsula bem definida e gordura pode existir dentro da glândula, então só gordura não basta. Extensão microscópica não aumenta mais o pT. pT3b exige extensão macroscópica a músculo estriado (confira macro e imagem). Microscópica ainda é relevante no relato.","fonte":"CAP Thyroid 4.4, nota Extrathyroidal Extension"},{"campo":["Invasão capsular","Invasão da cápsula tumoral"],"t":"Sem consenso: alguns exigem transgressão completa da cápsula, outros não. Inclua toda a periferia da cápsula e o parênquima adjacente, use níveis, e considere o efeito de biópsia prévia, que pode confundir.","fonte":"CAP Thyroid 4.4, nota Capsular Invasion"},{"campo":["Invasão miometrial","Espessura miometrial","Comentário sobre a invasão miometrial"],"so":["endometrio"],"t":"Estime da junção endomiometrial ao ponto mais profundo, em relação à espessura do miométrio: metade interna = pT1a, externa = pT1b. Cuidado com adenomiose (se o mais profundo está na metade externa, pT1b com comentário), segmento uterino inferior e padrão MELF.","fonte":"CAP Uterus 5.1, nota Myometrial Invasion"},{"campo":["Grau FIGO","Grau histológico"],"so":["endometrio"],"t":"Só o endometrioide é graduado: grau 1 até 5% de crescimento sólido não escamoso, grau 2 6–50%, grau 3 mais de 50%. Atipia nuclear grave em mais de 50% sobe um grau. Todos os não endometrioides são alto grau. Binário: baixo (G1–2) x alto (G3).","fonte":"CAP Uterus 5.1, nota Histologic Grade"},{"campo":["Classificação molecular","Grau histológico-molecular integrado"],"t":"POLE mutado (~7%, melhor prognóstico), MSI-H/MMR deficiente (~28%), baixa cópia/TP53 selvagem (~39%) e alta cópia/TP53 anormal (~26%, pior). Na prática (ProMisE): POLE + IHQ de MMR + p53.","fonte":"CAP Uterus 5.1, nota Molecular Classification"},{"campo":["p53","Imuno-histoquímica para p53"],"t":"p53 selvagem: coloração nuclear de intensidade variável. Anormal (mutação): superexpressão forte difusa, ausência total (nulo) ou citoplasmática. Raro: mutação com padrão selvagem. Subclonal anormal existe e pede comentário.","fonte":"CAP Uterus 5.1, nota p53 IHC"},{"campo":["Invasão do estroma cervical","Comprometimento cervical","Porcentagem da parede cervical comprometida"],"t":"Invasão do estroma cervical por carcinoma de endométrio = pT2 / FIGO II. Procure resposta desmoplásica ou arquitetura alterada em relação às glândulas endocervicais normais.","fonte":"CAP Uterus 5.1, nota Cervical Stromal Invasion"},{"campo":["Profundidade de invasão estromal","Extensão da profundidade da invasão estromal"],"so":["colo-res"],"t":"Mede-se da base do epitélio de origem (superfície ou glândula endocervical envolvida por HSIL) até o ponto mais profundo de invasão. Define o subestádio do estágio I (FIGO 2018).","fonte":"CAP Cervix 5.1, nota Depth of Invasion"},{"campo":["Extensão horizontal da invasão estromal","Maior extensão horizontal"],"t":"Opcional: não subdivide mais o estágio I (FIGO 2018, AJCC 2020), mas a coleta é incentivada. Pode ser longitudinal (superior-inferior) ou circunferencial.","fonte":"CAP Cervix 5.1, nota Horizontal Extent"},{"campo":["Padrão de invasão de Silva","Sistema de Silva para invasão","Pior padrão de invasão"],"t":"Só para adenocarcinoma endocervical associado ao HPV. A: glândulas bem delimitadas, sem invasão destrutiva, células isoladas ou LVI. B: invasão destrutiva localizada (grupos pequenos ou isolados em estroma desmoplásico/inflamado), sem sólido. C: invasão difusa com desmoplasia, confluente ou sólida.","fonte":"CAP Cervix 5.1, nota Silva Pattern of Invasion"},{"campo":["Momento da ruptura"],"t":"Distinga se o tumor está íntegro ou rompido, e se a ruptura foi antes ou durante a cirurgia: ela pode ter espalhado células na cavidade. Ruptura pré-operatória piorou mais a sobrevida livre de progressão.","fonte":"CAP Ovary_FT_Perit 1.5, nota Tumor Rupture"},{"campo":["Grau nucleolar OMS/ISUP","Grau histológico"],"so":["rim"],"t":"Gradue pelo pior grau em um único campo de grande aumento, não pelo padrão predominante. G1–3 pelo nucléolo (G1 inconspícuo, G2 visível em 400x, G3 evidente em 100x); G4 = pleomorfismo extremo, células gigantes, rabdoide ou sarcomatoide. Validado só para células claras e papilar; nos demais, descrição.","fonte":"CAP Kidney 4.3, nota Histologic Grade"},{"campo":["Diferenciação sarcomatoide","Diferenciação rabdoide","Aspectos rabdoides","Aspectos sarcomatoides"],"t":"Presença de diferenciação sarcomatoide ou rabdoide põe o tumor em grau 4 OMS/ISUP. Relate presença e fração do tumor.","fonte":"CAP Kidney 4.3, nota Histologic Grade"},{"campo":["Muscular própria na amostra","Muscular própria"],"t":"Em RTU, diga se o material tem músculo detrusor. Sem muscular própria não dá para excluir invasão muscular (pT2), e a profundidade fica limitada à lâmina própria. Cuidado: muscular da mucosa não é detrusor."},{"campo":["Profundidade de invasão"],"t":"Meça perpendicularmente do ponto de referência que o protocolo define até o ponto mais profundo da invasão. Em cavidade oral, a DOI parte da membrana basal do epitélio normal vizinho e define o pT (AJCC 8); em tumor ulcerado a espessura subestima a profundidade real.","fonte":"CAP HN.Oral 4.3, nota Depth of Invasion"},{"campo":["Margens para carcinoma invasivo","Margens"],"t":"Margem positiva = tumor na tinta. Relate a distância mínima (mm) e qual margem. Margens orientadas (tinta de cores, fios) permitem direcionar reexcisão.","fonte":"CAP Breast.Invasive.Res 4.11, nota L"},{"campo":["Classificação modificada","Descritor TNM"],"t":"m: vários tumores primários sincrônicos no mesmo órgão (o pT vem do maior). y: tumor já tratado antes da cirurgia (neoadjuvância); a categoria reflete o que sobrou, não o estágio inicial. r: recidiva após intervalo livre de doença. Segundo primário fora da janela (cerca de 4 meses) não leva y.","fonte":"CAP Breast.Invasive.Res 4.11, nota pTNM (Multiple tumors, y, r)"},{"campo":["Estado dos linfonodos regionais"],"t":"'Livres' só vale se houve linfonodo regional examinado e nenhum tem tumor. Sem nó enviado ou encontrado, o pN fica não atribuído (não é pN0). O N vem do tamanho da metástase e não do nó; CTI não conta como positivo; depósitos tumorais seguem a regra do órgão.","fonte":"CAP Breast.Invasive.Res 4.11, nota M e pN"},{"campo":["Integridade do espécime"],"t":"Espécime fragmentado ou aberto limita a medida do tumor e a avaliação de margens: descreva e evite afirmar margem livre. Em fragmentos de um mesmo tumor, considere que o tumor pode ter sido transeccionado, sem inferir multifocalidade.","fonte":"CAP Breast.Invasive.Res 4.11, nota B (Transection of a single carcinoma)"},{"campo":["Múltiplos sítios primários"],"t":"Mais de um primário sincrônico no mesmo órgão: o pT usa o maior (ou o mais invasivo) com o sufixo (m); cada tumor precisa de descrição própria se tiver tipo, grau ou biomarcadores diferentes.","fonte":"CAP Breast.Invasive.Res 4.11, nota pTNM (Multiple tumors)"},{"campo":["Tamanho agregado, soma de todos os focos de carcinoma invasivo","Componente invasivo como porcentagem do tumor total"],"t":"Em carcinoma invasivo multifocal associado a neoplasia intraductal ou cística (IPMN, mucinosa cística, papilar intracolecística), registre o maior foco, a soma de todos os focos invasivos e/ou a % de invasivo no tumor macroscópico. O pT usa o foco mais profundo.","fonte":"CAP Panc.Exo 4.3 e Gallbladder 4.3, notas sobre componente invasivo"},{"campo":["Margem do colo pancreático","Margem da artéria mesentérica superior","Margem do colédoco","Margem do sulco da VMS / veia porta","Margem mais próxima e distância"],"so":["pancreas"],"t":"CAP: tumor na margem ou a até 1 mm dela é margem positiva (R1 por esse critério; o limiar de 0 mm costuma ser citado em outras diretrizes). Colo pancreático e colédoco: cortes em face (en face). Diga qual margem e a distância.","fonte":"CAP Panc.Exo 4.3, nota Margins"},{"campo":["Escore de Allred","Sistema de escore"],"so":["mama-bmk"],"t":"Allred = proporção de núcleos (0–5) + intensidade (0–3), total de 0 a 8; positivo com 3 ou mais. O ASCO/CAP 2020 considera positivo qualquer RE/RP em 1% ou mais; informe a porcentagem."},{"campo":["Controle interno"],"so":["mama-bmk"],"t":"Células epiteliais normais da mama ou outro tecido interno da lâmina com marcação esperada validam o teste. Resultado negativo ou baixo sem controle interno positivo não é confiável: repita ou ressalve."},{"campo":["Escore 0"],"so":["mama-bmk"],"t":"HER2 0 com coloração de membrana: incompleta, tênue, em até 10% das células tumorais. Difere do 0 sem nenhuma marcação; informe a subcategoria quando o campo pedir.","fonte":"CAP Breast.Bmk 1.6, tabela de escore IHC"},{"campo":["Necrose do CDIS"],"so":["mama"],"t":"Central (comedo): necrose expansiva no centro do ducto, visível em pequeno aumento, com fantasmas celulares e debris cariorréticos. Focal (puntiforme): focos pequenos ou células isoladas (<10%). Secreção também calcifica, mas não tem debris nucleares.","fonte":"CAP Breast.DCIS 4.5, nota Necrosis"},{"campo":["Estratificação de risco"],"so":["gist"],"t":"Risco do GIST (Miettinen/AFIP) depende de localização, tamanho, mitoses por 5 mm2 e ruptura. Em biópsia é pouco confiável: pode faltar 5 mm2 de tumor e o hotspot.","fonte":"CAP GIST 4.4, nota Histologic Grade"},{"campo":["Invasão angiolinfática"],"so":["mama"],"t":"Êmbolo tumoral em espaço com endotélio, fora da borda do tumor (a maioria a até 1 mm). Pode simular CDIS quando preenche o linfático; retração do estroma imita porque copia o contorno do tumor. Focal x extensa não tem definição consensual: a máscara usa 1–2 vasos num bloco (focal) x mais de 2 vasos ou 2+ blocos.","fonte":"CAP Breast.Invasive.Res 4.11, nota I"},{"campo":["Extensão tumoral"],"opcao":["Estende-se ao seio renal*"],"t":"Tumor no seio renal: em contato com a gordura do seio, infiltrando tecido frouxo do seio além do parênquima, ou em qualquer espaço com endotélio do seio (linfático, veia). Amostre generosamente, sobretudo em tumores de 7 cm ou mais: em mais de 90% deles há invasão do seio.","fonte":"CAP Kidney 4.3, nota Tumor Extension (Renal Sinus)"},{"campo":["Implantes peritoniais","Implantes peritoneais","Implantes / metástases peritoneais","Comprometimento do peritônio/líquido ascítico"],"t":"Amostre todo implante visível. Omento macroscopicamente normal também deve ser amostrado no estadiamento; após quimioterapia neoadjuvante, 4 a 6 cortes das áreas mais alteradas permitem avaliar a resposta. Registre o maior foco peritoneal e se é pélvico ou extrapélvico.","fonte":"CAP Ovary_FT_Perit 1.5, nota Omentum"},{"campo":["Focalidade","Focalidade do tumor","Focalidade tumoral"],"t":"Unifocal = um único foco de tumor; multifocal = mais de um. Informe o número de focos e qual é o maior. Se os focos diferem em tipo, grau ou biomarcadores, descreva cada um. Vários tumores primários no mesmo órgão levam o sufixo (m) no pT.","fonte":"CAP Breast.Invasive.Res 4.11, nota B (Tumor Focality)"},{"campo":["Interpretação da IHQ"],"t":"Perda de expressão nuclear de qualquer proteína MMR com controle interno positivo = MMR deficiente. Perda de MLH1+PMS2 pede metilação do promotor de MLH1 e/ou BRAF V600E (cólon): se presente, causa esporádica provável; se ausente, pensar em Lynch. Perda de MSH2+MSH6 ou isolada de MSH6/PMS2 sugere Lynch.","fonte":"CAP DNA.MMR.Bmk 1.0, interpretação"},{"campo":["Margem comprometida por carcinoma invasivo","Margem comprometida por tumor","Margem do espécime comprometida por tumor invasivo","Margem comprometida por carcinoma","Margem mais próxima do carcinoma invasivo","Margem mais próxima do tumor","Margem do espécime mais próxima do tumor invasivo","Margens do espécime para tumor invasivo","Margens para tumor invasivo","Margem mais próxima do tumor invasivo","Margem mais próxima do carcinoma","Margens periféricas","Margem profunda"],"t":"Positiva = tumor na tinta; liste TODAS as margens positivas. 'Mais próxima' só se aplica quando a margem está livre; informe a distância em mm. Margens orientadas (tinta de cores, fios) permitem direcionar a reexcisão.","fonte":"CAP Breast.Invasive.Res 4.11, nota L (Margins)"},{"campo":["Margens para tumor não invasivo","Margem do espécime comprometida por tumor não invasivo","Margem comprometida por HSIL","Margens do espécime para tumor não invasivo","Margem comprometida por AIS","Margens para HSIL ou AIS","Margens para neoplasia intraepitelial de alto grau e/ou displasia de alto grau","Margem comprometida por neoplasia intraepitelial de alto grau e/ou displasia de alto grau","Margem comprometida por displasia de alto grau e/ou neoplasia intraepitelial de alto grau","Margens para displasia e neoplasia intraepitelial","Margens para carcinoma in situ / carcinoma urotelial papilar não invasivo"],"t":"Relate o componente in situ (CDIS, carcinoma in situ, displasia de alto grau) na margem separadamente do invasivo. Na mama, CDIS na tinta também torna a margem positiva; no CAP o status final de margem vale para invasivo e CDIS.","fonte":"CAP Breast.Invasive.Res 4.11, nota L"},{"campo":["Distância do CDIS à margem mais próxima"],"t":"Meça em mm até a tinta. O consenso SSO-ASTRO-ASCO adota 2 mm como margem adequada para CDIS tratado com cirurgia conservadora e radioterapia. Peça muito comprimida na radiografia pode falsear a distância.","fonte":"CAP Breast.Invasive.Res 4.11, nota L (referência Morrow 2016)"},{"campo":["Maior percentual de fragmento comprometido","Porcentagem do tecido prostático total comprometido por neoplasia","Total de milímetros lineares de tecido de biópsia por agulha"],"t":"Extensão do tumor na biópsia: % do cilindro ocupada pelo tumor (ou mm lineares de tumor sobre mm de tecido). Informe o maior % em um único cilindro e o total; é dado de decisão em vigilância ativa."},{"campo":["Invasão"],"so":["bexiga"],"t":"Lâmina própria = pT1; muscular própria (detrusor) = pT2. Cuidado: a muscular da mucosa (feixes finos e irregulares) não é detrusor, e cautério ou corte tangencial dificultam. Se não há músculo no material, não se exclui pT2."},{"campo":["Extensão da invasão da lâmina própria"],"so":["bexiga"],"t":"Quantifique a invasão da lâmina própria (mm ou relação com a muscular da mucosa): em pT1 a extensão da invasão tem valor prognóstico. Descreva padrão (nódulos, grupos, células isoladas) quando houver."},{"campo":["Status de POLE"],"so":["endometrio"],"t":"Só mutação patogênica no domínio exonuclease (hotspots) define o grupo POLE-mutado (ultramutado, ~7%, prognóstico em geral excelente). Variante de significado incerto não classifica. O tumor pode lembrar carcinoma seroso.","fonte":"CAP Uterus 5.1, nota Molecular Classification"},{"campo":["Teste de mutação de TP53"],"so":["endometrio"],"t":"Mutação de TP53 corresponde ao padrão p53 anormal por IHQ (grupo de alta cópia, prognóstico pior). Discordância entre IHQ e sequenciamento é rara: revise o padrão da IHQ e o controle.","fonte":"CAP Uterus 5.1, nota p53 IHC"},{"campo":["Profundidade da invasão da submucosa","Invasão da submucosa","Extensão da invasão da submucosa"],"so":["colon"],"t":"Em pT1, meça a profundidade em mm a partir da muscular da mucosa (em pólipo pediculado, use o nível de Haggitt). Profundidade e largura da invasão, brotamento, grau e invasão vascular orientam a necessidade de ressecção complementar.","fonte":"CAP ColoRectal 4.4, nota Haggitt (referência)"},{"campo":["Grau histológico"],"so":["pancreas"],"t":"Pâncreas exócrino: grau 3 é fator prognóstico desfavorável. O esquema de Kloeppel combina diferenciação glandular, produção de mucina, mitoses e pleomorfismo nuclear; não há diferença de valor preditivo entre os esquemas comparados.","fonte":"CAP Panc.Exo 4.3, nota Histologic Grade"},{"campo":["Nível de invasão","Nível de Clark"],"so":["melanoma"],"t":"Nível de Clark prediz menos que Breslow, ulceração e mitoses e não define o T. Registre, mas apoie-se na espessura de Breslow.","fonte":"CAP Skin.Inv_Melanoma.Res 1.2, nota Pathologic Staging"}];
+const COERENCIA_DADOS = {"regras":[{"termos":["pérolas córneas","pontes intercelulares","disceratose"],"contra":["adenocarcinoma","melanoma","linfoma","sarcoma"],"motivo":"são achados de diferenciação escamosa e o diagnóstico do caso não é escamoso."},{"termos":["formação de glândulas","estruturas glandulares","mucina intracitoplasmática","células em anel de sinete"],"contra":["carcinoma de células escamosas","carcinoma epidermoide","carcinoma espinocelular","melanoma","linfoma","sarcoma"],"motivo":"são achados de diferenciação glandular e o diagnóstico do caso não é glandular."},{"termos":["ninhos juncionais","melanócitos atípicos","células névicas","melanina intracitoplasmática"],"contra":["adenocarcinoma","carcinoma de células escamosas","carcinoma ductal","carcinoma lobular","linfoma"],"motivo":"são achados melanocíticos e o diagnóstico do caso é de outra linhagem."},{"termos":["células de reed-sternberg","células de hodgkin","centroblastos","imunoblastos"],"contra":["adenocarcinoma","carcinoma de células escamosas","carcinoma ductal","carcinoma lobular","melanoma"],"motivo":"são achados de linfoma e o diagnóstico do caso é de outra linhagem."},{"termos":["matriz osteoide","osteoblastos atípicos"],"contra":["adenocarcinoma","carcinoma de células escamosas","carcinoma ductal","carcinoma lobular","melanoma","linfoma"],"motivo":"matriz osteoide indica tumor ósseo e o diagnóstico do caso é de outra linhagem."},{"termos":["rabdomioblastos","estriações transversais"],"contra":["adenocarcinoma","carcinoma de células escamosas","carcinoma ductal","carcinoma lobular","melanoma"],"motivo":"são achados de diferenciação muscular esquelética e o diagnóstico do caso é de outra linhagem."},{"termos":["corpúsculos de psammoma"],"contra":["linfoma","melanoma"],"motivo":"psamomas não fazem parte do diagnóstico do caso; confira o tipo histológico."},{"termos":["glândulas mucosas","células caliciformes"],"contra":["carcinoma de células escamosas","carcinoma epidermoide","papiloma escamoso"],"motivo":"são achados glandulares e o diagnóstico do caso é escamoso."},{"termos":["granulomas epitelioides"],"contra":["carcinoma ductal in situ"],"motivo":"granulomas não combinam com o diagnóstico do caso; confira o texto."},{"termos":["células ganglionares","neurópilo"],"contra":["adenocarcinoma","carcinoma de células escamosas","carcinoma ductal","carcinoma lobular","melanoma"],"motivo":"são achados de tecido nervoso e o diagnóstico do caso é de outra linhagem."},{"termos":["núcleos em vidro fosco","fendas nucleares","pseudoinclusões nucleares"],"contra":["carcinoma de células escamosas","carcinoma ductal","carcinoma lobular","melanoma","linfoma"],"motivo":"são achados do carcinoma papilar da tireoide e o diagnóstico do caso é de outra linhagem."}],"orgaos":{"próstata":["escore de gleason","padrão de gleason","grupo de grau isup"],"mama":["grau de nottingham","escore de nottingham","grau histológico de nottingham"],"pele":["nível de clark","níveis de clark"],"testículo":["túbulos seminíferos","neoplasia de células germinativas in situ"],"tireoide|glândula tireoide":["folículos tireoidianos","cápsula tireoidiana"],"rim":["glomérulos","túbulos contorcidos"],"ovário":["corpo lúteo","folículos ovarianos"],"pulmão":["pneumócitos","padrão lepídico"]}};
 /* ================= utilidades ================= */
 const $ = id => document.getElementById(id);
 const store = {
@@ -14,19 +16,35 @@ let sample = null, db = null;
 /* ================= protocolos: parser ================= */
 function parseProto(block){
   const p = { id:"", titulo:"", grupo:"Outros", cap:"", calc:"", secs:[], notas:[], texto: block.trim() };
-  let sec = null;
+  let sec = null, se = null;   // se: condição "?se Pai = a | b" que vale para o campo da linha seguinte
   for (const raw of block.split("\n")){
     const l = raw.trim(); if (!l) continue;
-    let m = l.match(/^@nota(\?)?\s+(.+)$/);
+    let m = l.match(/^\?se\s+(.+?)\s+=\s+(.+)$/);
+    if (m){ se = { pai: m[1].trim().replace(/\*$/, "").trim(), ops: m[2].split("|").map(s => { s = s.trim(); const k = s.indexOf(" = "); return k < 0 ? s : s.slice(0, k).trim(); }).filter(Boolean) }; continue; }
+    m = l.match(/^@nota(\?)?\s+(.+)$/);
     if (m){ p.notas.push({ texto: m[2].trim(), on: !m[1] }); continue; }
     m = l.match(/^@ref\s+(.+)$/);
     if (m){ (p.refs = p.refs || []).push(m[1].trim()); continue; }
-    m = l.match(/^@micro\s+(.*)$/);
-    if (m){ (p.micros = p.micros || []).push(m[1].trim()); if (!p.micro) p.micro = m[1].trim(); continue; }
+    m = l.match(/^@micro\s+(?:\[([^\]]*)\]\s*)?(.*)$/);   // "@micro [Nome] <p>…": o nome só serve ao seletor de variante, nunca vai ao laudo
+    if (m){ (p.micros = p.micros || []).push(m[2].trim()); (p.microNomes = p.microNomes || []).push((m[1] || "").trim()); if (!p.micro) p.micro = m[2].trim(); continue; }
+    /* guia "o que procurar": uma linha por item */
+    m = l.match(/^@(essencial|desejavel)\s+(.+)$/);
+    if (m){ (p[m[1]] = Array.isArray(p[m[1]]) ? p[m[1]] : []).push(m[2].trim()); continue; }
+    m = l.match(/^@dif\s+(.+?)\s+=\s+(.+)$/);
+    if (m){ (p.dif = Array.isArray(p.dif) ? p.dif : []).push({ nome: m[1].trim(), t: m[2].trim() }); continue; }
+    m = l.match(/^@subtipo\s+(.+?)\s+=\s+(.+)$/);
+    if (m){
+      const k = m[2].indexOf(">>"), fr = k < 0 ? "" : m[2].slice(k + 2).trim(), v = fr.match(/^variante\s*:\s*(.+)$/i);
+      (p.subtipos = p.subtipos || []).push({ nome: m[1].trim(), como: (k < 0 ? m[2] : m[2].slice(0, k)).trim(), frase: v ? "" : fr, variante: v ? v[1].trim() : "", imgs: [] }); continue;
+    }
+    m = l.match(/^@img\s+(\S+?)\s*(?:=\s*(.*))?$/);
+    if (m){ const im = { arq: m[1], leg: (m[2] || "").trim() }, st = p.subtipos && p.subtipos[p.subtipos.length - 1]; if (st) st.imgs.push(im); else (p.imgs = p.imgs || []).push(im); continue; }
+    m = l.match(/^@incompativel\s+(.+?)\s+=\s+(.+)$/);
+    if (m){ (p.incompativel = Array.isArray(p.incompativel) ? p.incompativel : []).push({ termos: m[1].split(";").map(s => s.trim()).filter(Boolean), motivo: m[2].trim() }); continue; }
     m = l.match(/^@(\w+)\s+(.*)$/);
     if (m){ p[m[1]] = m[2].trim(); continue; }
     m = l.match(/^##\s*(.+)$/);
-    if (m){ sec = { nome:m[1].trim(), fields:[] }; p.secs.push(sec); continue; }
+    if (m){ sec = { nome:m[1].trim(), fields:[] }; p.secs.push(sec); se = null; continue; }
     m = l.match(/^(.+?)\s+(::|:)\s+(.+)$/);
     if (!m) continue;
     if (!sec){ sec = { nome:"", fields:[] }; p.secs.push(sec); }
@@ -34,12 +52,13 @@ function parseProto(block){
     if (label.endsWith("*")){ req = true; label = label.slice(0,-1).trim(); }
     const spec = m[3].trim(), f = { label, req, multi: m[2] === "::", type:"opt", unit:"", opts:[] };
     let n = spec.match(/^#\s*(.*)$/);
-    if (n){ f.type = "num"; f.unit = n[1].trim(); }
+    if (n){ const [u, ...alt] = n[1].split("|").map(s => s.trim()); f.type = "num"; f.unit = u; f.opts = alt.filter(Boolean); }   // "# cm | Não aplicável": número ou uma das alternativas
     else if (/^_{2,}$/.test(spec)) f.type = "text";
     else {
       f.defs = {};
       f.opts = spec.split("|").map(s => s.trim()).filter(Boolean).map(o => { const k = o.indexOf(" = "); if (k < 0) return o; const c = o.slice(0, k).trim(); f.defs[c] = o.slice(k + 3).trim(); return c; });
     }
+    if (se){ f.se = se; se = null; }
     sec.fields.push(f);
   }
   return p;
@@ -64,7 +83,7 @@ function rebuildProtos(){
   }
   PROTOS = out;
 }
-const GROUP_ORDER = ["Rotina","Mama","Próstata","Gastrointestinal","Pele","Endócrino","Ginecológico","Urológico","Cabeça e pescoço","Citologia","Biomarcadores","Geral"];
+const GROUP_ORDER = ["Rotina","Mama","Próstata","Gastrointestinal","Pele","Endócrino","Ginecológico","Urológico","Cabeça e pescoço","Tórax","Ossos e partes moles","Sistema nervoso","Hematológico","Citologia","Biomarcadores","Geral"];
 function groupRank(g){ const i = GROUP_ORDER.indexOf(g); return i < 0 ? 50 : i; }
 
 /* ================= estado do caso ================= */
@@ -77,11 +96,43 @@ let caseInfo = { clin:"", mat:"", consenso:false };   // informações clínicas
 const allFields = p => p ? p.secs.flatMap(s => s.fields.map(f => Object.assign({ sec:s.nome }, f))) : [];
 const needsSpec = o => /\(especificar/i.test(o);
 const isRoutine = p => !!p && /^n[aã]o/i.test(p.sinoptico || "");
-function isFilled(f){
+function temValor(f){
   const v = vals[f.label];
   if (v == null) return false;
   if (Array.isArray(v)) return v.length > 0;
   return String(v).trim() !== "";
+}
+function isFilled(f){ return temValor(f) && (!f.se || visivel(f)); }
+/* campo condicional (?se Pai = a | b): visível quando o pai está respondido com uma das opções; pai sem resposta só deixa à mostra o filho que já tem valor */
+function visivel(f, fundo = 0){
+  if (!f.se || !cur || fundo > 6) return true;
+  const pai = allFields(cur).find(x => fold(x.label) === fold(f.se.pai));
+  if (!pai || pai.label === f.label) return true;
+  if (!visivel(pai, fundo + 1)) return false;
+  const v = vals[pai.label], a = (Array.isArray(v) ? v : v == null || v === "" ? [] : [v]).map(x => fold(x));
+  if (!a.length) return temValor(f);
+  return f.se.ops.some(o => a.includes(fold(o)));
+}
+/* valor de campo que ficou oculto sai de vals (cálculo e laudo nunca o leem) e volta se o campo reaparecer */
+let reserva = {};
+function aplicaCondicional(){
+  if (!cur) return;
+  const fs = allFields(cur).filter(f => f.se);
+  for (let volta = 0; volta < 4; volta++){
+    let mexeu = false;
+    for (const f of fs){
+      const vis = visivel(f), r = reserva[f.label], pre = f.label + "|";
+      if (!vis && temValor(f)){
+        const sp = {}; for (const k of Object.keys(spec)) if (k.startsWith(pre)){ sp[k] = spec[k]; delete spec[k]; }
+        reserva[f.label] = { v: vals[f.label], src: src[f.label], sp };
+        delete vals[f.label]; delete src[f.label]; mexeu = true;
+      } else if (vis && r){
+        if (!temValor(f)){ vals[f.label] = r.v; if (r.src) src[f.label] = r.src; Object.assign(spec, r.sp); mexeu = true; }
+        delete reserva[f.label];
+      }
+    }
+    if (!mexeu) break;
+  }
 }
 function microTemplate(p, i){
   if (!p) return "";
@@ -143,7 +194,7 @@ let lastTpl = "", microVar = 0;
 function selectProto(id, keep){
   const p = PROTOS.find(x => x.id === id); if (!p) return;
   const switching = !!(cur && cur.id !== id);
-  if (!keep && switching){ vals = {}; spec = {}; src = {}; notaSel = {}; notaEdit = {}; nocalc = new Set(); lastFilled = ""; }
+  if (!keep && switching){ vals = {}; spec = {}; src = {}; reserva = {}; notaSel = {}; notaEdit = {}; nocalc = new Set(); lastFilled = ""; }
   cur = p; store.set("sin.pid", id);
   if (!keep) microVar = 0;
   // microscopia: coloca a máscara padrão se a caixa estiver vazia ou ainda com a máscara anterior intacta
@@ -260,6 +311,7 @@ function renderForm(){
   const closed = new Set([...box.querySelectorAll("details.sec:not([open])")].map(d => d.dataset.i));
   box.innerHTML = "";
   if (!cur) return;
+  aplicaCondicional();
   cur.secs.forEach((s, si) => {
     const d = document.createElement("details"); d.className = "sec"; d.open = !closed.has(String(si)); d.dataset.i = si;
     d.innerHTML = `<summary>${esc(s.nome || "Campos")}<span class="cnt" data-cnt="${si}"></span></summary>`;
@@ -275,7 +327,7 @@ function setVal(f, v, origin){
   else { vals[f.label] = v; src[f.label] = origin || "manual"; }
 }
 function fieldRow(f){
-  const row = document.createElement("div"); row.className = "frow"; row.dataset.label = f.label;
+  const row = document.createElement("div"); row.className = "frow" + (f.se ? " filho" : ""); row.dataset.label = f.label; row.hidden = !visivel(f);
   const lab = document.createElement("div"); lab.className = "flab";
   lab.innerHTML = `<span>${esc(f.label)}${f.req && !isRoutine(cur) ? '<span class="req" title="Obrigatório no CAP">*</span>' : ""}</span><span class="badge" hidden></span>`;
   const ctl = document.createElement("div"); ctl.className = "fctl";
@@ -284,8 +336,18 @@ function fieldRow(f){
   const long = f.opts.some(o => o.length > 26) || f.opts.join("").length > 110;
   if (f.type === "num"){
     ctl.innerHTML = `<div class="numrow"><input class="field" id="${id}" type="text" inputmode="decimal" autocomplete="off" aria-label="${escAttr(f.label)}"><span class="meta">${esc(f.unit)}</span></div>`;
-    const inp = ctl.querySelector("input"); inp.value = vals[f.label] != null ? fmtNum(vals[f.label]) : "";
-    inp.oninput = () => { setVal(f, inp.value.trim().replace(",", ".")); changed(true); };
+    const inp = ctl.querySelector("input"), alt = f.opts.length ? document.createElement("div") : null;
+    inp.value = vals[f.label] != null && !f.opts.includes(vals[f.label]) ? fmtNum(vals[f.label]) : "";
+    inp.oninput = () => { setVal(f, inp.value.trim().replace(",", ".")); if (alt) syncChips(alt, f); changed(true); };
+    if (alt){   // alternativas ao número ("Não pode ser determinado"): chip ao lado; um limpa o outro
+      ctl.classList.add("numalt"); alt.className = "chips"; alt.setAttribute("role", "group"); alt.setAttribute("aria-label", f.label + ": alternativas");
+      for (const o of f.opts){
+        const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.dataset.o = o; b.textContent = o;
+        b.onclick = () => { setVal(f, vals[f.label] === o ? "" : o); inp.value = ""; syncChips(alt, f); changed(); };
+        alt.append(b);
+      }
+      ctl.append(alt); syncChips(alt, f);
+    }
   } else if (f.type === "text"){
     ctl.innerHTML = `<input class="field" id="${id}" type="text" autocomplete="off" aria-label="${escAttr(f.label)}">`;
     const inp = ctl.querySelector("input"); inp.value = vals[f.label] || "";
@@ -343,10 +405,15 @@ function changed(typing){ refreshState(typing); clearTimeout(saveT); saveT = set
 function refreshState(typing){
   if (!cur) return;
   const routine = isRoutine(cur);
-  const fs = allFields(cur), req = fs.filter(f => f.req), ok = req.filter(isFilled).length;
+  aplicaCondicional();
+  const fs = allFields(cur), req = fs.filter(f => f.req && visivel(f)), ok = req.filter(isFilled).length;
   const pr = $("prog"); pr.textContent = ok === req.length ? `Completo ${ok}/${req.length}` : `Faltam ${req.length - ok} de ${req.length}`; pr.className = "prog " + (ok === req.length ? "done" : "pend");
   document.querySelectorAll("#form .frow").forEach(r => {
     const f = fs.find(x => x.label === r.dataset.label); if (!f) return;
+    const vis = visivel(f);
+    if (!vis){ r.hidden = true; r.classList.remove("missing", "filled"); }
+    else if (r.hidden){ const n = fieldRow(f); r.replaceWith(n); r = n; }   // reaparece já com o valor devolvido
+    if (!vis) return;
     const fill = isFilled(f);
     r.classList.toggle("filled", fill);
     r.classList.toggle("missing", !routine && f.req && !fill);
@@ -357,8 +424,8 @@ function refreshState(typing){
   });
   cur.secs.forEach((s, i) => {
     const c = document.querySelector(`[data-cnt="${i}"]`); if (!c) return;
-    const miss = routine ? 0 : s.fields.filter(f => f.req && !isFilled(f)).length;
-    c.textContent = miss ? `faltam ${miss}` : `${s.fields.filter(isFilled).length}/${s.fields.length}`;
+    const vs = s.fields.filter(f => visivel(f)), miss = routine ? 0 : vs.filter(f => f.req && !isFilled(f)).length;
+    c.textContent = miss ? `faltam ${miss}` : `${vs.filter(isFilled).length}/${vs.length}`;
     c.classList.toggle("miss", !!miss);
   });
   renderSuggestions();
@@ -374,7 +441,7 @@ $("prog").onclick = () => {
    Quem decide isso é calcList: se um campo lido pela ficha está sem resposta e respondê-lo mudaria o resultado, o valor não entra no laudo (falta = quais campos). */
 let lidos = new Set();   // campos que a ficha consultou na última conta
 function F(re){ return allFields(cur).find(f => re.test(f.label)); }
-function V(re){ const f = F(re); if (f) lidos.add(f.label); return f ? vals[f.label] : undefined; }
+function V(re){ const f = F(re); if (f) lidos.add(f.label); return f && (!f.se || visivel(f)) ? vals[f.label] : undefined; }   // campo oculto pelo ?se não entra na conta
 function N(re){ const f = F(re), v = V(re); if (v == null || v === "") return null; const n = parseFloat(String(v).replace(",", ".")); if (isNaN(n)) return null; return f.unit === "cm" ? Math.round(n * 100) / 10 : n; }  // tamanhos sempre em mm
 const tam = re => { const n = N(re); return n > 0 ? n : null; };   // tamanho zero não é tumor medido: não dá pT
 function lnCount(s){
@@ -526,7 +593,7 @@ function contaDoCaso(){
   return N(/^Total de linfonodos/) === 0 ? list.filter(s => !/^pN0/.test(s.value)) : list;
 }
 /* em branco ou "não pode ser determinado": o cálculo não tem essa resposta */
-const semResposta = f => !isFilled(f) || (f.type === "opt" && [].concat(vals[f.label]).some(x => /não (pode ser )?determinad/i.test(x)));
+const semResposta = f => !isFilled(f) || ((f.type === "opt" || f.type === "num") && [].concat(vals[f.label]).some(x => /não (pode ser )?determinad/i.test(x)));
 const HIPOTESES = [0, .5, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 15, 16, 20, 21, 40, 41, 50, 51, 70, 71, 100, 101, 1000].map(String);
 /* sugestões do caso; cada campo lido e sem resposta é testado com todas as respostas possíveis: o que mudaria fica só como sugestão, dizendo do que depende */
 function calcList(){
@@ -598,7 +665,7 @@ function displayOpt(f, o){
 }
 function displayVal(f){
   const v = vals[f.label];
-  if (f.type === "num"){ const u = f.unit; return fmtNum(v) + (u ? (/^[%/]/.test(u) ? "" : " ") + u : ""); }
+  if (f.type === "num"){ if (f.opts.includes(v)) return v; const u = f.unit; return fmtNum(v) + (u ? (/^[%/]/.test(u) ? "" : " ") + u : ""); }
   if (f.type === "text") return String(v).trim();
   if (Array.isArray(v)) return v.map(o => displayOpt(f, o)).join("; ");
   return displayOpt(f, v);
@@ -688,7 +755,7 @@ function autoDiagnosis(){
     parts.push(/^grau|^grupo|diferenciad/i.test(g) ? g.charAt(0).toLowerCase() + g.slice(1) : "grau histológico: " + g.charAt(0).toLowerCase() + g.slice(1));
   }
   const gl = pick(/Escore de Gleason total/); if (gl) parts.push("escore de Gleason " + gl);
-  const tam = allFields(cur).find(x => /^Tamanho|maior foco invasivo|^Maior dimensão|Breslow|^Extensão \(tamanho\)|Maior extensão horizontal/.test(x.label) && isFilled(x));
+  const tam = allFields(cur).find(x => /^Tamanho|maior foco invasivo|^Maior dimensão|Breslow|^Extensão \(tamanho\)|Maior extensão horizontal/.test(x.label) && isFilled(x) && !x.opts.includes(vals[x.label]));
   if (tam) parts.push((/Breslow/.test(tam.label) ? "espessura de Breslow de " : "medindo ") + displayVal(tam));
   let txt = parts.join(", ");
   const marg = allFields(cur).filter(x => /^Margens?\b/.test(x.label) && isFilled(x) && x.type === "opt");
@@ -1046,6 +1113,10 @@ $("casoConsenso").onchange = () => { caseInfo.consenso = $("casoConsenso").check
 
 /* ================= referências (ABNT) ================= */
 const WHO_REFS = {
+  dig5: "WHO CLASSIFICATION OF TUMOURS EDITORIAL BOARD. Digestive system tumours. 5th ed. v. 1. Lyon: IARC, 2019.",
+  cp:   "WHO CLASSIFICATION OF TUMOURS EDITORIAL BOARD. Head and neck tumours. 5th ed. v. 9. Lyon: IARC, 2024.",
+  tor:  "WHO CLASSIFICATION OF TUMOURS EDITORIAL BOARD. Thoracic tumours. 5th ed. v. 5. Lyon: IARC, 2021.",
+  snc:  "WHO CLASSIFICATION OF TUMOURS EDITORIAL BOARD. Central nervous system tumours. 5th ed. v. 6. Lyon: IARC, 2021.",
   dig:  "WHO CLASSIFICATION OF TUMOURS EDITORIAL BOARD. Digestive system tumours. 6th ed. v. 1. Lyon: IARC, 2026.",
   mama: "WHO CLASSIFICATION OF TUMOURS EDITORIAL BOARD. Breast tumours. 6th ed. (beta). Lyon: IARC, 2026. Disponível em: https://tumourclassification.iarc.who.int.",
   gin:  "WHO CLASSIFICATION OF TUMOURS EDITORIAL BOARD. Female genital tumours. 6th ed. (beta). Lyon: IARC, 2026. Disponível em: https://tumourclassification.iarc.who.int.",
@@ -1059,6 +1130,7 @@ const AJCC8 = "AMIN, M. B. et al. (ed.). AJCC cancer staging manual. 8th ed. New
 const AJCC9_APP = "AMERICAN JOINT COMMITTEE ON CANCER. AJCC cancer staging system: appendix. Version 9. Chicago: American College of Surgeons, 2023.";
 function whoKey(p){
   if (p.who) return p.who;
+  const g = { "Cabeça e pescoço":"cp", "Tórax":"tor", "Sistema nervoso":"snc", "Ossos e partes moles":"pm", "Hematológico":"hem" }[p.grupo]; if (g) return g;
   const t = fold(p.id + " " + p.titulo + " " + (p.topo || ""));
   if (/apendic|colecist|vesicul|figado|hepat|colon|estomag|esofag|pancrea|gist|intest|gastr|barrett|net-gi/.test(t)) return "dig";
   if (/leiomio|hsil|colo|endometri|ovario|anexo|utero|tuba/.test(t)) return "gin";
@@ -1639,9 +1711,10 @@ function nextGap(from, onlyEmpty = true){
   const i = from ? gs.indexOf(from) : -1;
   return gs.slice(i + 1).find(g => !onlyEmpty || !g.dataset.f) || (onlyEmpty ? gs.slice(0, Math.max(0, i)).find(g => !g.dataset.f) : null);
 }
+let porTeclado = false;   // Enter no popover: segue para a próxima lacuna mesmo com o automático desligado
 function done(el, v){
   closePop(); guardaEdicao(); setGap(el, v);
-  if (cfg.autoNext){ const n = nextGap(el); if (n){ n.scrollIntoView({ block:"nearest" }); openGap(n); return; } }
+  if (cfg.autoNext || porTeclado){ const n = nextGap(el); if (n){ n.scrollIntoView({ block:"nearest" }); openGap(n); return; } }
   el.focus();
 }
 function openGap(el){
@@ -1656,7 +1729,12 @@ function openGap(el){
     const u = document.createElement("span"); u.className = "meta"; u.textContent = unit || "";
     const b = document.createElement("button"); b.className = "btn small primary"; b.type = "button"; b.textContent = "OK";
     const go = () => { const t = i.value.trim(); if (t) onOk(t); };
-    b.onclick = go; i.onkeydown = e => { if (e.key === "Enter"){ e.preventDefault(); go(); } if (e.key === "Escape"){ e.preventDefault(); closePop(); el.focus(); } e.stopPropagation(); };
+    b.onclick = go;
+    i.onkeydown = e => {
+      if (e.key === "Enter"){ e.preventDefault(); porTeclado = true; try{ go(); } finally{ porTeclado = false; } }
+      if (e.key === "Escape"){ e.preventDefault(); closePop(); el.focus(); }
+      if (!(/^Arrow(Up|Down)$/.test(e.key) && r.classList.contains("outro"))) e.stopPropagation();   // ↑ ↓ no "Outro" continuam o ciclo do popover
+    };
     r.append(i); if (unit) r.append(u); r.append(b); pop.append(r); return i;
   };
   let focusEl = null;
@@ -1705,12 +1783,12 @@ function openGap(el){
       const r = document.createElement("div"); r.className = "row";
       const ok = document.createElement("button"); ok.className = "btn small primary"; ok.type = "button"; ok.textContent = "Pronto";
       ok.onclick = () => done(el, joinList(o.opts.filter(x => chosen.has(x))));
-      r.append(ok); pop.append(r);
+      r.classList.add("pronto"); r.append(ok); pop.append(r);
     }
-    mkRow("Outro: digite", t => done(el, t));
+    mkRow("Outro: digite", t => done(el, t)).parentElement.classList.add("outro");
   }
   const tools = document.createElement("div"); tools.className = "row";
-  tools.innerHTML = `<span class="meta">${o.type === "one" || o.type === "many" ? "1–9 escolhe · Esc fecha" : o.type === "num" && /^(mm|cm)$/i.test(o.unit) ? "m = mm · c = cm · Enter confirma" : "Enter confirma · Esc fecha"}</span><span class="spacer"></span>`;
+  tools.innerHTML = `<span class="meta">${o.type === "one" || o.type === "many" ? "↑ ↓ escolhe · Enter confirma · ← → muda de lacuna · Esc fecha" : o.type === "num" && /^(mm|cm)$/i.test(o.unit) ? "m = mm · c = cm · Enter confirma" : "Enter confirma · Esc fecha"}</span><span class="spacer"></span>`;
   if (el.dataset.f){ const c = document.createElement("button"); c.className = "btn ghost small"; c.type = "button"; c.textContent = "Limpar"; c.onclick = () => { closePop(); guardaEdicao(); clearGap(el); el.focus(); }; tools.append(c); }
   pop.append(tools);
   pop.hidden = false;
@@ -1720,13 +1798,35 @@ function openGap(el){
   pop.style.top = top + "px"; pop.style.left = Math.max(8, left) + "px";
   (focusEl || pop.querySelector("button.opt[aria-checked='true']") || pop.querySelector("button.opt") || pop.querySelector("input"))?.focus();
 }
+const gapAnterior = g => [...sheet.querySelectorAll(".gap")].reverse().find(x => x.compareDocumentPosition(g) & 4);
+let digitado = "", digitadoT = 0;   // letras digitadas no popover: saltam para a opção que começa (ou contém) o texto
 $("gapPop").addEventListener("keydown", e => {
-  const pop = $("gapPop"), bs = [...pop.querySelectorAll("button.opt")];
-  if (e.target.tagName === "INPUT") return;
+  const pop = $("gapPop"), bs = [...pop.querySelectorAll("button.opt")], ciclo = [...pop.querySelectorAll("button.opt, .row.pronto button, .row.outro input")];
+  const alvo = e.target, emInput = alvo.tagName === "INPUT";
   if (e.key === "Escape"){ e.preventDefault(); const g = popGap; closePop(); g && g.focus(); return; }
+  if (e.key === "ArrowDown" || e.key === "ArrowUp"){
+    if (emInput && !alvo.closest(".row.outro")) return;
+    e.preventDefault(); const i = ciclo.indexOf(alvo), n = ciclo[(i + (e.key === "ArrowDown" ? 1 : -1) + ciclo.length) % ciclo.length];
+    if (n){ n.focus(); if (n.select) n.select(); n.scrollIntoView({ block:"nearest" }); }
+    return;
+  }
+  if (emInput) return;
+  if (e.key === "Enter" && e.ctrlKey){ const ok = pop.querySelector(".row.pronto button"); if (ok){ e.preventDefault(); porTeclado = true; try{ ok.click(); } finally{ porTeclado = false; } } return; }
+  if (e.key === "Enter"){ e.preventDefault(); porTeclado = true; try{ alvo.click(); } finally{ porTeclado = false; } return; }
+  if (e.key === "ArrowLeft" || e.key === "ArrowRight"){   // outra lacuna, sem mudar valor
+    const g = popGap, n = e.key === "ArrowRight" ? nextGap(g, false) : gapAnterior(g);
+    if (n){ e.preventDefault(); closePop(); n.scrollIntoView({ block:"nearest" }); openGap(n); }
+    return;
+  }
   if (/^[0-9]$/.test(e.key) && pop._pick){ e.preventDefault(); pop._pick(e.key === "0" ? 9 : +e.key - 1); return; }
-  if (e.key === "ArrowDown" || e.key === "ArrowUp"){ e.preventDefault(); const i = bs.indexOf(document.activeElement); const n = bs[(i + (e.key === "ArrowDown" ? 1 : -1) + bs.length) % bs.length]; n && n.focus(); }
-  if (e.key === "Tab"){ e.preventDefault(); const g = popGap; closePop(); const n = e.shiftKey ? [...sheet.querySelectorAll(".gap")].reverse().find(x => x.compareDocumentPosition(g) & 4) : nextGap(g, false); if (n) openGap(n); }
+  if (e.key === "Tab"){ e.preventDefault(); const g = popGap; closePop(); const n = e.shiftKey ? gapAnterior(g) : nextGap(g, false); if (n) openGap(n); return; }
+  if (e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey && e.key !== " " && bs.length){
+    const agora = Date.now(); digitado = agora - digitadoT > 900 ? "" : digitado; digitadoT = agora; digitado += fold(e.key);
+    const txt = b => fold((b.querySelectorAll("span")[1] || b).textContent), i = bs.indexOf(alvo);
+    const ordem = [...bs.slice(i + 1), ...bs.slice(0, i + 1)];   // quando repete a mesma letra, passa para a seguinte
+    const n = ordem.find(b => txt(b).startsWith(digitado)) || ordem.find(b => txt(b).includes(digitado));
+    if (n){ e.preventDefault(); n.focus(); n.scrollIntoView({ block:"nearest" }); }
+  }
 });
 document.addEventListener("mousedown", e => { if (!$("gapPop").hidden && !e.target.closest("#gapPop") && !e.target.closest(".gap")) closePop(); });
 /* última lacuna antes do cursor (ou a que está em foco) */
@@ -1745,6 +1845,11 @@ sheet.addEventListener("click", e => { const g = e.target.closest(".gap"); if (g
 sheet.addEventListener("keydown", e => {
   const g = e.target.closest && e.target.closest(".gap");
   if (g && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); openGap(g); return; }
+  if (e.altKey && !e.ctrlKey && !e.shiftKey && e.key === "ArrowDown"){   // abre a lacuna mais próxima adiante do cursor
+    const n = nextGap(lacunaAntesDoCursor(), false);
+    if (n){ e.preventDefault(); n.scrollIntoView({ block:"nearest" }); openGap(n); }
+    return;
+  }
   if (e.key === "Tab" && !e.shiftKey && !e.ctrlKey && !e.altKey && cfg.tabGap && nextGap(null)){ e.preventDefault(); nextField(); }
 });
 
@@ -1809,7 +1914,7 @@ function blocosDoLaudo(){
   return out;
 }
 /* troca a máscara do motor e zera o caso (checklist, notas e variante) */
-function casoNovoNoMotor(p){ cur = p; vals = {}; spec = {}; src = {}; notaSel = {}; notaEdit = {}; nocalc = new Set(); microVar = 0; escritas = {}; caseInfo = { clin:"", mat:"", consenso:false }; }
+function casoNovoNoMotor(p){ cur = p; vals = {}; spec = {}; src = {}; reserva = {}; notaSel = {}; notaEdit = {}; nocalc = new Set(); microVar = 0; escritas = {}; caseInfo = { clin:"", mat:"", consenso:false }; }
 /* HTML da folha para uma máscara recém-escolhida */
 function modelSheetHtml(ex){
   const p = protoDe(ex); casoNovoNoMotor(p); if (!p) return "";
@@ -1977,8 +2082,8 @@ function usaMotor(m){
   if (!m) return;
   const c = structuredClone(m);
   vals = c.vals || {}; spec = c.spec || {}; src = c.src || {}; notaSel = c.notaSel || {}; notaEdit = c.notaEdit || {}; caseInfo = c.caseInfo || { clin:"", mat:"", consenso:false };
-  microVar = c.microVar || 0; nocalc = new Set(c.nocalc || []); escritas = c.escritas || {};
-  firmaCalculados();
+  microVar = c.microVar || 0; nocalc = new Set(c.nocalc || []); escritas = c.escritas || {}; reserva = {};
+  aplicaCondicional(); firmaCalculados();
 }
 let desenhaPainel = () => {};   // refaz checklist, notas e IHQ a partir do estado (149)
 
@@ -2002,7 +2107,7 @@ function saveDraft(){ folhaViva(); }
 const fillStatus = (t, tipo) => setStatus(t, tipo);
 function gapCount(){}
 /* o motor da v1 grava 400 ms depois; aqui a folha muda na hora */
-changed = () => { if (!cur) return; redesenhaLinhas(recalcula()); refreshState(); clearTimeout(saveT); folhaViva(); };
+changed = () => { if (!cur) return; aplicaCondicional(); redesenhaLinhas(recalcula()); refreshState(); clearTimeout(saveT); folhaViva(); };
 /* texto digitado na microscopia pode trazer o diagnóstico ("compatível com …"), como na v1 */
 let vivaT = null;
 sheet.addEventListener("input", () => { clearTimeout(vivaT); vivaT = setTimeout(() => { if (!cur) return; const antes = sheet.innerHTML; aplicaChecklist(); autoImuno(); mostraOfertas(); if (sheet.innerHTML !== antes) scheduleCaseSave(); }, 700); });
@@ -2077,7 +2182,7 @@ function renderMicroVar(){
   const pl = vs.map(h => h.replace(/<[^>]+>/g, " ").replace(/\{([^{}]*)\}/g, (m, g) => g.split("|")[0].replace(/^[+#]/, "")).replace(/&amp;/g, "&").replace(/\s+/g, " ").trim());
   let c = 0; while (pl[0][c] && pl.every(x => x[c] === pl[0][c])) c++;
   c = Math.max(0, pl[0].lastIndexOf(" ", c) + 1);
-  s.innerHTML = pl.map((x, i) => { const t = x.slice(c) ? x.slice(c) : x; return `<option value="${i}">Variante ${i + 1}: ${esc((x.slice(c) && c ? "… " : "") + t.slice(0, 50))}${t.length > 50 ? "…" : ""}</option>`; }).join("");
+  s.innerHTML = pl.map((x, i) => { const nome = cur.microNomes && cur.microNomes[i]; if (nome) return `<option value="${i}">${esc(nome)}</option>`; const t = x.slice(c) ? x.slice(c) : x; return `<option value="${i}">Variante ${i + 1}: ${esc((x.slice(c) && c ? "… " : "") + t.slice(0, 50))}${t.length > 50 ? "…" : ""}</option>`; }).join("");
   s.value = String(Math.min(microVar, vs.length - 1));
 }
 /* ela mexeu na microscopia? (lacuna escolhida ou texto diferente do padrão) */
@@ -2140,8 +2245,13 @@ function camposParaLacunas(menos){
 /* Só dados objetivos (tamanho, linfonodos, grau, lateralidade). Avisa, nunca corrige. */
 const numTxt = t => parseFloat(String(t).replace(",", "."));
 /* texto = o que está escrito na folha; d = { tam (mm), total, pos, macro, micro, grau, niveis, isup, lado } do checklist, null quando não preenchido */
+/* campos numéricos do checklist que a conferência lê (e que "Corrigir o checklist" pode ajustar) */
+const CONF_CAMPOS = { tam:/^Tamanho do maior foco invasivo|^Tamanho do tumor|^Tamanho do maior tumor|^Tamanho do pólipo|^Maior dimensão|^Maior nódulo|^Tamanho$/, total:/^Total de linfonodos|^Linfonodos (pélvicos |para-aórticos )?examinados$/, pos:/^Linfonodos (pélvicos |para-aórticos )?comprometidos$|^Linfonodos com tumor$/, macro:/^Linfonodos com macrometástase/, micro:/^Linfonodos com micrometástase/ };
+/* frase de linfonodos que diz "livres", inclusive "12 examinados, todos livres" (vírgula no meio); sem "demais/restantes/comprometido": aí ela já conta os acometidos */
+const confLivres = f => /livres? de (met[áa]stase|neoplasia)|sem (evid[êe]ncia de )?met[áa]stase|aus[êe]ncia de met[áa]stase|linfonodos?(?![^.;,]*margen)[^.;,]{0,40}\blivres?\b/i.test(f)
+  || (/linfonod/i.test(f) && /\blivres?\b/i.test(f) && !/margen|demais|restantes|outros|exceto|comprometid|acometid|positiv|met[áa]stase em|\d+\s*\/\s*\d+/i.test(f));
 function conferencia(texto, d){
-  const al = [], avisa = (t, m) => { if (!al.some(x => x.t === t && x.m === m)) al.push({ t, m }); };
+  const al = [], avisa = (t, m, x) => { if (!al.some(y => y.t === t && y.m === m)) al.push({ t, m, ...(x || {}) }); };
   const frases = String(texto).replace(/\u00a0/g, " ").split(/\.(?=\s|$)|[;\n]/).map(x => x.trim()).filter(Boolean), mm = v => String(Math.round(v * 100) / 100).replace(".", ",") + " mm";
   /* tamanho: a maior medida da frase em que a lesão "mede" */
   if (d.tam != null){
@@ -2150,21 +2260,21 @@ function conferencia(texto, d){
       const antes = f.slice(0, m.index); if (/in situ|met[áa]st|linfonod|margem|margens|dep[óo]sito|campo/i.test(antes)) continue;
       meds.push(Math.max(...m[1].match(/\d+(?:[.,]\d+)?/g).map(numTxt)) * (m[2].toLowerCase() === "cm" ? 10 : 1));
     }
-    if (meds.length && !meds.some(v => Math.abs(v - d.tam) < 0.05)) avisa("Tamanho", `a folha diz ${mm(meds[0])} e o checklist, ${mm(d.tam)}.`);
+    if (meds.length && !meds.some(v => Math.abs(v - d.tam) < 0.05)) avisa("Tamanho", `a folha diz ${mm(meds[0])} e o checklist, ${mm(d.tam)}.`, { k:"tam", v:meds[0] });
   }
   /* linfonodos */
-  const ln = frases.filter(f => /linfonod/i.test(f)).join("; "), pega = (re, t = ln) => [...t.matchAll(re)].map(m => +m[1]);
-  const tot = [...pega(/(\d+)\s*(?:linfonodos?(?:\(s\))?\s*)?(?:examinad|dissecad|isolad|avaliad)/gi), ...pega(/\d+\s*(?:\/|de)\s*(\d+)\s*linfonod/gi)];
-  if (d.total != null && tot.length && !tot.includes(d.total)) avisa("Linfonodos examinados", `a folha diz ${tot[0]} e o checklist, ${d.total}.`);
-  const livres = /livres? de (met[áa]stase|neoplasia)|sem (evid[êe]ncia de )?met[áa]stase|aus[êe]ncia de met[áa]stase/i.test(ln);
-  const pos = [...pega(/(?:com|de) met[áa]stases? em (\d+)/gi), ...pega(/(\d+)\s*(?:linfonodos?(?:\(s\))?\s*)?(?:comprometid|acometid|positiv|com met[áa]stase)/gi), ...pega(/(\d+)\s*(?:\/|de)\s*\d+\s*linfonod/gi)];
+  const fLn = frases.filter(f => /linfonod/i.test(f)), ln = fLn.join("; "), pega = (re, t = ln) => [...t.matchAll(re)].map(m => +m[1]);
+  const lerTot = t => [...pega(/(\d+)\s*(?:linfonodos?(?:\(s\))?\s*)?(?:examinad|dissecad|isolad|avaliad)/gi, t), ...pega(/\d+\s*(?:\/|de)\s*(\d+)\s*linfonod/gi, t)];
+  const lerPos = t => [...pega(/(?:com|de) met[áa]stases? em (\d+)/gi, t), ...pega(/(\d+)\s*(?:linfonodos?(?:\(s\))?\s*)?(?:comprometid|acometid|positiv|com met[áa]stase)/gi, t), ...pega(/(\d+)\s*(?:\/|de)\s*\d+\s*linfonod/gi, t)];
+  const tot = lerTot(ln), pos = lerPos(ln), fraseLivre = fLn.find(confLivres), livres = !!fraseLivre;
+  if (d.total != null && tot.length && !tot.includes(d.total)) avisa("Linfonodos examinados", `a folha diz ${tot[0]} e o checklist, ${d.total}.`, { k:"total", v:tot[0], frase:fLn.find(f => lerTot(f)[0] === tot[0]) });
   if (d.pos != null){
-    if (pos.length && !pos.includes(d.pos)) avisa("Linfonodos acometidos", `a folha diz ${pos[0]} e o checklist, ${d.pos}.`);
-    else if (!pos.length && livres && d.pos > 0) avisa("Linfonodos acometidos", `a folha diz que estão livres e o checklist, ${d.pos}.`);
+    if (pos.length && !pos.includes(d.pos)) avisa("Linfonodos acometidos", `a folha diz ${pos[0]} e o checklist, ${d.pos}.`, { k:"pos", v:pos[0], frase:fLn.find(f => lerPos(f)[0] === pos[0]) });
+    else if (!pos.length && livres && d.pos > 0) avisa("Linfonodos acometidos", `a folha diz que estão livres e o checklist, ${d.pos}.`, { k:"pos", v:0, frase:fraseLivre });
   }
   for (const [k, nome, re] of [["macro", "Macrometástases", /macromet[áa]stases? em (\d+)/gi], ["micro", "Micrometástases", /micromet[áa]stases? em (\d+)/gi]]){
     const v = pega(re); if (d[k] == null) continue;
-    if (v.length && !v.includes(d[k])) avisa(nome, `a folha diz ${v[0]} e o checklist, ${d[k]}.`); else if (!v.length && livres && d[k] > 0) avisa(nome, `a folha diz que os linfonodos estão livres e o checklist, ${d[k]}.`);
+    if (v.length && !v.includes(d[k])) avisa(nome, `a folha diz ${v[0]} e o checklist, ${d[k]}.`, { k, v:v[0], frase:fLn.find(f => pega(re, f)[0] === v[0]) }); else if (!v.length && livres && d[k] > 0) avisa(nome, `a folha diz que os linfonodos estão livres e o checklist, ${d[k]}.`, { k, v:0, frase:fraseLivre });
   }
   const som = d.pos != null ? d.pos : d.macro != null || d.micro != null ? (d.macro || 0) + (d.micro || 0) : null;
   if (som != null && d.total != null && som > d.total) avisa("Linfonodos", `o checklist tem ${som} acometido(s) para ${d.total} examinado(s).`);
@@ -2187,13 +2297,167 @@ function conferencia(texto, d){
 function dadosDoChecklist(){
   const soma = re => { const fs = allFields(cur).filter(f => re.test(f.label)); if (!fs.length || !fs.every(isFilled)) return null; const n = fs.map(f => parseInt(vals[f.label])); return n.some(isNaN) ? null : n.reduce((a, b) => a + b, 0); };
   const g = V(/^Grau histológico|^Grau FIGO|^Grau nucleolar/), i = V(/^Grupo de grau/), l = V(/^Lateralidade$/), d1 = g && String(g).match(/(?:grau|^G)\s*([1-4])/i), d2 = i && String(i).match(/grau\s*([1-5])/i);
-  return { tam: N(/^Tamanho do maior foco invasivo|^Tamanho do tumor|^Tamanho do maior tumor|^Tamanho do pólipo|^Maior dimensão|^Maior nódulo|^Tamanho$/),
-    total: soma(/^Total de linfonodos|^Linfonodos (pélvicos |para-aórticos )?examinados$/), pos: soma(/^Linfonodos (pélvicos |para-aórticos )?comprometidos$|^Linfonodos com tumor$/),
-    macro: soma(/^Linfonodos com macrometástase/), micro: soma(/^Linfonodos com micrometástase/), grau: d1 ? +d1[1] : null, niveis: g || "", isup: d2 ? +d2[1] : null, lado: has(l, "Direit") ? "D" : has(l, "Esquerd") ? "E" : "" };
+  return { tam: N(CONF_CAMPOS.tam),
+    total: soma(CONF_CAMPOS.total), pos: soma(CONF_CAMPOS.pos),
+    macro: soma(CONF_CAMPOS.macro), micro: soma(CONF_CAMPOS.micro), grau: d1 ? +d1[1] : null, niveis: g || "", isup: d2 ? +d2[1] : null, lado: has(l, "Direit") ? "D" : has(l, "Esquerd") ? "E" : "" };
 }
+/* ================= Incoerências por assunto: afirmado × negado, sem IA ================= */
+/* Melhor calar do que dar alarme falso: frase condicional, ambígua, de nota ou com "exceto/mas" não conta. Tudo em texto sem acento e sem maiúsculas, do mesmo tamanho do original (posições valem na folha). */
+const confBase = s => String(s).replace(/ /g, " ").replace(/[À-ɏ]/g, ch => ch.normalize("NFD")[0]).toLowerCase();
+const CONF_AMBIG = /\b(?:nao (?:e |pode|podem|foi possivel|se aplica|avaliad|realizad|representad)|aplicavel|avaliavel|avaliaveis|determinad|indetermin|duvidos|inconclusiv|indefinid)/;
+const CONF_COND = /(?:^|\s)(?:caso|quando|se (?:houver|presente|positiv|for|necessario|ha)|na ausencia de|em caso de|recomend|sugere|sugerimos|pesquis(?:ar|e)\b|correlacion|avaliar|deve(?:m)? ser|a depender|dependendo|ver nota|vide|conforme|segundo|protocolo|referencia|diferencial|versus|\bvs\b|afasta|exclui|excluir)/;
+const CONF_POS = /\b(?:present[eao]s?|presenca|identificad[oa]s?|observad[oa]s?|evidenciad[oa]s?|detectad[oa]s?|visualizad[oa]s?|demonstrad[oa]s?|comprometid[oa]s?|acometid[oa]s?|envolvid[oa]s?|positiv[oa]s?|infiltrad[oa]s?|invadid[oa]s?|ha|observa-se|identifica-se|evidencia-se|nota-se|demonstra-se|visualiza-se|detecta-se|observam-se|identificam-se)\b/;
+/* polaridade de uma oração: "neg", "pos" ou null (sem pista, mista ou duvidosa) */
+function confPol(c, extra){
+  if (CONF_AMBIG.test(c) || CONF_COND.test(c) || /\bnao\b[^,;]{0,15}\b(?:ausen|sem|livre)/.test(c)) return null;
+  let neg = 0, resto = c.replace(/\b(?:nao|sem|nenhum[a]?|ausencia de|livres? de|negativ[oa]s? para|isent[oa]s? de|indenes? de)\b(?:\s+\S+){0,4}/g, () => { neg++; return " "; });
+  resto = resto.replace(/\b(?:ausen(?:te|tes)|livres?|negativ[oa]s?|isent[oa]s?)\b/g, () => { neg++; return " "; });
+  const pos = CONF_POS.test(resto) || !!(extra && extra.test(resto));
+  return neg && pos ? null : neg ? "neg" : pos ? "pos" : null;
+}
+/* orações do texto: [{ ini, fim, s, amb }] com ini/fim no texto original; amb = frase com "mas/exceto…" */
+function confOracoes(f){
+  const out = [], g = f.replace(/(\d)\.(\d)/g, "$1·$2").replace(/\b(h|p|ex|n|dr|dra|sr|sra|cap)\. (?=\w)/g, "$1· ");
+  for (const m of g.matchAll(/[^.;\n]+/g)){
+    const amb = /\b(?:exceto|salvo|mas|porem|contudo|entretanto|embora|apesar)\b/.test(m[0]); let p = 0;
+    for (const c of m[0].split(",")){ out.push({ ini: m.index + p, fim: m.index + p + c.length, s: c, amb, sent: m[0], sIni: m.index }); p += c.length + 1; }
+  }
+  return out;
+}
+const CONF_NOTA = /^\s*(?:nota|obs|observacao|ref|referencia|bibliografia)s?\b|\bet al\b|\bdoi\b/;
+/* assuntos com resposta "ausente × presente": campo = rótulo do checklist, texto = como a folha fala dele */
+const CONF_TOP = [
+  { id: "lvi", nome: "Invasão linfovascular", campo: /^invasao (?:angio|linfo|linfa|vascular|venosa|do espaco)/, texto: /(?:invasa[oe]s?|embolos?)[^,;.:]{0,45}(?:angiolinfatic|linfovascular|linfatic|vascular|venos)|(?:angiolinfatic|linfovascular)\w*/, fora: /dermic/ },
+  { id: "perineural", nome: "Invasão perineural", campo: /^invasao perineural$/, texto: /perineural|neurotropismo/ },
+  { id: "extranodal", nome: "Extensão extranodal", campo: /^extensao extranodal(?: \(ene\))?$/, texto: /extensao extranodal|extensao extracapsular|extravasamento capsular/ },
+  { id: "necrose", nome: "Necrose", campo: /^necrose(?: tumoral)?$/, texto: /\bnecrose\b/, valPos: /^(?:focal|central|extens|confluente)/, pos: /necrose (?:focal|central|extensa|coagulativa|geografica|tumoral)|focos? de necrose|areas? de necrose/, fora: /cdis|in situ|intraductal|comedo|ductal|interface|piecemeal|tratamento/ },
+  { id: "mdist", nome: "Metástase à distância", campo: /^pm$|^metastase a distancia \(pm\)$/, texto: /metastases? a distancia|doenca metastatica a distancia|metastases? sistemic/, valPos: /^pm1/ },
+  { id: "mdist", nome: "Metástase à distância", campo: /^sitios? ?\(?s?\)? de metastase a distancia/, texto: /metastases? a distancia|doenca metastatica a distancia|metastases? sistemic/, valQualquer: true },
+  { id: "metaplasia", nome: "Metaplasia intestinal", campo: /^metaplasia intestinal$/, texto: /metaplasia intestinal/, fora: /margem|margens/ },
+  { id: "hpylori", nome: "H. pylori", campo: /helicobacter|h\.? ?pylori/, texto: /helicobacter|\bh[·.] ?pylori/ },
+  { id: "microcalc", nome: "Microcalcificações", campo: /^microcalcificacoes$/, texto: /microcalcificac/, fora: /descalcific/ },
+  { id: "ln", nome: "Linfonodos regionais", campo: /^(?:estado dos )?linfonodos regionais$/, texto: /linfonodos?/, pos: /metastas|neoplasia|\bcarcinoma\b/, fora: /nao regionai|a distancia|distante|extranodal|sentinela|examinad|dissecad|isolad|lateralidade|\bde \d+\b|\d/ }
+];
+const CONF_NOMES_MARGEM = /\b(proximal|distal|radial|profunda|profundo|mesenterica|mesenterico|circunferencial|periferica|periferico|lateral|apical|mucosa|vascular|ureteral|uretral|bronquica)\b/;
+/* nível de displasia: "nenhuma", "baixo", "alto", "qualquer" ou null */
+function confNivel(c){
+  if (!/displasia/.test(c) || /margem|margens|intraepitelial/.test(c)) return null;
+  if (/sem gradua/.test(c)) return "qualquer";
+  const p = confPol(c, null); if (p === "neg") return "nenhuma";
+  const a = /alto grau/.test(c), b = /baixo grau/.test(c); if (CONF_AMBIG.test(c) || CONF_COND.test(c)) return null;
+  if (a && !b) return "alto"; if (b && !a) return "baixo"; if (!a && !b && p === "pos") return "qualquer"; return null;
+}
+const confNivelDifere = (a, b) => !!a && !!b && ((a === "nenhuma") !== (b === "nenhuma") || (/^(?:baixo|alto)$/.test(a) && /^(?:baixo|alto)$/.test(b) && a !== b));
+/* polaridade do valor do campo (resposta do checklist) */
+function confValPol(v, top){
+  const s = confBase(v).trim(); if (!s || /^outr[oa]\b/.test(s) || CONF_AMBIG.test(s)) return null;
+  if (top && top.valPos && top.valPos.test(s)) return "pos";
+  if (top && top.valQualquer) return "pos";
+  return confPol(s, top && top.pos);
+}
+const confQual = s => [/invasiv/.test(s) && "invasivo", /in situ|cdis|intraductal/.test(s) && "insitu", /displasia|intraepitelial/.test(s) && "displasia", /metaplasia/.test(s) && "metaplasia"].filter(Boolean);
+const confAlvo = v => (Array.isArray(v) ? v : [v]).filter(x => x != null && String(x).trim() !== "");
+/* campos = [{ label, val (texto ou lista), opts }] só os respondidos; linhas = textos da folha; ctx = { d (dadosDoChecklist), proto: { id, titulo, topo, grupo, incompativel }, coerencia } → avisos [{ tipo, assunto, m, campo, linha, ini, fim, fixa }] */
+function incoerencias(linhas, campos, ctx = {}){
+  const al = [], proto = ctx.proto || {}, d = ctx.d || {};
+  const avisa = a => { if (!al.some(x => x.assunto === a.assunto && x.campo === a.campo && x.linha === a.linha && x.ini === a.ini)) al.push(a); };
+  const bases = linhas.map(confBase), ors = bases.map(b => CONF_NOTA.test(b) ? [] : confOracoes(b));
+  const dizer = (p, o) => p === "neg" ? "ausente" : p === "pos" ? "presente" : o;
+  /* 1) assuntos ausente × presente */
+  for (const f of campos){
+    const lab = confBase(f.label).trim();
+    for (const top of CONF_TOP){
+      if (!top.campo.test(lab)) continue;
+      const vs = confAlvo(f.val), pols = vs.map(v => confValPol(v, top)).filter(Boolean), pf = pols.length && pols.every(x => x === pols[0]) ? pols[0] : null; if (!pf) continue;
+      for (let li = 0; li < ors.length; li++) for (const o of ors[li]){
+        if (o.amb || !top.texto.test(o.s) || (top.fora && top.fora.test(o.s))) continue;
+        let pt = confPol(o.s, top.pos); if (!pt && !CONF_AMBIG.test(o.s) && !CONF_COND.test(o.s) && new RegExp("\\bcom\\s+(?:\\w+\\s+){0,2}(?:" + top.texto.source + ")").test(o.s) && confPol(o.s.replace(/\bcom\b/, " "), null) !== "neg") pt = "pos";
+        if (pt && pt !== pf) avisa({ tipo: "folha", assunto: top.nome, m: `a folha diz ${dizer(pt)} e o checklist, ${dizer(pf)}.`, campo: f.label, linha: li, ini: o.ini, fim: o.fim, pol: pt, fixa: { label: f.label, pol: pt, top: top.id } });
+      }
+    }
+  }
+  /* 2) margens: por nome (proximal, distal…) ou todas */
+  for (const f of campos){
+    const lab = confBase(f.label).trim(); if (!/^marge(?:m|ns)\b/.test(lab) || /mais proxima|distancia|comprometida|a menos de/.test(lab)) continue;
+    const vs = confAlvo(f.val), pols = vs.map(v => confValPol(v, null)).filter(Boolean), pf = pols.length && pols.every(x => x === pols[0]) ? pols[0] : null; if (!pf) continue;
+    const nomeF = (lab.match(CONF_NOMES_MARGEM) || [])[1], qualF = confQual(lab + " " + confBase(vs.join(" ")));
+    for (let li = 0; li < ors.length; li++) for (const o of ors[li]){
+      if (o.amb || !/\bmarge(?:m|ns)\b/.test(o.s)) continue;
+      const nomeT = (o.s.match(/\bmarge(?:m|ns)\s+(?:cirurgicas?\s+)?(?:\w+\s+){0,1}?(proximal|distal|radial|profunda|profundo|mesenterica|circunferencial|periferica|lateral|apical)\b/) || [])[1], pt = confPol(o.s, /\bcom neoplasia\b|\bpor (?:neoplasia|tumor|carcinoma)\b/);
+      if (!pt) continue;
+      const qualT = confQual(o.s), dif = pt !== pf;
+      const mesmo = nomeT && nomeF ? nomeT.slice(0, 5) === nomeF.slice(0, 5) : !nomeT && !nomeF;
+      const geralNeg = !nomeT && pt === "neg" && pf === "pos", geralPos = !nomeT && !nomeF && pt === "pos" && pf === "neg" && !/\bpara\b/.test(lab);
+      if (!dif || !(nomeT && nomeF ? mesmo : geralNeg || geralPos)) continue;
+      if (qualT.length && qualF.length && !qualT.some(q => qualF.includes(q))) continue;
+      avisa({ tipo: "folha", assunto: "Margens" + (nomeT ? " " + nomeT : ""), m: `a folha diz ${pt === "neg" ? "livre" : "comprometida"} e o checklist, ${pf === "neg" ? "livre" : "comprometida"}.`, campo: f.label, linha: li, ini: o.ini, fim: o.fim, pol: pt, fixa: { label: f.label, pol: pt, top: "margem" } });
+    }
+  }
+  /* 3) displasia (ausente, baixo, alto grau) */
+  for (const f of campos){
+    if (!/^displasia$/.test(confBase(f.label).trim())) continue;
+    const ns = confAlvo(f.val).map(v => confNivel(confBase(/displasia/i.test(v) ? v : "displasia " + v))).filter(Boolean), nf = ns.length && ns.every(x => x === ns[0]) ? ns[0] : null; if (!nf) continue;
+    for (let li = 0; li < ors.length; li++) for (const o of ors[li]){
+      if (o.amb) continue; const nt = confNivel(o.s);
+      if (confNivelDifere(nt, nf)) avisa({ tipo: "folha", assunto: "Displasia", m: `a folha diz displasia ${nt === "nenhuma" ? "ausente" : nt === "qualquer" ? "presente" : nt + " grau"} e o checklist, ${nf === "nenhuma" ? "ausente" : nf === "qualquer" ? "presente" : nf + " grau"}.`, campo: f.label, linha: li, ini: o.ini, fim: o.fim, pol: nt });
+    }
+  }
+  /* 4) tipo histológico, extensão da invasão: a folha cita outra opção da lista do mesmo campo */
+  for (const f of campos){
+    const lab = confBase(f.label).trim(), tipo = /^(?:tipo histologico|diagnostico)$/.test(lab), ext = /^(?:extensao tumoral|profundidade de invasao|extensao da neoplasia)$/.test(lab);
+    if (!(tipo || ext) || !f.opts || f.opts.length < 2) continue;
+    const vs = confAlvo(f.val); if (vs.length !== 1 || /^outr[oa]|nao pode/.test(confBase(vs[0]))) continue;
+    const chave = o => confBase(o).replace(/\s*\([^)]*\)/g, "").replace(ext ? /^(?:tumor\s+)?(?:invade|infiltra|limitado a[o]?|atinge)\s+(?:atraves d[aeo]s?\s+|a\s+|o\s+|as\s+|os\s+)?/ : /^$/, "").replace(/[,;]/g, "").trim();
+    const ops = f.opts.map(o => ({ o, k: chave(o) })).filter(x => x.k.length >= 8 && !/^outr[oa]|nao pode|nao se aplica|nao aplicavel/.test(x.k)), meu = ops.find(x => x.o === vs[0]); if (!meu) continue;
+    for (let li = 0; li < ors.length; li++){
+      const cit = new Set(), loc = {};
+      for (const o of ors[li].filter((x, i, a) => !i || a[i - 1].sIni !== x.sIni).map(x => ({ s: x.sent, ini: x.sIni, fim: x.sIni + x.sent.length, amb: x.amb }))){
+        if (o.amb || confPol(o.s, null) === "neg" || CONF_COND.test(o.s) || CONF_AMBIG.test(o.s) || /\b(?:diferencial|compativel com|sugere|sugestiv|semelhante|simula|lembra|ou\b|versus)\b/.test(o.s)) continue;
+        const t = o.s.replace(/[,;]/g, "");
+        for (const x of ops) if (t.includes(x.k) && (ext ? new RegExp("\\b(?:invad\\w*|infiltr\\w*|atinge|alcanca|limitad\\w*)\\s+(?:atraves d[aeo]s?\\s+|a\\s+|o\\s+)?(?:\\w+\\s+){0,1}" + x.k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).test(t) : true)){ cit.add(x.k); loc[x.k] = o; }
+      }
+      const maximais = [...cit].filter(k => ![...cit].some(j => j !== k && j.includes(k))), ficaMeu = cit.has(meu.k) || [...cit].some(j => j.includes(meu.k) || meu.k.includes(j));
+      if (maximais.length === 1 && !ficaMeu){ const k = maximais[0], o = loc[k], x = ops.find(z => z.k === k); avisa({ tipo: "folha", assunto: tipo ? "Tipo histológico" : "Extensão da invasão", m: `a folha diz "${x.o.replace(/\s*\(especificar\)\s*/i, "")}" e o checklist, "${meu.o.replace(/\s*\(especificar\)\s*/i, "")}".`, campo: f.label, linha: li, ini: o.ini, fim: o.fim, fixa: { label: f.label, opcao: x.o } }); }
+    }
+  }
+  /* 5) profundidade da invasão × pT (tubo digestivo: submucosa = T1, muscular própria = T2) */
+  const pt = campos.find(f => /^pt$/.test(confBase(f.label).trim())), tn = pt && /^pt(\d)/i.exec(String(confAlvo(pt.val)[0] || "")), tubo = /estomago|esofago|intestino|colon|reto|duodeno|apendice|ileo|colorretal/.test(confBase((proto.topo || "") + " " + (proto.titulo || "")));
+  if (tn && tubo) for (let li = 0; li < ors.length; li++){
+    const camadas = new Set(); let achada = null;
+    for (const o of ors[li]){
+      if (o.amb || confPol(o.s, null) === "neg" || CONF_COND.test(o.s) || CONF_AMBIG.test(o.s)) continue;
+      for (const [re, t] of [[/\b(?:invad\w*|infiltr\w*|atinge|alcanca)\s+(?:a |as )?submucosa\b/, "1"], [/\b(?:invad\w*|infiltr\w*|atinge|alcanca)\s+(?:a |as )?muscular propria\b/, "2"]]) if (re.test(o.s)){ camadas.add(t); achada = achada || o; }
+      if (/\b(?:subserosa|serosa|adventicia|pericolic|gordura|tecido adiposo|peritonio|orgaos? adjacentes?|estruturas adjacentes?)\b/.test(o.s)) camadas.add("fundo");
+    }
+    if (camadas.size === 1 && !camadas.has("fundo") && achada && !camadas.has(tn[1])) avisa({ tipo: "folha", assunto: "Profundidade × pT", m: `a folha descreve invasão até ${camadas.has("1") ? "a submucosa" : "a muscular própria"} e o pT do checklist é ${confAlvo(pt.val)[0]}.`, campo: pt.label, linha: li, ini: achada.ini, fim: achada.fim });
+  }
+  /* 6) dentro do checklist: estado dos linfonodos × número de comprometidos */
+  const ln = campos.find(f => CONF_TOP.find(t => t.id === "ln").campo.test(confBase(f.label).trim())), pl = ln && confAlvo(ln.val).map(v => confValPol(v, CONF_TOP.find(t => t.id === "ln"))).filter(Boolean)[0];
+  if (ln && pl && d.pos != null){
+    if (pl === "neg" && d.pos > 0) avisa({ tipo: "checklist", assunto: "Linfonodos", m: `“${ln.label}” diz livres e há ${d.pos} linfonodo(s) comprometido(s).`, campo: ln.label });
+    if (pl === "pos" && d.pos === 0) avisa({ tipo: "checklist", assunto: "Linfonodos", m: `“${ln.label}” diz neoplasia presente e há 0 linfonodo(s) comprometido(s).`, campo: ln.label });
+  }
+  /* 7) texto × caso: @incompativel da máscara, termos de outra linhagem e de outro órgão */
+  const afirmado = (o, achou) => { const S = o.sent || o.s; return !o.amb && !CONF_NOTA.test(S) && confPol(o.s, null) !== "neg" && !CONF_COND.test(S) && !CONF_AMBIG.test(o.s) && !/\b(?:diferencial|compativel com|afasta|sem evidencia|historia|previo|previa|anterior|antecedente|suspeita|biopsia previa|submetid[oa] a)\b/.test(S) && achou; };
+  const tem = (s, termo) => new RegExp("(?<![a-z0-9])" + confBase(termo).trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).test(s);
+  for (const inc of proto.incompativel || []) for (let li = 0; li < ors.length; li++) for (const o of ors[li]){
+    const t = inc.termos.find(x => x.trim() && tem(o.s, x)); if (t && afirmado(o, true)) avisa({ tipo: "caso", assunto: "Texto × máscara", m: `“${t.trim()}” não combina com esta máscara: ${inc.motivo}`, linha: li, ini: o.ini, fim: o.fim });
+  }
+  const dx = confBase([proto.titulo || "", ...campos.filter(f => /^(?:tipo histologico|diagnostico)$/.test(confBase(f.label).trim())).flatMap(f => confAlvo(f.val))].join(" | "));
+  const coer = ctx.coerencia || {};
+  for (const r of coer.regras || []) if ((r.contra || []).some(c => tem(dx, c))) for (let li = 0; li < ors.length; li++) for (const o of ors[li]){
+    const t = (r.termos || []).find(x => tem(o.s, x)); if (t && afirmado(o, true)) avisa({ tipo: "caso", assunto: "Texto × diagnóstico", m: `“${t}”: ${r.motivo}`, linha: li, ini: o.ini, fim: o.fim });
+  }
+  const meuOrgao = Object.keys(coer.orgaos || {}).filter(k => k.split("|").some(a => tem(confBase((proto.topo || "") + " " + (proto.titulo || "")), a)));
+  if (meuOrgao.length) for (const [org, termos] of Object.entries(coer.orgaos)) if (!meuOrgao.includes(org)) for (let li = 0; li < ors.length; li++) for (const o of ors[li]){
+    const t = termos.find(x => tem(o.s, x)); if (t && afirmado(o, true)) avisa({ tipo: "caso", assunto: "Texto × órgão", m: `“${t}” é de ${org.split("|")[0]}, e esta máscara é de ${confNome(proto)}.`, linha: li, ini: o.ini, fim: o.fim });
+  }
+  return al;
+}
+const confNome = p => String(p.topo || p.titulo || "outro órgão").replace(/\s*\(.*$/, "");
+
 /* texto da folha sem as linhas que o próprio checklist escreveu e ela não mexeu */
 const textoParaConferir = () => filhosDaFolha().filter(el => !(el.dataset.a != null && ["syn", "nota", "refs", "diag"].includes(el.dataset.s) && textoDoBloco(el) === el.dataset.a)).map(el => nodeText(el, g => gapVal(g) || "") || el.textContent).join("\n");
-function avisosDaFolha(){ return cur && sheetHasContent() ? conferencia(textoParaConferir(), dadosDoChecklist()) : []; }
 /* pT, pN ou grau que ela escolheu à mão e que os dados contradizem (com resposta faltando, só o que nenhuma resposta daria) */
 function escolhasDivergentes(){ return cur && CALC[cur.calc] ? calcList().filter(s => vals[s.label] != null && vals[s.label] !== "" && vals[s.label] !== s.value && !(s.pode && s.pode.has(vals[s.label]))) : []; }
 /* ================= IA (Gemini): o que sai, o que volta e o que nunca muda. Lógica pura, testada em tests/ia.js ================= */
@@ -2202,7 +2466,7 @@ function escolhasDivergentes(){ return cur && CALC[cur.calc] ? calcList().filter
 const NOMES_COMUNS = new Set(`abigail ademar ademir adilson adriana adriano agatha ailton alan alberto alessandra alessandro alex alexandra alexandre alexsandro alice aline alisson altair alvaro amanda amelia ana anderson andre andrea andreia andressa angela angelica angelina anna antonia antonio aparecida aparecido ariane arlete arlindo arnaldo arthur augusto aurora barbara beatriz benedita benedito benjamin bernardo bianca brenda breno bruna bruno caio camila carina carla carlos carmen carolina caroline cassia cassio catarina cecilia celia celina celso cesar christian cintia clarice claudete claudia claudio claudinei cleber cleide cleiton cleonice cleusa conceicao creusa cristiana cristiane cristiano cristina daiana daiane dalva daniel daniela daniele danilo davi debora denise diana diego dilma dirce diva diogo domingos douglas edgar edilson edite edith edmilson edna edson eduarda eduardo elaine elenice eliana eliane elias elisa elisabete elisangela elizabeth elizabete eloisa elza emanuel emanuelly emerson emilia emilly enzo erica erick erika ester eunice eva evandro evelyn everton fabiana fabiano fabio fabricio fatima felipe fernanda fernando flavia flavio francisca francisco franciele gabriel gabriela genesio genilda geovana geralda geraldo gerson gilberto gilmar gilson giovana giovanna giovanni gisele giselle glaucia gloria graziela guilherme gustavo heitor helena helio heloisa henrique hilda hugo igor inacio ines iolanda iracema irene isaac isabel isabela isabella isabelly isadora ivan ivanete ivani ivone ivonete izabel jacqueline jaime jair jairo janaina jandira jane janete jaqueline jeferson jefferson jessica joana joao joaquim joel jonas jonathan jorge jose josefa josefina josiane joyce juarez julia juliana juliano julio juraci jurema jussara karen karina karine karla katia kelly lais lara larissa laura lauro leandro leila leonardo leonice leonor leticia lidia ligia lilian liliane livia lorena lourdes lourenco lourival luan luana lucas lucia luciana luciane luciano lucilene lucimar lucimara lucinda lucineia luis luisa luiz luiza lurdes luzia magali manoel manuel manuela mara marcela marcelo marcia marcio marco marcos marcus margareth margarete margarida maria mariana marilda marilene marilia marilza marina mario marisa maristela marizete marlene marli marly marta mateus matheus matilde maura mauricio mauro maximiliano mayara melissa michele michelle miguel milena milton mirian miriam moacir moises monica murilo nadia nadir nair nathalia natalia neide nelson neusa neuza nicolas nicole nilda nilson nilton nilza noemi norma odete olga olivia orlando osmar osvaldo oswaldo otavio pablo paloma pamela patricia paula paulina paulo pedro pietro priscila rafael rafaela raimunda raimundo raissa raquel raul rebeca regiane regina reginaldo reinaldo renan renata renato ricardo rita roberta roberto robson rodrigo rogerio romeu romulo ronaldo rosa rosana rosane rosangela roseli rosemari rosemeire rosilene rosimeire rubens ruth sabrina samara samuel sandra sandro sara sarah sebastiana sebastiao selma sergio severina severino sheila sidnei silas silvana silvia silvio simone solange sonia sophia soraia stefany stella stephanie suelen sueli suely suzana tadeu tais talita tamires tania tarcisio tatiana tatiane telma teresa teresinha terezinha thais thales thiago tiago ubirajara valdeci valdemar valdir valdirene valentina valeria valmir valter vanda vander vanderlei vanessa vania vera veronica vicente victor victoria vilma vilmar vinicius virginia vitor viviane vivian wagner waldemar walter wanda wanderley washington wellington wesley wilian william willian wilma wilson yago yara yasmin yolanda yuri zelia zenaide zilda zuleica`.split(" "));
 NOMES_COMUNS.add("arthur".replace("h", ""));   // a grafia sem "h" não fica escrita aqui: a varredura do que vai ao ar a barra
 const SOBRENOMES_COMUNS = new Set(`abreu aguiar albuquerque almeida alves amaral amorim andrade antunes araujo arruda assis azevedo bahia barbosa barros batista bezerra bittencourt borges braga brandao brito bueno cabral caldeira camargo campos cardoso carneiro carvalho castro cavalcante cavalcanti coelho cordeiro correa correia costa coutinho couto cruz cunha dantas dias diniz duarte esteves farias fernandes ferraz ferreira figueiredo fogaca fonseca franca franco freire freitas furtado galvao garcia goes gomes goncalves guedes guerra guimaraes jesus junior lacerda leal leite leme lemos lima lins lopes macedo machado magalhaes maia marinho marques martins matos mattos medeiros meireles mello melo mendes mendonca menezes miranda monteiro moraes morais moreira mota moura muller muniz nascimento neto neves nobrega nogueira novaes nunes oliveira pacheco padilha paiva passos peixoto pereira peres pessoa pinheiro pinto pires portela porto prado queiroz ramos rangel reis rezende ribeiro rocha rodrigues sales sampaio santana santiago santos saraiva schmidt schneider schultz silva silveira simoes siqueira soares sousa souto souza tavares teixeira teles toledo torres trindade valente vargas vasconcelos vaz viana vidal vieira weber xavier`.split(" "));
-const NAO_E_NOME = new Set(`com sem em para por pelo pela ao aos que e ou se no na nos nas um uma ja nao foi ainda apos antes entre desde sobre sob sexo idade feminino feminina masculino masculina jovem idoso idosa adulto adulta crianca gestante operado operada submetido submetida encaminhado encaminhada atendido atendida internado internada portador portadora refere relata nega informa apresenta apresentou realizou fez possui tem teve evolui evoluiu retorna vem previamente atualmente recentemente assintomatico assintomatica sintomatico sintomatica hipertenso hipertensa diabetico diabetica tabagista etilista obeso obesa imunossuprimido imunossuprimida transplantado transplantada tratamento acompanhamento seguimento uso historia historico antecedente suspeita diagnostico exame exames laudo peca pecas amostra amostras material produto biopsia resseccao cirurgia lesao lesoes doenca doencas sindrome tumor tumores neoplasia carcinoma adenocarcinoma linfoma sarcoma melanoma regiao parte partes corpo colo cabeca cauda dorso parede face lado direito direita esquerdo esquerda superior inferior medio media proximal distal anterior posterior lateral medial margem margens bordas completo completa abreviado abreviada social generico generica cientifico cientifica comercial comum tecnico tecnica proprio propria mesmo mesma outro outra este esta esse essa dele dela dr dra sr sra invasao padrao criterio criterios classificacao escore indice grau nivel sinal metodo reacao coloracao corpusculo nevo cisto polipo ulcera linfonodo linfonodos nodulo nodulos mama pele figado rim celula celulas tecido fibrose inflamacao metastase metastases`.split(" "));
+const NAO_E_NOME = new Set(`com sem em para por pelo pela ao aos que e ou se no na nos nas um uma ja nao foi ainda apos antes entre desde sobre sob sexo idade feminino feminina masculino masculina jovem idoso idosa adulto adulta crianca gestante operado operada submetido submetida encaminhado encaminhada atendido atendida internado internada portador portadora refere relata nega informa apresenta apresentou realizou fez possui tem teve evolui evoluiu retorna vem previamente atualmente recentemente assintomatico assintomatica sintomatico sintomatica hipertenso hipertensa diabetico diabetica tabagista etilista obeso obesa imunossuprimido imunossuprimida transplantado transplantada tratamento acompanhamento seguimento uso historia historico antecedente suspeita diagnostico exame exames laudo peca pecas amostra amostras material produto biopsia resseccao cirurgia lesao lesoes doenca doencas sindrome tumor tumores neoplasia carcinoma adenocarcinoma linfoma sarcoma melanoma regiao parte partes corpo colo cabeca cauda dorso parede face lado direito direita esquerdo esquerda superior inferior medio media proximal distal anterior posterior lateral medial margem margens bordas completo completa abreviado abreviada social generico generica cientifico cientifica comercial comum tecnico tecnica proprio propria mesmo mesma outro outra este esta esse essa dele dela dr dra sr sra invasao padrao criterio criterios classificacao escore indice grau nivel sinal metodo reacao coloracao corpusculo nevo cisto polipo ulcera linfonodo linfonodos nodulo nodulos mama pele figado rim celula celulas tecido fibrose inflamacao metastase metastases sistema`.split(" "));
 const PREP_NOME = /^(?:d[aeo]s?|e)$/i, palavrasDe = t => [...t.matchAll(/\p{L}[\p{L}'’]*/gu)].map(m => ({ s:m[0], i:m.index, f:m.index + m[0].length, n:semAcento(m[0]) }));
 /* palavras das máscaras: quem está aqui é termo do laudo, não sobrenome desconhecido */
 let termosDe = null, termos = null;
@@ -2247,7 +2511,7 @@ function semIdentificadores(texto, mapa = []){
   const NOME = "\\p{Lu}[\\p{L}'’]+(?:[ \\t]+(?:d[aeo]s?[ \\t]+|e[ \\t]+)?\\p{Lu}[\\p{L}'’]+)", nomes = [];
   const nome = m => { if (!/^\[dado/.test(m.trim())) nomes.push(m.trim()); return poe(m); };
   // rótulo e dois-pontos: vai até a vírgula, o número ou o fim da linha
-  t = t.replace(/(?<![\p{L}])((?:nome(?: social| completo| da m[ãa]e)?|paciente|m[ãa]e|respons[áa]vel|m[ée]dic[oa](?: solicitante| assistente)?|solicitante|conv[êe]nio|endere[çc]o)[ \t]*:[ \t]*)([^\n,;|\d\[]*[^\s,;|\d\[])/giu, (m, r, v) => r + nome(v));
+  t = t.replace(/(?<![\p{L}])(?<!(?:fai?xa et[áa]ria|sexo|idade|g[êe]nero)[ \t]+d[oa][ \t]+)((?:nome(?: social| completo| da m[ãa]e)?|paciente|m[ãa]e|respons[áa]vel|m[ée]dic[oa](?: solicitante| assistente)?|solicitante|conv[êe]nio|endere[çc]o)[ \t]*:[ \t]*)([^\n,;|\d\[]*[^\s,;|\d\[])/giu, (m, r, v) => r + nome(v));
   t = t.replace(new RegExp(`(?<![\\p{L}])(${NOME}+)(?=[ \\t]*[,;(-]?[ \\t]*\\d{1,3}[ \\t]*(?:anos|a\\b))`, "gu"), (m, v) => nome(v));      // "Fulana de Tal, 54 anos", sem rótulo
   // rótulo sem dois-pontos ("Pac. MARIA…", "paciente joana da silva"): olha só o começo do que vem depois
   const ROTULO = /(?<!\p{L})((?:pac|pcte|pct|paciente|nome|sra?|senhora?|dona|dra?|doutora?)(?!\p{L})(?:\(a\))?\.?)([ \t]*:?[ \t]*)/giu;
@@ -2606,6 +2870,34 @@ function resumoDaCopia(c, p){
   if (p.iguais) l.push(p.iguais + (p.iguais > 1 ? " itens já estavam aqui." : " item já estava aqui."));
   if (c.fora) l.push(c.fora + (c.fora > 1 ? " itens danificados ficaram de fora." : " item danificado ficou de fora."));
   return [data, ...l, "Nada do que existe é apagado."].filter(Boolean).join(" ");
+}
+
+/* ================= Ajuda "?" por campo e por opção (mascaras/ajuda.json, embutida pelo build em AJUDA_DADOS) ================= */
+/* Casamento sem acento, sem parênteses e sem asterisco; entrada terminada em "*" casa pelo começo do rótulo (ou da opção).
+   "so" restringe a máscaras (prefixo do @id ou grupo) e ganha do genérico; entrada com "opcao" ajuda naquela opção, sem "opcao" ajuda no campo. */
+const ajudaNorm = s => fold(String(s).replace(/\([^)]*\)/g, " ").replace(/\*/g, " ")).replace(/\s+/g, " ").trim();
+let ajudaIdx = null;
+function ajudaIndice(){
+  if (ajudaIdx) return ajudaIdx;
+  const dados = typeof AJUDA_DADOS !== "undefined" && Array.isArray(AJUDA_DADOS) ? AJUDA_DADOS : [];
+  const par = x => ({ n: ajudaNorm(x), pref: /\*\s*$/.test(String(x)) });
+  return ajudaIdx = dados.filter(e => e && Array.isArray(e.campo) && e.t).map(e => ({ e, campos: e.campo.map(par), ops: Array.isArray(e.opcao) && e.opcao.length ? e.opcao.map(par) : null }));
+}
+const ajudaCasa = (lista, n) => lista.some(c => c.pref ? n.startsWith(c.n) : c.n === n);
+/* p = máscara (id, grupo); label = rótulo do campo; opcao = texto da opção ou null (ajuda do campo) → entrada de ajuda ou null */
+function ajudaAcha(p, label, opcao){
+  if (!p || !label) return null;
+  const L = ajudaNorm(label), O = opcao == null ? null : ajudaNorm(opcao), grupo = ajudaNorm(p.grupo || "");
+  let melhor = null, nota = -1;
+  for (const x of ajudaIndice()){
+    if (!ajudaCasa(x.campos, L)) continue;
+    if (O == null ? x.ops : !x.ops || !ajudaCasa(x.ops, O)) continue;
+    let n = x.campos.some(c => !c.pref && c.n === L) ? 1 : 0;
+    const so = x.e.so;
+    if (Array.isArray(so) && so.length){ if (!so.some(s => String(p.id || "").startsWith(s) || ajudaNorm(s) === grupo)) continue; n += 2; }
+    if (n > nota){ nota = n; melhor = x.e; }
+  }
+  return melhor;
 }
 
 /* ================= Modais: abrir / fechar ================= */
@@ -3865,7 +4157,8 @@ function saveCfg(){ store.set("sin.cfg", JSON.stringify(cfg)); if (db) db.doc("c
     foco: { label: "Modo foco", run: () => setFoco(!document.body.classList.contains("foco")) },
     desfazer: { label: "Desfazer", run: () => ui.voltarEdicao() },
     mascaras: { label: "Máscaras", run: () => ui.toggleLeft() },
-    compacto: { label: "Compacto", run: () => ui.compact() }
+    compacto: { label: "Compacto", run: () => ui.compact() },
+    checklistGrande: { label: "Checklist grande (Ctrl+Shift+Enter)", run: () => ui.checklistGrande?.() }
   };
   // Objeto único editável: rodapé e execução usam exatamente a mesma configuração.
   ui.shortcuts = { F2: "proximo", F4: "obrigatorios", F6: "conversar", F7: "novaAba", F8: "foco", F9: "desfazer", "Ctrl+Shift+L": "compacto", "Alt+R": "rascunho" };
@@ -3982,12 +4275,13 @@ function saveCfg(){ store.set("sin.cfg", JSON.stringify(cfg)); if (db) db.doc("c
     else if (e.ctrlKey && !e.altKey && k === "tab") action = () => ui.cycleTabs(e.shiftKey ? -1 : 1);
     else if (e.ctrlKey && !e.altKey && !e.shiftKey && k === "e") action = () => ui.toggleLeft();
     else if (e.ctrlKey && !e.altKey && k === ",") action = () => ui.settings($("setModal").hidden);
+    else if (e.ctrlKey && e.shiftKey && !e.altKey && k === "enter") action = () => ui.checklistGrande?.();
     else if (e.ctrlKey && e.shiftKey && (e.code === "Digit1" || k === "1" || k === "!")) action = () => $("copiar").click();
     else if (e.ctrlKey && !e.altKey && ["=", "+", "-"].includes(k)) action = () => ui.setScreenSize(k === "-" ? -1 : 1);
     else if (k === "escape" && !$("setModal").hidden) action = () => ui.settings(false);
     else {
       const binding = ui.shortcuts[comboOf(e)];
-      if (binding && !document.querySelector('.modal:not(.v2-settings):not([hidden])') && $("setModal").hidden && pal.hidden) action = ui.actions[binding].run;
+      if (binding && !document.querySelector('.modal:not(.v2-settings):not([hidden])') && $("setModal").hidden && pal.hidden && !document.querySelector("dialog.v2-grande[open]")) action = ui.actions[binding].run;
     }
     if (action) { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) action(); }
   }, true);
@@ -4129,7 +4423,7 @@ function saveCfg(){ store.set("sin.cfg", JSON.stringify(cfg)); if (db) db.doc("c
 
   /* ---------- cabeçalho ---------- */
   const cabeca = () => {
-    const fs = cur && !isRoutine(cur) ? allFields(cur).filter(f => f.req) : [], falta = fs.filter(f => !isFilled(f)).length;
+    const fs = cur && !isRoutine(cur) ? allFields(cur).filter(f => f.req && visivel(f)) : [], falta = fs.filter(f => !isFilled(f)).length;
     conta.textContent = falta || ""; conta.hidden = !falta;
     b.title = (falta ? `Checklist: faltam ${falta} obrigatórios (F4)` : "Checklist") + " · Ctrl ]";
   };
@@ -4147,15 +4441,16 @@ function saveCfg(){ store.set("sin.cfg", JSON.stringify(cfg)); if (db) db.doc("c
   };
   $("limparForm").onclick = () => {
     if (!confirmArm("limparForm", "Limpar mesmo?")) return;
-    vals = {}; spec = {}; src = {}; nocalc = new Set(); desenhaForm(); folhaViva("Checklist limpo"); setStatus("Checklist limpo. O que você escreveu na folha ficou; Voltar (F9) recupera os campos.");
+    vals = {}; spec = {}; src = {}; reserva = {}; nocalc = new Set(); desenhaForm(); folhaViva("Checklist limpo"); setStatus("Checklist limpo. O que você escreveu na folha ficou; Voltar (F9) recupera os campos.");
   };
 
   /* ---------- trechos dela que o checklist quer mudar ---------- */
   /* contradição entre folha e checklist, e valor escolhido à mão que os dados não confirmam: avisa, não corrige */
   const confere = () => {
-    const box = $("checkConfere"), l = avisosDaFolha(), dv = escolhasDivergentes(); box.replaceChildren(); box.hidden = !l.length && !dv.length;
-    for (const a of l){ const p = ui.el("p"); p.append(ui.el("b", {}, a.t), " " + a.m); box.append(p); }
+    const box = $("checkConfere"), dv = escolhasDivergentes(); box.replaceChildren();
+    if (ui.alertasCartoes) ui.alertasCartoes(box);   // 162-v2-alertas.js: cartões dos avisos de incoerência (folha × checklist)
     for (const s of dv){ const p = ui.el("p"); p.append(ui.el("b", {}, s.label.replace(/ \(.*/, "")), ` você escolheu ${vals[s.label]}. Pelos dados: ${s.value} (${s.why}). `, ui.button("Aplicar", () => aplicaSugestao(s))); box.append(p); }
+    box.hidden = !box.childElementCount;
   };
   mostraOfertas = () => {
     cabeca(); confere();
@@ -4177,15 +4472,10 @@ function saveCfg(){ store.set("sin.cfg", JSON.stringify(cfg)); if (db) db.doc("c
 
   /* ---------- teclado e cálculo ao sair do campo ---------- */
   ui.proximoObrigatorio = () => {
-    if (!cur || isRoutine(cur) || !allFields(cur).some(f => f.req)){ setStatus("Esta máscara não tem itens obrigatórios."); return; }
+    if (!cur || isRoutine(cur) || !allFields(cur).some(f => f.req && visivel(f))){ setStatus("Esta máscara não tem itens obrigatórios."); return; }
     if (!document.querySelector("#form .frow.missing")){ setStatus("Todos os obrigatórios estão preenchidos.", "ok"); return; }
     ui.abreChecklist(true); $("prog").click();
   };
-  $("form").addEventListener("keydown", e => {
-    if (e.key !== "Enter" || !e.target.matches("input[type=text]")) return;
-    e.preventDefault(); const l = [...document.querySelectorAll("#form input,#form select,#form .fctl button")], linha = e.target.closest(".frow");
-    const prox = l.slice(l.indexOf(e.target) + 1).find(x => x.closest(".frow") !== linha && x.checkVisibility()); if (prox) prox.focus();
-  });
   /* ---------- configurações ---------- */
   const cartao = ui.el("section"); cartao.append(ui.el("h3", {}, "Diagnóstico no laudo"));
   const sel = ui.el("select", { class: "field", id: "setDiag", "aria-label": "Diagnóstico no laudo" });
@@ -4317,7 +4607,7 @@ function confirmArm(id, label){
   armed[id] = { txt: $(id).textContent, t: setTimeout(() => { $(id).textContent = armed[id].txt; delete armed[id]; }, 3500) };
   $(id).textContent = label; return false;
 }
-let editId = null, edMicroExtra = [], edExtra = [], edNotas = [], codeDirty = false, edGap = null, edRange = null;
+let editId = null, edMicroNome0 = "", edMicroExtra = [], edExtra = [], edNotas = [], codeDirty = false, edGap = null, edRange = null;
 async function persistCustom(id, data){
   const prev = PROTOS.find(p => p.id === id);
   if (data.texto && prev && prev.texto && prev.texto !== data.texto && !("anterior" in data)) data.anterior = prev.texto;
@@ -4343,7 +4633,7 @@ function loadEditor(p){
   edExtra = lines.filter(l => /^@\w+/.test(l) && !/^@(id|titulo|grupo|cap|micro|nota\??|sinoptico)\b/.test(l));
   $("mCheck").value = lines.filter(l => !/^@/.test(l)).join("\n").trim();
   edNotas = (p.notas || []).map(n => ({ ...n }));
-  edMicroExtra = (p.micros || []).slice(1);
+  edMicroNome0 = (p.microNomes && p.microNomes[0]) || ""; edMicroExtra = (p.micros || []).slice(1).map((m, i) => (p.microNomes && p.microNomes[i + 1] ? `[${p.microNomes[i + 1]}] ` : "") + m);
   const vh = $("mVarHint"); if (vh){ vh.hidden = !edMicroExtra.length; vh.textContent = `Esta máscara tem ${edMicroExtra.length + 1} variantes de microscopia. Aqui você edita a 1ª; as outras ficam na aba Código (linhas @micro) e são preservadas ao salvar.`; }
   renderNotaEd(); closeGapEd();
 }
@@ -4379,7 +4669,7 @@ function composeDSL(){
   if (!id){ id = slugify($("mTitulo").value); let k = 2; while (PROTOS.some(p => p.id === id)) id = slugify($("mTitulo").value) + "-" + k++; }
   const head = [`@id ${id}`, `@titulo ${$("mTitulo").value.trim() || "Nova máscara"}`, `@grupo ${$("mGrupo").value.trim() || "Geral"}`, `@cap ${$("mCap").value.trim() || "Sem protocolo CAP"}`, ...edExtra];
   if ($("mRotina").checked) head.push("@sinoptico nao");
-  const mic = serializeEd(); if (mic) head.push("@micro " + mic);
+  const mic = serializeEd(); if (mic) head.push("@micro " + (edMicroNome0 ? `[${edMicroNome0}] ` : "") + mic);
   for (const m of edMicroExtra) head.push("@micro " + m);
   for (const n of edNotas) if (n.texto.trim()) head.push((n.on ? "@nota " : "@nota? ") + n.texto.trim().replace(/\n+/g, " "));
   return head.join("\n") + "\n" + $("mCheck").value.trim() + "\n";
@@ -4819,7 +5109,7 @@ function reescreveLinha(l, para){
   }
   async function confere(){
     if (!sheetHasContent()){ dizer("Abra uma máscara ou escreva um laudo na folha primeiro.", true); return false; }
-    const ls = linhasDaFolha(), faltam = cur && !isRoutine(cur) ? allFields(cur).filter(f => f.req && !isFilled(f)).map(f => f.label).join("; ") : "";
+    const ls = linhasDaFolha(), faltam = cur && !isRoutine(cur) ? allFields(cur).filter(f => f.req && visivel(f) && !isFilled(f)).map(f => f.label).join("; ") : "";
     return corre("O Gemini está conferindo o laudo…", async (signal, caso) => {
       const itens = lerConferencia(await sample.json(pedidoDeConferencia({ mascara:mascara(), linhas:linhasParaPedido(ls), faltam, regras:rulesBlock() }), { signal }), ls.filter(l => l.n)); if (!itens) throw new Error(IA_ILEGIVEL);
       caso.prop = itens; caso.aviso = ""; return itens.length ? `${itens.length} ${itens.length === 1 ? "ponto" : "pontos"} para revisar` : "Conferido: nada a corrigir";
@@ -4859,15 +5149,15 @@ function reescreveLinha(l, para){
     }
     x.feito = "Aceito"; return true;
   }
-  const visivel = (t, x) => { const l = x.tipo === "linha" ? acha(x) : null; return [...t].map(ch => ehLac(ch) ? (l && l.valores[ch.charCodeAt(0) - LAC0]) || "[a escolher]" : ch).join(""); };
+  const textoVisivel = (t, x) => { const l = x.tipo === "linha" ? acha(x) : null; return [...t].map(ch => ehLac(ch) ? (l && l.valores[ch.charCodeAt(0) - LAC0]) || "[a escolher]" : ch).join(""); };
   function cartao(x){
     const c = el("div", { class:"rv-card " + (x.inverte ? "inverte " : "") + (x.trava || x.inverte ? "crit" : x.tipo === "aviso" || x.obrig ? "warn" : "ok") + (x.feito ? " done" : "") }), corpo = el("div"), top = el("div", { class:"rv-top" }), d = el("div", { class:"rv-diff" }), act = el("div", { class:"rv-act" });
     const ONDE = { macro:"Macroscopia", micro:"Microscopia", diag:"Diagnóstico", nota:"Nota", syn:"Resumo" }, l = x.n && linhasDaFolha().find(l => l.n === x.n);
     top.append(el("b", {}, x.categoria || (x.tipo === "campo" ? "Checklist: " + x.rotulo : x.tipo === "lacuna" ? "Lacuna" : x.tipo === "insere" ? "Linha nova" : x.tipo === "apaga" ? "Apagar a linha" : (l && ONDE[l.s]) || "Laudo")));
     if (x.inverte) top.append(el("span", { class:"tag t-crit" }, "inverte o sentido"));
     if (x.obrig) top.append(el("span", { class:"tag t-warn" }, "obrigatório")); if (x.feito) top.append(el("span", { class:"tag t-ok" }, x.feito));
-    if (x.tipo === "linha") for (const k of diffLinha(x.de, x.para)) d.append(k.t === "eq" ? visivel(k.s, x) : el(k.t === "del" ? "del" : "ins", {}, visivel(k.s, x)));
-    else { if (x.tipo === "lacuna") d.append("…" + x.antes + " "); if (x.de && x.tipo !== "insere") d.append(el("del", {}, visivel(x.de, x)), " "); if (x.para) d.append(el("ins", {}, x.para)); }
+    if (x.tipo === "linha") for (const k of diffLinha(x.de, x.para)) d.append(k.t === "eq" ? textoVisivel(k.s, x) : el(k.t === "del" ? "del" : "ins", {}, textoVisivel(k.s, x)));
+    else { if (x.tipo === "lacuna") d.append("…" + x.antes + " "); if (x.de && x.tipo !== "insere") d.append(el("del", {}, textoVisivel(x.de, x)), " "); if (x.para) d.append(el("ins", {}, x.para)); }
     corpo.append(top, d); for (const t of [x.motivo, x.inverte && !x.feito && !x.trava ? "O achado passa de um lado para o outro: confira na lâmina antes de aceitar." : "", x.trava, x.erro]) if (t) corpo.append(el("div", { class:"rv-why" }, t));
     if (!x.feito && !x.trava && x.tipo !== "aviso") act.append(button("Aceitar", () => { aceita(x); desenha(); }, { class:"btn small primary" }), button("Recusar", () => { x.feito = "Recusado"; desenha(); }, { class:"btn small" }));
     c.append(corpo, act); return c;
@@ -5141,6 +5431,693 @@ Responda só com JSON: {"regras":["..."]}`, { cru:true });
   const direita = ui.toggleRight; ui.toggleRight = () => { direita(); if (media.matches && !app.classList.contains("right-mini")) setCollapsed(true); };
   const reparte = () => { if (media.matches && !app.classList.contains("left-mini") && !app.classList.contains("right-mini")) ui.abreChecklist(false); };
   media.addEventListener("change", () => setTimeout(reparte)); reparte();
+})();
+
+/* Teclado no checklist (painel lateral e painel grande usam o mesmo #form) e abertura da 1ª lacuna ao inserir uma máscara. */
+(() => {
+  "use strict";
+  const ui = window.tutuV2, form = $("form");
+  const ENTRADAS = ".fctl button[data-o], .fctl input.field:not(.spec), .fctl select";
+  const linhas = () => [...form.querySelectorAll(".frow:not([hidden])")];
+  const opcoes = r => [...r.querySelectorAll(".fctl button[data-o]")];
+  const aparece = el => { const d = el.closest("details.sec"); if (d && !d.open) d.open = true; el.focus(); el.scrollIntoView({ block: "nearest" }); };
+  /* leva o foco a uma pergunta: a opção marcada (ou a primeira/última) ou o campo */
+  function foca(r, fim){
+    if (!r) return false;
+    const op = opcoes(r);
+    if (op.length && !r.querySelector(".fctl > .numrow")) { aparece(fim ? op[op.length - 1] : op.find(b => b.getAttribute("aria-pressed") === "true") || op[0]); return true; }
+    const c = r.querySelector(".fctl input.field:not(.spec), .fctl select") || op[0]; if (!c) return false;
+    aparece(c); if (c.select && c.tagName === "INPUT") c.select(); return true;
+  }
+  const indice = (l, r) => l.findIndex(x => x.dataset.label === r.dataset.label);   // por rótulo: a linha pode ter sido refeita
+  const vizinha = (r, d) => { const l = linhas(); return l[indice(l, r) + d] || null; };
+  const proximaVazia = r => { const l = linhas(); return l.slice(indice(l, r) + 1).find(x => !x.classList.contains("filled")) || null; };
+  const escolhe = (b, r) => {   // marca a opção; em resposta única, segue para a próxima pergunta ainda vazia
+    const multi = !!b.closest(".multi");
+    if (multi || b.getAttribute("aria-pressed") !== "true") b.click();
+    if (!multi){ const p = proximaVazia(r); if (p) foca(p); }
+  };
+
+  form.addEventListener("keydown", e => {
+    if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target, r = t.closest && t.closest(".frow"); if (!r) return;
+    const emTexto = t.tagName === "INPUT", k = e.key;
+    if (t.tagName === "SELECT") return;
+    if (emTexto){
+      if (k === "Enter"){ e.preventDefault(); const p = vizinha(r, 1); if (p) foca(p); else t.blur(); return; }
+      if (k === "ArrowDown"){ e.preventDefault(); const p = vizinha(r, 1); if (p) foca(p); return; }
+      if (k === "ArrowUp"){
+        e.preventDefault();
+        if (t.classList.contains("spec")){ const op = opcoes(r).find(b => b.getAttribute("aria-pressed") === "true"); if (op){ aparece(op); return; } }
+        const p = vizinha(r, -1); if (p) foca(p, true); return;
+      }
+      return;   // ← → e o resto são do texto
+    }
+    if (t.tagName !== "BUTTON" || !t.dataset.o) return;
+    const op = opcoes(r), i = op.indexOf(t);
+    if (k === "ArrowDown" || k === "ArrowUp"){
+      e.preventDefault();
+      const j = i + (k === "ArrowDown" ? 1 : -1);
+      if (op[j]) aparece(op[j]);
+      else { const p = vizinha(r, k === "ArrowDown" ? 1 : -1); if (p) foca(p, k === "ArrowUp"); }
+    } else if (k === "ArrowRight" || k === "ArrowLeft"){
+      e.preventDefault(); const p = vizinha(r, k === "ArrowRight" ? 1 : -1); if (p) foca(p);
+    } else if (k === "Enter"){
+      e.preventDefault(); escolhe(t, r);
+    } else if (/^[1-9]$/.test(k)){
+      const b = op[+k - 1]; if (b){ e.preventDefault(); aparece(b); escolhe(b, r); }
+    }
+  });
+  /* escolher "(especificar)" leva o foco ao campo de texto dele */
+  form.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("button[data-o]"); if (!b || !needsSpec(b.dataset.o) || b.getAttribute("aria-pressed") !== "true") return;
+    const c = [...b.closest(".frow").querySelectorAll(".spec")].pop(); if (c) c.focus();
+  });
+
+  /* ---------- 1ª lacuna aberta ao inserir uma máscara (não ao reabrir caso, restaurar versão ou desfazer) ---------- */
+  const nova = ui.newTab;
+  ui.newTab = (examId = null, ...resto) => {
+    const antes = ui.activeId?.(), r = nova(examId, ...resto);
+    if (examId && cfg.autoNext && ui.activeId?.() !== antes) setTimeout(() => {
+      if (!$("gapPop").hidden) return;
+      const g = sheet.querySelector(".gap:not(.filled)"); if (g){ g.scrollIntoView({ block: "nearest" }); openGap(g); }
+    }, 0);
+    return r;
+  };
+})();
+
+/* Alça na borda esquerda do painel da direita: arrasta para mudar a largura (320 px até deixar 420 px (mais o respiro das margens) para a folha). */
+(() => {
+  "use strict";
+  const ui = window.tutuV2, app = ui.app, KEY = "sin.v2.rightW", MIN = 320, FOLHA = 450, PADRAO = 440, PASSO = 20;
+  const alca = ui.el("div", { class: "v2-alca", role: "separator", "aria-orientation": "vertical", "aria-label": "Largura do painel do checklist", tabindex: "0", title: "Arraste para mudar a largura · duplo clique volta ao padrão" });
+  ui.right.append(alca);
+  const maximo = () => Math.max(MIN, innerWidth - ($("v2Left").getBoundingClientRect().width || 0) - FOLHA);
+  const limita = w => Math.round(Math.max(MIN, Math.min(maximo(), w)));
+  const largura = () => ui.right.getBoundingClientRect().width;
+  const aplica = (w, guarda) => {
+    if (w == null){ app.style.removeProperty("--v2-right-width"); store.set(KEY, ""); }
+    else { w = limita(w); app.style.setProperty("--v2-right-width", w + "px"); if (guarda) store.set(KEY, String(w)); }
+    alca.setAttribute("aria-valuemin", String(MIN)); alca.setAttribute("aria-valuemax", String(maximo())); alca.setAttribute("aria-valuenow", String(Math.round(w ?? Math.min(PADRAO, maximo()))));
+  };
+  const guardada = +store.get(KEY); aplica(guardada >= MIN ? guardada : null);
+  let x0 = 0, w0 = 0;
+  alca.addEventListener("pointerdown", e => {
+    if (e.button) return; e.preventDefault(); alca.setPointerCapture(e.pointerId); x0 = e.clientX; w0 = largura(); document.body.classList.add("resizing");
+  });
+  alca.addEventListener("pointermove", e => { if (alca.hasPointerCapture(e.pointerId)) aplica(w0 + (x0 - e.clientX), false); });
+  const solta = e => { if (!alca.hasPointerCapture(e.pointerId)) return; alca.releasePointerCapture(e.pointerId); document.body.classList.remove("resizing"); aplica(largura(), true); };
+  alca.addEventListener("pointerup", solta); alca.addEventListener("pointercancel", solta);
+  alca.addEventListener("dblclick", () => aplica(null));
+  alca.addEventListener("keydown", e => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault(); aplica(largura() + (e.key === "ArrowLeft" ? PASSO : -PASSO), true);   // ← alarga, → estreita
+  });
+  addEventListener("resize", () => { const w = +store.get(KEY); if (w >= MIN) aplica(w); });
+})();
+
+/* Checklist grande: o MESMO painel (#v2Checklist, com o mesmo #form) vai para uma camada quase tela cheia, com índice das seções,
+   prévia do laudo e progresso. Enquanto está aberta a folha não é reescrita; ao concluir (ou fechar) tudo entra de uma vez, numa só versão. */
+(() => {
+  "use strict";
+  const ui = window.tutuV2, painel = $("v2Checklist"), rola = $("checkRola"), form = $("form");
+  const el = (tag, attrs = {}, ...kids) => { const n = ui.el(tag, attrs); n.append(...kids); return n; }, nativo = typeof HTMLDialogElement === "function";
+  let aberto = false, marca = null, foto = null, rolagem = 0, avisou = false, vivaOriginal = null, tempo = 0, pendVar = null, pend = [], tRascunho = 0;
+  /* tudo o que o caso guarda (respostas, notas, consenso, IHQ, informações, variante), sem o registro do que o checklist já escreveu */
+  const estado = () => { const m = motorDoCaso(); delete m.escritas; return JSON.stringify(m); };
+  const microVarOriginal = $("microVar").onchange;
+  /* trocar a variante da microscopia reescreve a folha: dentro do painel grande fica anotado e só vale ao concluir */
+  $("microVar").onchange = function (...a){
+    if (!aberto) return microVarOriginal.apply(this, a);
+    pendVar = this.value; setStatus("A variante da microscopia será trocada ao concluir.");
+  };
+  /* ações que mexeriam na folha (ex.: "Usar" no guia) esperam o Concluir; quem chama recebe true se ficou na fila */
+  ui.adiaNaGrande = (fn, aviso) => { if (!aberto) return false; pend.push(fn); if (aviso) setStatus(aviso); return true; };
+
+  /* ---------- botão no cabeçalho do checklist ---------- */
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("class", "v2-grande-ico"); svg.setAttribute("aria-hidden", "true");
+  const tr = document.createElementNS(svg.namespaceURI, "path"); tr.setAttribute("d", "M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"); svg.append(tr);
+  const abre = ui.button("", () => abrir(), { id: "abrirGrande", title: "Abrir grande · Ctrl+Shift+Enter" }); abre.append(svg, el("span", {}, "Abrir grande"));
+  $("limparForm").before(abre);
+  const temForm = () => !!cur && !!allFields(cur).length;
+  const dp = desenhaPainel; desenhaPainel = (...a) => { dp(...a); abre.hidden = !temForm(); }; abre.hidden = !temForm();
+
+  /* ---------- a camada ---------- */
+  const dlg = el("dialog", { id: "checkGrande", class: "v2-grande", "aria-modal": "true", "aria-labelledby": "gTitulo" });
+  const titulo = el("h2", { id: "gTitulo" }), cap = el("small", { id: "gCap" }), tx = el("span", { id: "gProgTx" }), barra = el("b"), fechar = ui.button("✕", () => fecha(true), { class: "g-x", title: "Fechar e levar o que foi respondido para o laudo · Esc", "aria-label": "Fechar" });
+  const topo = el("header", { class: "g-topo" }, el("div", { class: "g-tit" }, titulo, cap), el("div", { class: "g-prog" }, tx, el("i", { "aria-hidden": "true" }, barra)), fechar);
+  const indice = el("nav", { class: "g-indice", "aria-label": "Seções do checklist" }), meio = el("div", { class: "g-meio" });
+  /* coluna da direita: explicação do item em foco (fixa) e, abaixo, abas "Como vai ficar no laudo" e "O que procurar" */
+  const previa = el("aside", { class: "g-previa", "aria-label": "Prévia do laudo e guia" }), corpoPrevia = el("div", { class: "g-previa-corpo", id: "gTabPrevia", role: "tabpanel" }), corpoGuia = el("div", { class: "g-guia-corpo", id: "gTabGuia", role: "tabpanel", hidden: "" }), ajudaFoco = el("div", { class: "g-ajuda-foco", id: "gAjudaFoco", "aria-live": "polite", hidden: "" });
+  const abaPrevia = ui.button("Como vai ficar no laudo", () => aba("previa"), { class: "g-aba", id: "gAbaPrevia", role: "tab" }), abaGuia = ui.button("O que procurar", () => aba("guia"), { class: "g-aba", id: "gAbaGuia", role: "tab" });
+  const abas = el("div", { class: "g-abas", role: "tablist" }, abaPrevia, abaGuia);
+  previa.append(ajudaFoco, abas, corpoPrevia, corpoGuia); ui.grandeAjudaEl = ajudaFoco;
+  function aba(qual){
+    const g = qual === "guia" && abaGuia.hidden === false; abaPrevia.setAttribute("aria-selected", String(!g)); abaGuia.setAttribute("aria-selected", String(g));
+    corpoPrevia.hidden = g; corpoGuia.hidden = !g; if (g && ui.guiaMonta && !corpoGuia.firstChild) ui.guiaMonta(corpoGuia);
+  }
+  const descartar = ui.button("Descartar", () => { if (confirmArm("gDescartar", "Descartar mesmo?")) fecha(false); }, { id: "gDescartar", class: "g-descartar" });
+  const falta = ui.button("", () => vaiAoQueFalta(), { id: "gFalta", class: "g-falta" });
+  const concluir = ui.button("Concluir e pôr no laudo", () => conclui(), { id: "gConcluir", class: "g-concluir" });
+  dlg.append(topo, el("div", { class: "g-corpo" }, indice, meio, previa), el("footer", { class: "g-pe" }, descartar, falta, el("span", { class: "g-espaco" }), concluir));
+  document.body.append(dlg);
+  dlg.addEventListener("cancel", e => { e.preventDefault(); fecha(true); });   // Esc: leva o que já foi respondido
+  dlg.addEventListener("click", e => { if (e.target === dlg) fecha(true); });
+
+  /* ---------- estado: obrigatórios, índice, prévia ---------- */
+  const faltam = () => !cur || isRoutine(cur) ? [] : allFields(cur).filter(f => f.req && visivel(f) && !isFilled(f));
+  const rolagemDe = () => rola.getBoundingClientRect();
+  function atualiza(){
+    if (!aberto || !cur) return;
+    /* máscara de rotina (@sinoptico nao) não cobra obrigatórios: o asterisco some e a barra também, em vez de mostrar "1 de 1" sem resposta */
+    const vis = isRoutine(cur) ? [] : allFields(cur).filter(f => f.req && visivel(f)), fl = faltam(), ok = vis.length - fl.length;
+    titulo.textContent = cur.titulo; cap.textContent = /^sem protocolo/i.test(cur.cap) ? cur.cap : "CAP " + cur.cap;
+    tx.textContent = vis.length ? `${ok} de ${vis.length} obrigatórios` : "Sem obrigatórios"; barra.style.width = (vis.length ? Math.round(100 * ok / vis.length) : 100) + "%";
+    topo.querySelector(".g-prog").hidden = !vis.length;
+    falta.textContent = fl.length ? `Faltam ${fl.length} obrigatório${fl.length > 1 ? "s" : ""}` : vis.length ? "Todos os obrigatórios preenchidos" : "Sem campos obrigatórios"; falta.classList.toggle("ok", !fl.length); falta.disabled = !fl.length;
+    if (!fl.length) avisou = false;
+    if (!avisou) concluir.textContent = "Concluir e pôr no laudo";
+    indice.replaceChildren(el("h3", {}, "Seções"));
+    cur.secs.forEach((s, i) => {
+      const vs = s.fields.filter(f => visivel(f)); if (!vs.length) return;
+      const m = isRoutine(cur) ? 0 : vs.filter(f => f.req && !isFilled(f)).length;
+      const b = ui.button("", () => vaiASecao(i), { class: "g-sec", "data-i": String(i) }); b.append(el("span", {}, s.nome || "Campos"), el("i", { class: m ? "miss" : "" }, m ? String(m) : "✓"));
+      b.title = m ? `Faltam ${m} obrigatórios` : "Sem pendências"; indice.append(b);
+    });
+    marcaSecao(); desenhaPrevia();
+  }
+  function desenhaPrevia(){
+    clearTimeout(tempo); tempo = setTimeout(() => {
+      corpoPrevia.replaceChildren();
+      let n = 0;
+      for (const g of gruposVivos().filter(x => x.s === "diag" || x.s === "syn")){
+        const bloco = el("section", { class: "g-bloco" });
+        if (g.titulo){ const t = el("div", { class: "g-bloco-t" }); poeHtml(t, g.titulo.html); bloco.append(t); }
+        for (const l of g.linhas){ const d = el("div", { class: "g-linha" }); poeHtml(d, l.html); bloco.append(d); n++; }
+        corpoPrevia.append(bloco);
+      }
+      if (!n) corpoPrevia.append(el("p", { class: "hint" }, "Responda o checklist e o diagnóstico e o resumo aparecem aqui."));
+    }, 80);
+  }
+  const secoes = () => [...form.querySelectorAll("details.sec")];
+  function marcaSecao(){
+    const topoR = rolagemDe().top, l = secoes(); let atual = 0;
+    l.forEach((d, i) => { if (d.getBoundingClientRect().top - topoR <= 40) atual = i; });
+    indice.querySelectorAll(".g-sec").forEach(b => b.classList.toggle("atual", +b.dataset.i === atual));
+  }
+  function vaiASecao(i){ const d = secoes()[i]; if (!d) return; d.open = true; d.scrollIntoView({ block: "start", behavior: "smooth" }); const c = d.querySelector(".frow:not([hidden]) button[data-o], .frow:not([hidden]) input"); if (c) setTimeout(() => c.focus({ preventScroll: true }), 250); }
+  function vaiAoQueFalta(){ const r = form.querySelector(".frow.missing"); if (!r) return; const d = r.closest("details"); if (d) d.open = true; r.scrollIntoView({ block: "center", behavior: "smooth" }); const c = r.querySelector("button[data-o], input, select"); if (c) c.focus({ preventScroll: true }); }
+  rola.addEventListener("scroll", () => { if (aberto) marcaSecao(); }, { passive: true });
+  const rs = refreshState; refreshState = (...a) => { const r = rs(...a); atualiza(); if (aberto && ui.alertasAtualiza) ui.alertasAtualiza(); return r; };
+
+  /* ---------- abrir e fechar ---------- */
+  function abrir(){
+    if (aberto) return;
+    if (!cur || !allFields(cur).length){ setStatus("Escolha uma máscara com checklist para abrir o painel grande."); return; }
+    if (document.body.classList.contains("foco")) setFoco(false);
+    ui.closePalette?.();
+    foto = { estado: estado(), motor: motorDoCaso(), html: sheet.innerHTML }; pendVar = null; pend = []; rolagem = rola.scrollTop; avisou = false;
+    marca = document.createComment("checklist"); painel.before(marca); meio.append(painel); painel.classList.add("em-grande");
+    /* a folha só é reescrita ao concluir; enquanto isso as respostas viram rascunho do caso (a folha segue como estava) */
+    vivaOriginal = folhaViva; folhaViva = () => { clearTimeout(tRascunho); tRascunho = setTimeout(() => { if (aberto) scheduleCaseSave(); }, 400); };
+    aberto = true; nativo ? dlg.showModal() : dlg.setAttribute("open", "");
+    abaGuia.hidden = !(ui.guiaTem && ui.guiaTem()); corpoGuia.replaceChildren(); ajudaFoco.hidden = true; ajudaFoco.replaceChildren(); aba("previa");
+    rola.scrollTop = rolagem; atualiza(); if (ui.alertasAtualiza) ui.alertasAtualiza();
+    const r = form.querySelector(".frow.missing") || form.querySelector(".frow:not([hidden])"); const c = r && r.querySelector("button[data-o], input, select");
+    if (c){ const d = c.closest("details"); if (d) d.open = true; c.focus({ preventScroll: true }); r.scrollIntoView({ block: "center" }); }
+  }
+  /* aplica = true leva as respostas para a folha numa versão só; false volta ao estado de quando abriu */
+  function fecha(aplica){
+    if (!aberto) return;
+    aberto = false; clearTimeout(tempo); clearTimeout(tRascunho); folhaViva = vivaOriginal; vivaOriginal = null;
+    const pv = pendVar, pe = pend; pendVar = null; pend = [];
+    painel.classList.remove("em-grande"); rolagem = rola.scrollTop; marca.replaceWith(painel); marca = null;
+    nativo && dlg.open ? dlg.close() : dlg.removeAttribute("open");
+    rola.scrollTop = rolagem; avisou = false;
+    if (aplica){
+      let mexeu = false;
+      if (pv != null && +pv !== microVar){ const s = $("microVar"); s.value = pv; microVarOriginal.call(s); mexeu = true; }
+      for (const fn of pe){ try { fn(); mexeu = true; } catch (_) {} }
+      if (mexeu || estado() !== foto.estado){ folhaViva("Checklist concluído"); setStatus("Checklist concluído e levado para o laudo. Voltar (F9) desfaz.", "ok"); }
+    } else {
+      usaMotor(foto.motor); if (sheet.innerHTML !== foto.html) poeHtml(sheet, foto.html);
+      desenhaPainel(); if (typeof renderImuno === "function") renderImuno(); syncCaseInfo(); scheduleCaseSave();
+      setStatus("Descartado: o checklist voltou ao que estava antes.");
+    }
+    foto = null;
+  }
+  function conclui(){
+    const fl = faltam();
+    if (fl.length && !avisou){ avisou = true; concluir.textContent = "Concluir assim mesmo"; vaiAoQueFalta(); return; }
+    fecha(true); if (ui.aposConcluir) ui.aposConcluir();   // 162: avisa se o laudo ficou com pontos que não batem
+  }
+  ui.checklistGrande = () => aberto ? conclui() : abrir();
+  ui.checklistGrandeAberto = () => aberto; ui.fechaChecklistGrande = aplica => fecha(aplica);
+
+  /* ---------- trocar de aba ou de máscara com o painel aberto: fecha antes, no caso certo ---------- */
+  for (const nome of ["newTab", "switchTab", "closeCurrent", "closeTab", "openCase"]){ const o = ui[nome]; if (o) ui[nome] = (...a) => { fecha(true); return o(...a); }; }
+  const escolhe = selectExam; selectExam = (...a) => { fecha(true); return escolhe(...a); };
+})();
+
+/* Imagens de referência (OMS, Commons): têm direitos autorais e NUNCA estão em src/, dist/ nem no repositório público.
+   Ficam em laudos-juju/img/ do repositório privado e são lidas, só leitura, com a sessão dela (/gh-raw). Cache no IndexedDB do site (LRU ~60 MB);
+   cada imagem só é buscada quando o item aparece na tela; sem sessão ou sem rede, um aviso discreto no lugar. */
+(() => {
+  "use strict";
+  const ui = window.tutuV2, LIMITE = 60 * 1024 * 1024, MAX_UMA = 8 * 1024 * 1024, NOME_OK = /^[\w][\w.-]{0,120}\.(?:jpe?g|png|webp|gif)$/i;
+  const MIME = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif" };
+  const el = (tag, attrs = {}, ...kids) => { const n = ui.el(tag, attrs); n.append(...kids); return n; };
+  const memo = new Map();   // arquivo -> Promise<{ url } | { erro }>
+  let dbP = null;
+
+  /* ---------- cache ---------- */
+  const abreDb = () => dbP || (dbP = new Promise(res => {
+    try { const r = indexedDB.open("laudos-juju-img", 1); r.onupgradeneeded = () => r.result.createObjectStore("img", { keyPath: "arq" }); r.onsuccess = () => res(r.result); r.onerror = r.onblocked = () => res(null); } catch (e) { res(null); }
+  }));
+  const pede = (db, modo, fn) => new Promise(res => { try { const t = db.transaction("img", modo), r = fn(t.objectStore("img")); t.oncomplete = () => res(r && r.result !== undefined ? r.result : true); t.onerror = t.onabort = () => res(null); } catch (e) { res(null); } });
+  async function doCache(arq){
+    const db = await abreDb(); if (!db) return null;
+    const r = await pede(db, "readwrite", s => { const g = s.get(arq); g.onsuccess = () => { if (g.result) s.put({ ...g.result, t: Date.now() }); }; return g; });   // leitura renova o uso (LRU)
+    return r && r !== true && r.blob ? r.blob : null;
+  }
+  async function guarda(arq, blob){
+    const db = await abreDb(); if (!db) return;
+    await pede(db, "readwrite", s => s.put({ arq, blob, n: blob.size, t: Date.now() }));
+    const todos = await pede(db, "readonly", s => s.getAll()); if (!Array.isArray(todos)) return;
+    let soma = todos.reduce((a, x) => a + (x.n || 0), 0);
+    for (const x of todos.sort((a, b) => (a.t || 0) - (b.t || 0))){ if (soma <= LIMITE) break; if (x.arq === arq) continue; await pede(db, "readwrite", s => s.delete(x.arq)); soma -= x.n || 0; }
+  }
+
+  /* ---------- rede: GET {sessão}/gh-raw/pato/laudos-juju/img/<arquivo> ---------- */
+  const tipoPorBytes = b => b[0] === 0xff && b[1] === 0xd8 ? "image/jpeg" : b[0] === 0x89 && b[1] === 0x50 ? "image/png" : b[0] === 0x47 && b[1] === 0x49 ? "image/gif" : b[0] === 0x52 && b[1] === 0x49 && b[8] === 0x57 ? "image/webp" : "";
+  async function busca(arq){
+    const sess = typeof sincSessao === "function" ? sincSessao() : null;
+    if (!sess) return { erro: "sessao" };
+    if (navigator.onLine === false) return { erro: "offline" };
+    try {
+      const r = await fetch(sess.url + "/gh-raw/pato/laudos-juju/img/" + encodeURIComponent(arq), { headers: { Authorization: "Bearer " + sess.sessionToken }, signal: AbortSignal.timeout(30000) });
+      if (!r.ok) return { erro: r.status === 404 ? "falta" : "rede" };
+      const buf = await r.arrayBuffer(); if (!buf.byteLength || buf.byteLength > MAX_UMA) return { erro: "rede" };
+      const tipo = tipoPorBytes(new Uint8Array(buf, 0, Math.min(16, buf.byteLength)));
+      if (!tipo) return { erro: "rede" };   // página de erro ou outra coisa: nunca vira imagem
+      return { blob: new Blob([buf], { type: tipo }) };
+    } catch (e) { return { erro: navigator.onLine === false ? "offline" : "rede" }; }
+  }
+  /* arquivo → Promise<{ url } | { erro }>; resultado com erro não fica guardado (tenta de novo quando a rede volta) */
+  function carrega(arq){
+    if (!NOME_OK.test(String(arq))) return Promise.resolve({ erro: "nome" });
+    if (memo.has(arq)) return memo.get(arq);
+    const p = (async () => {
+      const c = await doCache(arq); if (c) return { url: URL.createObjectURL(c) };
+      const r = await busca(arq); if (!r.blob) { memo.delete(arq); return { erro: r.erro }; }
+      guarda(arq, r.blob); return { url: URL.createObjectURL(r.blob) };
+    })();
+    memo.set(arq, p); return p;
+  }
+  const AVISO = { sessao: "Imagem disponível quando conectada.", offline: "Imagem disponível quando conectada.", rede: "Imagem indisponível agora.", falta: "Imagem não encontrada.", nome: "Imagem indisponível." };
+
+  /* ---------- miniatura (carrega só quando aparece) ---------- */
+  const io = typeof IntersectionObserver === "function" ? new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting){ io.unobserve(e.target); e.target._carrega && e.target._carrega(); } }, { rootMargin: "120px" }) : null;
+  function miniatura(arq, leg, lista, i){
+    const fig = el("figure", { class: "img-mini", "data-arq": arq }), btn = ui.button("", () => { if (fig.dataset.ok) amplia(lista || [{ arq, leg }], i || 0); }, { class: "img-mini-b", "aria-label": "Ampliar imagem: " + (leg || arq), title: leg || "" });
+    const aviso = el("span", { class: "img-off" }, "Carregando imagem…"); btn.append(aviso); fig.append(btn);
+    if (leg) fig.append(el("figcaption", {}, leg));
+    fig._carrega = async () => {
+      const r = await carrega(arq); if (!fig.isConnected && !btn.isConnected) return;
+      if (r.url){ const im = el("img", { src: r.url, alt: leg || "Imagem de referência", loading: "lazy", draggable: "false" }); fig.dataset.ok = "1"; btn.replaceChildren(im); }
+      else { aviso.textContent = AVISO[r.erro] || AVISO.rede; fig.classList.add("off"); btn.disabled = true; }
+    };
+    io ? io.observe(fig) : fig._carrega();
+    return fig;
+  }
+
+  /* ---------- ampliar: camada com legenda, ‹ › entre as imagens do mesmo item e Esc ---------- */
+  const dlg = el("dialog", { id: "imgAmplia", class: "img-amplia", "aria-label": "Imagem ampliada" }), foto = el("img", { alt: "" }), leg = el("p", { class: "img-leg", id: "imgLeg" }), pos = el("span", { class: "img-pos" });
+  const ant = ui.button("‹", () => vai(-1), { class: "img-nav ant", "aria-label": "Imagem anterior" }), prox = ui.button("›", () => vai(1), { class: "img-nav prox", "aria-label": "Próxima imagem" }), x = ui.button("✕", () => fecha(), { class: "img-x", "aria-label": "Fechar imagem", title: "Fechar · Esc" });
+  dlg.append(x, ant, el("div", { class: "img-quadro" }, foto), prox, el("div", { class: "img-pe" }, leg, pos)); document.body.append(dlg);
+  let lista = [], atual = 0;
+  const fecha = () => { dlg.open ? dlg.close() : 0; };
+  async function mostra(){
+    const it = lista[atual]; if (!it) return;
+    leg.textContent = it.leg || ""; pos.textContent = lista.length > 1 ? `${atual + 1} de ${lista.length}` : ""; ant.hidden = prox.hidden = lista.length < 2; foto.alt = it.leg || "Imagem de referência";
+    const r = await carrega(it.arq); if (lista[atual] !== it) return;
+    if (r.url) foto.src = r.url; else { foto.removeAttribute("src"); leg.textContent = (AVISO[r.erro] || AVISO.rede) + (it.leg ? " " + it.leg : ""); }
+  }
+  function vai(d){ if (lista.length < 2) return; atual = (atual + d + lista.length) % lista.length; mostra(); }
+  function amplia(l, i){ lista = l; atual = Math.max(0, Math.min(i, l.length - 1)); foto.removeAttribute("src"); typeof dlg.showModal === "function" ? (dlg.open || dlg.showModal()) : dlg.setAttribute("open", ""); mostra(); x.focus({ preventScroll: true }); }
+  dlg.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft"){ e.preventDefault(); e.stopPropagation(); vai(-1); }
+    else if (e.key === "ArrowRight"){ e.preventDefault(); e.stopPropagation(); vai(1); }
+    else if (e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); fecha(); }
+  });
+  dlg.addEventListener("click", e => { if (e.target === dlg || e.target.classList.contains("img-quadro")) fecha(); });
+  dlg.addEventListener("cancel", e => { e.preventDefault(); e.stopPropagation(); fecha(); });
+  ui.imagem = { carrega, miniatura, amplia, aberta: () => dlg.open };
+})();
+
+/* "O que procurar" (guia da máscara) e "?" explicativo em cada item do checklist.
+   Guia: bloco recolhível no topo do checklist e aba no painel grande. "?": balão com texto e imagem ao passar o mouse, focar, tocar ou apertar "?" no item em foco. */
+(() => {
+  "use strict";
+  const ui = window.tutuV2, form = $("form"), rola = $("checkRola");
+  const el = (tag, attrs = {}, ...kids) => { const n = ui.el(tag, attrs); n.append(...kids); return n; };
+
+  /* ---------- guia ---------- */
+  const lista = (p, k) => p && Array.isArray(p[k]) ? p[k] : [];
+  const guiaTem = p => ["essencial", "desejavel", "subtipos", "dif", "imgs"].some(k => lista(p, k).length > 0);
+  function usaSubtipo(st){
+    if (!cur) return;
+    if (ui.adiaNaGrande && ui.adiaNaGrande(() => usaSubtipo(st), `"${st.nome}" será aplicado à microscopia ao concluir.`)) return;
+    if (st.variante){
+      const i = (cur.microNomes || []).findIndex(n => fold(n) === fold(st.variante));
+      if (i < 0){ setStatus(`A variante "${st.variante}" não existe nesta máscara.`, "err"); return; }
+      if (microVar === i){ setStatus(`A variante "${st.variante}" já está na folha.`, "ok"); return; }
+      const s = $("microVar"); s.value = String(i); s.onchange();   // mesma proteção de sempre: avisa e o Voltar recupera o texto trocado
+      return;
+    }
+    for (const g of sheet.querySelectorAll('[data-s="micro"] .gap')){
+      const o = parseGap(g.dataset.g); if (o.type !== "one" && o.type !== "many") continue;
+      const k = o.opts.findIndex(x => fold(x) === fold(st.frase)); if (k < 0) continue;
+      guardaEdicao(); setGap(g, o.opts[k]); g.scrollIntoView({ block: "nearest" }); setStatus(`"${st.nome}" posto na microscopia. Voltar (F9) desfaz.`, "ok"); return;
+    }
+    insereNaFolha(st.frase); setStatus(`"${st.nome}" inserido no cursor da folha. Voltar (F9) desfaz.`, "ok");
+  }
+  const secao = (t, ...filhos) => { const s = el("section", { class: "guia-sec" }, el("h4", {}, t)); s.append(...filhos); return s; };
+  function conteudoGuia(p){
+    const box = el("div", { class: "guia-conteudo" });
+    const marcas = (itens, cls) => { const ul = el("ul", { class: "guia-lista " + cls }); for (const t of itens) ul.append(el("li", {}, t)); return ul; };
+    if (lista(p, "essencial").length) box.append(secao("Essencial", marcas(p.essencial, "cheio")));
+    if (lista(p, "desejavel").length) box.append(secao("Pode ter", marcas(p.desejavel, "vazio")));
+    if (lista(p, "imgs").length) box.append(secao("Imagens de referência", el("div", { class: "guia-imgs" }, ...p.imgs.map((im, i) => ui.imagem.miniatura(im.arq, im.leg, p.imgs, i)))));
+    if (lista(p, "subtipos").length){
+      const s = secao("Subtipos");
+      for (const st of p.subtipos){
+        const c = el("article", { class: "guia-sub" }, el("header", {}, el("b", {}, st.nome)));
+        if (st.frase || st.variante){ const b = ui.button("Usar", () => usaSubtipo(st), { class: "guia-usar", title: st.variante ? "Trocar para esta variante da microscopia" : "Pôr esta frase na microscopia" }); b.setAttribute("aria-label", "Usar subtipo " + st.nome); c.firstChild.append(b); }
+        c.append(el("p", {}, st.como));
+        if (st.imgs.length) c.append(el("div", { class: "guia-imgs" }, ...st.imgs.map((im, i) => ui.imagem.miniatura(im.arq, im.leg, st.imgs, i))));
+        s.append(c);
+      }
+      box.append(s);
+    }
+    if (lista(p, "dif").length){ const ul = el("ul", { class: "guia-dif" }); for (const d of p.dif) ul.append(el("li", {}, el("b", {}, d.nome), " " + d.t)); box.append(secao("Diferenciais", ul)); }
+    return box;
+  }
+  /* bloco recolhível, no topo do checklist lateral */
+  const lat = el("details", { id: "guiaLat", class: "guia v2-check-bloco" }), resumo = el("summary", {}, "O que procurar"), corpoLat = el("div", { class: "guia-corpo" });
+  lat.append(resumo, corpoLat); lat.hidden = true; lat.open = store.get("sin.v2.guia") === "1";
+  $("form").before(lat);
+  let desenhado = null;
+  const desenhaLat = () => {
+    const tem = !!cur && guiaTem(cur); lat.hidden = !tem;
+    if (!tem){ corpoLat.replaceChildren(); desenhado = null; return; }
+    if (lat.open && desenhado !== cur){ corpoLat.replaceChildren(conteudoGuia(cur)); desenhado = cur; }
+    if (!lat.open) { corpoLat.replaceChildren(); desenhado = null; }
+  };
+  lat.addEventListener("toggle", () => { store.set("sin.v2.guia", lat.open ? "1" : "0"); desenhaLat(); });
+  const dp = desenhaPainel; desenhaPainel = (...a) => { dp(...a); desenhaLat(); }; desenhaLat();
+  ui.guiaTem = () => guiaTem(cur); ui.guiaMonta = alvo => alvo.replaceChildren(cur && guiaTem(cur) ? conteudoGuia(cur) : el("p", { class: "hint" }, "Esta máscara não tem guia."));
+
+  /* ---------- "?" ---------- */
+  const tip = el("div", { id: "ajudaTip", class: "ajuda-tip", role: "tooltip", hidden: "" }); document.body.append(tip);
+  let ancora = null, sumir = 0, porClique = false, tMostrou = 0;
+  const qEl = (nome, op) => { const q = el("span", { class: "ajuda-q" + (op ? " op" : ""), role: op ? "presentation" : "button", "aria-label": "Ajuda: " + nome, "data-aj": "1" }); if (!op) q.tabIndex = 0; else q.setAttribute("aria-hidden", "true"); return q; };
+  /* ajuda do item a partir do elemento: opção (botão) ou campo (rótulo/linha) → { aj, nome } */
+  function ajudaDe(alvo, soCampo){
+    const row = alvo && alvo.closest && alvo.closest(".frow"); if (!row || !cur) return null;
+    const label = row.dataset.label, b = !soCampo && alvo.closest("button[data-o]");
+    if (b){ const a = ajudaAcha(cur, label, b.dataset.o); if (a) return { aj: a, nome: b.dataset.o }; }
+    const a = ajudaAcha(cur, label, null); return a ? { aj: a, nome: label.replace(/\*$/, "") } : null;
+  }
+  const conteudoAjuda = (a, grande) => {
+    const d = el("div", { class: "ajuda-corpo" }, el("p", {}, a.aj.t));
+    const imgs = (a.aj.img || []).map((arq, i) => ({ arq, leg: (a.aj.leg || [])[i] || "" }));
+    if (imgs.length) d.append(el("div", { class: "guia-imgs" + (grande ? " grande" : "") }, ...imgs.map((im, i) => ui.imagem.miniatura(im.arq, im.leg, imgs, i))));
+    if (a.aj.fonte) d.append(el("small", { class: "ajuda-fonte" }, a.aj.fonte));
+    return d;
+  };
+  function escondeTip(){ clearTimeout(sumir); tip.hidden = true; tip.replaceChildren(); ancora = null; porClique = false; }
+  function mostraTip(alvo, a){
+    clearTimeout(sumir); ancora = alvo; tMostrou = Date.now();
+    const host = document.querySelector("dialog.v2-grande[open]") || document.body; if (tip.parentNode !== host) host.append(tip);
+    tip.replaceChildren(el("b", { class: "ajuda-nome" }, a.nome), conteudoAjuda(a)); tip.hidden = false; tip.style.left = "0px"; tip.style.top = "0px";
+    const r = alvo.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, vw = innerWidth, vh = innerHeight;
+    let x = r.left + r.width / 2 - w / 2, y = r.bottom + 8;
+    if (y + h > vh - 8) y = Math.max(8, r.top - h - 8);
+    x = Math.max(8, Math.min(x, vw - w - 8)); tip.style.left = x + "px"; tip.style.top = y + "px";
+  }
+  const logo = () => { clearTimeout(sumir); sumir = setTimeout(escondeTip, 160); };
+  tip.addEventListener("mouseenter", () => clearTimeout(sumir)); tip.addEventListener("mouseleave", logo);
+  const grandeAberto = () => !!(ui.checklistGrandeAberto && ui.checklistGrandeAberto());
+  /* coluna da direita do painel grande: explicação do item em foco, fixa, com a imagem maior */
+  function fixa(a){
+    const c = ui.grandeAjudaEl; if (!c) return;
+    if (!a){ c.hidden = true; c.replaceChildren(); return; }
+    c.hidden = false; c.replaceChildren(el("b", { class: "ajuda-nome" }, a.nome), conteudoAjuda(a, true));
+  }
+  form.addEventListener("mouseover", e => { const q = e.target.closest && e.target.closest(".ajuda-q"); if (!q) return; const a = ajudaDe(q, !q.classList.contains("op")); if (a){ mostraTip(q, a); if (grandeAberto()) fixa(a); } });
+  form.addEventListener("mouseout", e => { if (e.target.closest && e.target.closest(".ajuda-q")) logo(); });
+  form.addEventListener("focusin", e => {
+    if (e.target.closest && e.target.closest(".ajuda-q")){ const q = e.target.closest(".ajuda-q"), a = ajudaDe(q, true); if (a) mostraTip(q, a); }
+    else if (ancora) escondeTip();
+    if (grandeAberto()) fixa(ajudaDe(e.target, false));
+  });
+  form.addEventListener("focusout", e => { if (e.target.closest && e.target.closest(".ajuda-q")) logo(); });
+  /* o "?" nunca marca a opção; no toque, abre e fecha o balão */
+  form.addEventListener("click", e => {
+    const q = e.target.closest && e.target.closest(".ajuda-q"); if (!q) return;
+    e.preventDefault(); e.stopPropagation();
+    if (ancora === q && !tip.hidden && porClique){ escondeTip(); return; }   // tocar de novo fecha; o balão aberto só pelo mouse não fecha
+    const a = ajudaDe(q, !q.classList.contains("op")); if (a){ mostraTip(q, a); porClique = true; }
+  }, true);
+  /* tecla "?" no item em foco; Esc fecha o balão */
+  form.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !tip.hidden){ escondeTip(); e.stopPropagation(); return; }
+    if (e.key !== "?" || e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target; if (!t || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+    const a = ajudaDe(t, false); e.preventDefault();
+    if (!a){ setStatus("Este item não tem explicação.", ""); return; }
+    if (ancora === t && !tip.hidden) escondeTip(); else mostraTip(t, a);
+    if (grandeAberto()) fixa(a);
+  });
+  document.addEventListener("scroll", () => { if (!tip.hidden && Date.now() - tMostrou > 400) escondeTip(); }, true);   // rolar fecha o balão (menos o ajuste de rolagem logo depois de abrir)
+  /* decora cada linha do checklist: "?" ao lado do rótulo e das opções que têm explicação */
+  const fr = fieldRow;
+  fieldRow = f => {
+    const row = fr(f);
+    try {
+      const cab = row.querySelector(".flab > span:first-child");
+      if (cab && ajudaAcha(cur, f.label, null)) cab.append(qEl(f.label, false));
+      for (const b of row.querySelectorAll("button[data-o]")) if (ajudaAcha(cur, f.label, b.dataset.o)){ b.classList.add("com-ajuda"); b.append(qEl(b.dataset.o, true)); }
+    } catch (e) { /* a ajuda nunca pode quebrar o checklist */ }
+    return row;
+  };
+  if (cur && $("form").children.length) renderForm();
+})();
+
+/* Alertas de incoerência: o que a folha diz contradiz o checklist (ou o próprio checklist, ou o texto não combina com o caso).
+   Tudo local, sem IA. O motor está em 25-conferencia-local.js; aqui ficam o sublinhado ondulado, os cartões, o aviso perto do campo e a trava na cópia. */
+(() => {
+  "use strict";
+  const ui = window.tutuV2, form = $("form");
+  const el = (tag, attrs = {}, ...kids) => { const n = ui.el(tag, attrs); n.append(...kids); return n; };
+  const dispensadosPor = new Map();   // caso → ids de avisos que ela marcou "Está certo assim"
+  let abertos = [], blocos = [];
+  const chaveCaso = () => String((ui.activeId && ui.activeId()) || caseId || "caso");
+  const dispensados = () => { const k = chaveCaso(); if (!dispensadosPor.has(k)) dispensadosPor.set(k, new Set()); return dispensadosPor.get(k); };
+  const grandeAberto = () => !!(ui.checklistGrandeAberto && ui.checklistGrandeAberto());
+
+  /* ---------- texto da folha com o mapa para o DOM (sublinhar o trecho certo) ---------- */
+  function textoComMapa(raiz){
+    let s = ""; const mapa = [];
+    const anda = n => {
+      if (n.nodeType === 3){ mapa.push({ n, ini: s.length, len: n.nodeValue.length }); s += n.nodeValue; return; }
+      if (n.nodeType !== 1) return;
+      if (n.classList.contains("gap")){ const t = n.firstChild; if (n.dataset.f && n.dataset.v !== "" && t && t.nodeType === 3){ mapa.push({ n: t, ini: s.length, len: t.nodeValue.length }); s += t.nodeValue; } return; }   // lacuna vazia não conta
+      if (n.tagName === "BR"){ s += " "; return; }
+      for (const c of n.childNodes) anda(c);
+    };
+    anda(raiz); return { s, mapa };
+  }
+  /* blocos da folha que são dela: tira os que o próprio checklist escreveu e ela não mexeu */
+  const blocosDela = () => filhosDaFolha().filter(e => !/^(?:tit|br)$/.test(e.dataset.s || "") && !(e.dataset.a != null && ["syn", "nota", "refs", "diag", "cons"].includes(e.dataset.s) && textoDoBloco(e) === e.dataset.a)).map(e => ({ el: e, ...textoComMapa(e) })).filter(b => b.s.trim());
+  function rangeDe(b, ini, fim){
+    let a = null, z = null;
+    for (const m of b.mapa){ if (!a && m.ini + m.len > ini) a = [m.n, Math.max(0, ini - m.ini)]; if (m.ini < fim) z = [m.n, Math.min(m.len, fim - m.ini)]; }
+    if (!a || !z) return null;
+    try { const r = document.createRange(); r.setStart(...a); r.setEnd(...z); return r.collapsed ? null : r; } catch (e) { return null; }
+  }
+
+  /* ---------- cálculo ---------- */
+  const idDe = a => Math.abs(hash([a.tipo, a.assunto, a.campo || "", a.bloco ? a.bloco.s.slice(a.ini, a.fim) : a.m, a.campo ? JSON.stringify(vals[a.campo] ?? "") : ""].join("|"))).toString(36);
+  function calcula(){
+    if (!cur) return [];
+    const campos = allFields(cur).filter(f => visivel(f) && temValor(f)).map(f => ({ label: f.label, val: vals[f.label], opts: f.opts })), grande = grandeAberto();
+    blocos = grande ? [] : blocosDela();
+    const proto = { id: cur.id, titulo: cur.titulo, topo: cur.topo || "", grupo: cur.grupo, incompativel: cur.incompativel || [] }, d = dadosDoChecklist();
+    const al = incoerencias(blocos.map(b => b.s), campos, { proto, d, coerencia: typeof COERENCIA_DADOS !== "undefined" ? COERENCIA_DADOS : {} });
+    for (const a of al) if (a.linha != null) a.bloco = blocos[a.linha];
+    if (!grande){   // números (tamanho, linfonodos, grau, lateralidade): a conferência de sempre
+      for (const x of conferencia(blocos.map(b => b.s).join("\n"), d)){
+        if (al.some(a => a.assunto === x.t && a.m === x.m)) continue;
+        const a = { tipo: "folha", assunto: x.t, m: x.m };
+        if (x.k && x.k !== "tam") a.fixa = { num: { k: x.k, v: x.v } };
+        if (x.frase){   // acha o trecho na folha: sublinhado, "Ver na folha" e os mesmos botões dos outros avisos
+          const i = blocos.findIndex(b => b.s.replace(/\u00a0/g, " ").includes(x.frase));
+          if (i >= 0){ const ini = blocos[i].s.replace(/\u00a0/g, " ").indexOf(x.frase); Object.assign(a, { linha: i, bloco: blocos[i], ini, fim: ini + x.frase.length }); }
+        }
+        al.push(a);
+      }
+    }
+    for (const a of al) a.id = idDe(a);
+    return al;
+  }
+  const lista = () => { const dis = dispensados(); return calcula().filter(a => !dis.has(a.id)); };
+
+  /* ---------- sublinhado ondulado (CSS Highlight API: nada é gravado no texto nem vai ao copiar) ---------- */
+  const temHL = typeof CSS !== "undefined" && CSS.highlights && typeof Highlight === "function";
+  let faixas = [];
+  function sublinha(){
+    faixas = abertos.map(a => ({ a, r: a.bloco && a.bloco.el.isConnected ? rangeDe(a.bloco, a.ini, a.fim) : null })).filter(x => x.r);
+    if (!temHL) return;
+    if (faixas.length) CSS.highlights.set("incoerencia", new Highlight(...faixas.map(x => x.r))); else CSS.highlights.delete("incoerencia");
+  }
+  /* balão que explica, ao passar o mouse no trecho sublinhado */
+  const balao = el("div", { id: "alertaBalao", class: "alerta-balao", role: "tooltip", hidden: "" }); document.body.append(balao);
+  const pontoEm = (x, y) => { if (document.caretPositionFromPoint){ const p = document.caretPositionFromPoint(x, y); return p ? [p.offsetNode, p.offset] : null; } const r = document.caretRangeFromPoint && document.caretRangeFromPoint(x, y); return r ? [r.startContainer, r.startOffset] : null; };
+  let tm = 0;
+  sheet.addEventListener("mousemove", e => {
+    if (tm || !faixas.length) return; tm = setTimeout(() => { tm = 0; }, 60);
+    const p = pontoEm(e.clientX, e.clientY), achada = p && faixas.find(f => { try { return f.r.comparePoint(p[0], p[1]) === 0; } catch (x) { return false; } });
+    if (!achada){ balao.hidden = true; return; }
+    balao.replaceChildren(el("b", {}, achada.a.assunto), " " + achada.a.m); balao.hidden = false;
+    const w = balao.offsetWidth, h = balao.offsetHeight; balao.style.left = Math.max(8, Math.min(e.clientX - 20, innerWidth - w - 8)) + "px"; balao.style.top = (e.clientY + 22 + h > innerHeight ? e.clientY - h - 12 : e.clientY + 22) + "px";
+  });
+  sheet.addEventListener("mouseleave", () => { balao.hidden = true; });
+
+  /* ---------- correções ---------- */
+  const campoDe = rotulo => allFields(cur).find(f => f.label === rotulo);
+  const topoDe = id => (typeof CONF_TOP !== "undefined" ? CONF_TOP.find(t => t.id === id) : null) || null;
+  /* opção do campo que diz o mesmo que o texto da folha (única, ou nenhuma) */
+  function opcaoParaTexto(a){
+    const f = a.fixa && campoDe(a.fixa.label); if (!f || f.type !== "opt") return null;
+    if (a.fixa.opcao) return f.opts.includes(a.fixa.opcao) ? a.fixa.opcao : null;
+    const top = topoDe(a.fixa.top), c = f.opts.filter(o => confValPol(o, top) === a.fixa.pol);
+    return c.length === 1 ? c[0] : null;
+  }
+  /* lacuna da folha, dentro do trecho que contradiz, que tem uma opção com o sentido do checklist */
+  function lacunaParaChecklist(a){
+    if (!a.fixa || !a.fixa.pol || !a.bloco) return null;
+    const querPol = a.fixa.pol === "neg" ? "pos" : "neg", top = topoDe(a.fixa.top);
+    for (const m of a.bloco.mapa){
+      const g = m.n.parentElement; if (!g || !g.classList.contains("gap") || !g.dataset.f || m.ini + m.len <= a.ini || m.ini >= a.fim) continue;
+      const o = parseGap(g.dataset.g); if (o.type !== "one") continue;
+      const c = o.opts.filter(x => confValPol(x, top) === querPol); if (c.length === 1) return { g, opt: c[0] };
+    }
+    return null;
+  }
+  /* número do checklist que diz outra coisa que a folha: só quando é um único campo numérico */
+  function campoNumero(a){
+    if (!a.fixa || !a.fixa.num || typeof CONF_CAMPOS === "undefined" || !CONF_CAMPOS[a.fixa.num.k]) return null;
+    const fs = allFields(cur).filter(f => CONF_CAMPOS[a.fixa.num.k].test(f.label) && visivel(f));
+    return fs.length === 1 && fs[0].type === "num" ? fs[0] : null;
+  }
+  function corrigeNumero(a){
+    const f = campoNumero(a); if (!f) return;
+    setVal(f, String(a.fixa.num.v)); redesenhaLinhas([f.label, ...recalcula()]); refreshState(); folhaViva("Checklist: " + f.label.replace(/\*$/, ""));
+    setStatus(`"${f.label.replace(/\*$/, "")}" no checklist agora diz ${a.fixa.num.v}. Voltar (F9) desfaz.`, "ok");
+  }
+  function corrigeChecklist(a){
+    if (a.fixa && a.fixa.num) return corrigeNumero(a);
+    const f = campoDe(a.fixa.label), op = opcaoParaTexto(a); if (!f || !op) return;
+    setVal(f, f.multi ? [op] : op); redesenhaLinhas([f.label, ...recalcula()]); refreshState(); folhaViva("Checklist: " + f.label.replace(/\*$/, ""));
+    setStatus(`"${f.label.replace(/\*$/, "")}" no checklist agora diz "${op}". Voltar (F9) desfaz.`, "ok");
+  }
+  function corrigeFolha(a){
+    const x = lacunaParaChecklist(a); if (!x) return;
+    guardaEdicao(); setGap(x.g, x.opt); setStatus("O texto da folha agora diz o mesmo que o checklist. Voltar (F9) desfaz.", "ok");
+  }
+  function vaiNaFolha(a){
+    if (!a.bloco || !a.bloco.el.isConnected) return;
+    a.bloco.el.scrollIntoView({ block: "center" }); a.bloco.el.classList.add("v2-pisca"); setTimeout(() => a.bloco.el.classList.remove("v2-pisca"), 1400);
+  }
+
+  /* ---------- cartões no topo do checklist e no painel grande ---------- */
+  ui.alertasCartoes = box => {
+    for (const a of abertos){
+      const c = el("div", { class: "alerta-card", "data-id": a.id, role: "alert" }), acoes = el("div", { class: "v2-check-acoes" });
+      c.append(el("p", {}, el("b", {}, a.assunto), " " + a.m), acoes);
+      if (a.bloco && !grandeAberto()) acoes.append(ui.button("Ver na folha", () => vaiNaFolha(a)));
+      if (lacunaParaChecklist(a)) acoes.append(ui.button("Corrigir pelo checklist", () => corrigeFolha(a), { title: "Troca a lacuna da microscopia para dizer o mesmo que o checklist" }));
+      if (opcaoParaTexto(a) || campoNumero(a)) acoes.append(ui.button("Corrigir o checklist", () => corrigeChecklist(a), { title: "Muda a resposta do checklist para o que a folha diz" }));
+      acoes.append(ui.button("Está certo assim", () => { dispensados().add(a.id); mostraOfertas(); }, { title: "Não avisar de novo sobre isto, a menos que o texto ou a resposta mudem" }));
+      box.append(c);
+    }
+  };
+  /* aviso imediato, perto do campo */
+  function avisosNosCampos(){
+    for (const n of form.querySelectorAll(".aviso-campo")) n.remove();
+    for (const a of abertos){
+      if (!a.campo) continue; const row = [...form.querySelectorAll(".frow")].find(r => r.dataset.label === a.campo); if (!row || row.hidden) continue;
+      row.append(el("div", { class: "aviso-campo", role: "alert" }, el("b", {}, a.assunto + ": "), a.m));
+    }
+    for (const r of form.querySelectorAll(".frow")) r.classList.toggle("com-aviso", !!r.querySelector(".aviso-campo"));
+  }
+  function atualiza(){
+    abertos = lista(); sublinha(); avisosNosCampos();
+    ui.alertas = abertos; ui.alertasAbertos = () => abertos.length;
+  }
+  const mo = mostraOfertas; mostraOfertas = () => { atualiza(); mo(); };
+  ui.alertasAtualiza = () => mostraOfertas();
+  mostraOfertas();
+
+  /* ---------- trava: copiar (e concluir o painel grande) com contradição aberta ---------- */
+  function janela({ titulo, texto, voltar, seguir }){
+    return new Promise(res => {
+      const dlg = el("dialog", { class: "alerta-trava", "aria-labelledby": "alertaTravaT", "aria-modal": "true" }), ul = el("ul", {});
+      for (const a of abertos) ul.append(el("li", {}, el("b", {}, a.assunto), " " + a.m));
+      const b1 = ui.button(voltar, () => fim(false), { class: "alerta-voltar" }), b2 = ui.button(seguir, () => fim(true), { class: "alerta-seguir" });
+      const fim = ok => { dlg.close(); dlg.remove(); res(ok); };
+      dlg.append(el("h2", { id: "alertaTravaT" }, titulo), el("p", {}, texto), ul, el("div", { class: "alerta-acoes" }, b1, b2));
+      dlg.addEventListener("cancel", e => { e.preventDefault(); fim(false); });
+      document.body.append(dlg); typeof dlg.showModal === "function" ? dlg.showModal() : dlg.setAttribute("open", ""); b1.focus();
+    });
+  }
+  const cop = doCopy;
+  let naJanela = false;   // só uma janela de trava por vez (atalho apertado duas vezes não empilha)
+  const confirmaCom = async cfg => { if (naJanela) return false; naJanela = true; try { return await janela(cfg); } finally { naJanela = false; } };
+  const voltarAoErro = () => { const c = $("checkConfere"); if (!c.hidden) c.scrollIntoView({ block: "nearest" }); const p = abertos[0]; if (p && p.bloco) vaiNaFolha(p); };
+  doCopy = async (...a) => {
+    if (naJanela) return;
+    abertos = lista();
+    if (abertos.length && !(await confirmaCom({ titulo: "Há pontos que não batem", texto: "Confira antes de copiar o laudo:", voltar: "Voltar e corrigir", seguir: "Copiar assim mesmo" }))){ voltarAoErro(); return; }
+    return cop(...a);
+  };
+  /* Ctrl+C / Ctrl+A da folha: seleção grande (mais da metade do texto) com contradição aberta passa pela mesma janela; trecho pequeno copia livre */
+  let liberaCopia = false;
+  sheet.addEventListener("copy", e => {
+    if (liberaCopia || !cur || grandeAberto()) return;
+    const sel = getSelection(); if (!sel.rangeCount || sel.isCollapsed) return;
+    const total = sheet.textContent.trim().length, parte = sel.toString().trim().length;
+    if (!total || parte < total * 0.5) return;
+    abertos = lista(); if (!abertos.length) return;
+    e.preventDefault(); if (naJanela) return;
+    const r = sel.getRangeAt(0).cloneRange();
+    confirmaCom({ titulo: "Há pontos que não batem", texto: "Você selecionou quase todo o laudo. Confira antes de copiar:", voltar: "Voltar e corrigir", seguir: "Copiar assim mesmo" }).then(ok => {
+      if (!ok){ voltarAoErro(); return; }
+      sel.removeAllRanges(); sel.addRange(r); liberaCopia = true; try { document.execCommand("copy"); } finally { liberaCopia = false; }
+      setStatus("Copiado assim mesmo, com pontos que não batem.", "ok");
+    });
+  });
+  /* histórico: o laudo antigo não é conferido contra um checklist que já mudou; o aviso fica visível junto da mensagem */
+  const hc = $("histCopy").onclick;
+  $("histCopy").onclick = async () => { await hc(); if (/^Copiado/.test($("histMsg").textContent)) $("histMsg").textContent = "Copiado. Este laudo do histórico não foi conferido com o checklist: retome o caso para conferir."; };
+  ui.aposConcluir = async () => {
+    atualiza(); mo();
+    if (!abertos.length) return;
+    const volta = !(await janela({ titulo: "O laudo ficou com pontos que não batem", texto: "O checklist foi levado para o laudo. Confira:", voltar: "Voltar e corrigir", seguir: "Seguir assim mesmo" }));
+    if (volta){ if (abertos.some(a => a.tipo === "checklist")) ui.checklistGrande && ui.checklistGrande(); else if (abertos[0] && abertos[0].bloco) vaiNaFolha(abertos[0]); }
+  };
 })();
 
 /* ================= Corretor: lógica pura (diff por palavra e seções), sem DOM; testada no smoke (fase 2b) ================= */
