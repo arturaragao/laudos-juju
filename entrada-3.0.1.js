@@ -48,9 +48,9 @@
     // os arquivos levam a versão no nome: ou vêm todos da mesma, ou o app não abre
     const tpl = $("appTpl"), entrada = $("entrada"), montado = [...tpl.content.cloneNode(true).childNodes];
     try{
-      await carregar("plataforma-3.0.0.js");
+      await carregar("plataforma-3.0.1.js");
       $("protosDefault").before(...montado); entrada.remove();
-      await carregar("app-3.0.0.js"); tpl.remove();
+      await carregar("app-3.0.1.js"); tpl.remove();
     }catch(e){ montado.forEach(n => n.remove()); if (!entrada.isConnected) document.body.prepend(entrada); mostrar("offline", "Uma parte do site não chegou. Confira a internet e tente de novo."); }
   }
   async function verificar(s){
@@ -101,7 +101,7 @@
       const cfg = await (await fetch(w + "/auth/config", { cache: "no-store" })).json().catch(() => ({}));
       if (!cfg.googleEnabled || !cfg.googleClientId){ msg("O servidor ainda não está configurado para o login Google.", true); return; }
       const g = await carregarGsi();
-      g.accounts.id.initialize({ client_id: cfg.googleClientId, callback: async resp => {
+      g.accounts.id.initialize({ client_id: cfg.googleClientId, use_fedcm_for_button: true, use_fedcm_for_prompt: true, itp_support: true, callback: async resp => {
         if (!resp?.credential){ msg("Login cancelado.", true); return; }
         msg("Validando a conta…");
         try{
