@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="app-3.0.6.css">
+<link rel="stylesheet" href="app-3.0.7.css">
 <style>html{background:#faf5f7}html.noite{background:#17131a}#entradaDemora{animation:demora 0s 12s both}@keyframes demora{from{visibility:hidden}to{visibility:visible}}</style>
 </head>
 <body>
@@ -186,8 +186,8 @@
         <p class="hint">Um clique marca, dois cliques editam.</p>
         <div class="notas" id="notasBox"></div>
         <label class="toggle"><input type="checkbox" id="casoConsenso"> Caso submetido à reunião de consenso</label>
-        <details class="box imuno" id="imunoBox" open>
-          <summary><span class="label" style="color:var(--text)">Painel de imuno-histoquímica</span><span class="meta" id="imunoMeta"></span><label class="toggle imuno-on-top" id="imunoOnWrap"><input type="checkbox" id="imunoOn"> Incluir no laudo</label></summary>
+        <div class="box imuno" id="imunoBox">
+          <div class="imuno-cab"><span class="label" style="color:var(--text)">Painel de imuno-histoquímica</span><span class="meta" id="imunoMeta"></span><label class="toggle imuno-on-top" id="imunoOnWrap"><input type="checkbox" id="imunoOn"> Incluir no laudo</label></div>
           <div class="box-body">
             <div class="imuno-row">
               <label class="lab grow">Suspeita / finalidade<select class="field" id="imunoPainel"></select></label>
@@ -198,7 +198,7 @@
             <div class="bar"><input class="field" id="imunoAdd" type="text" placeholder="+ outro marcador (Enter)" autocomplete="off" style="flex:1;min-width:140px"><button class="btn small" id="imunoClaude" type="button" title="O Gemini lê a microscopia e propõe um painel; você marca os que for pedir">Sugerir com o Gemini</button><button class="btn ghost small" id="imunoLimpar" type="button">Desmarcar todos</button></div>
             <label class="lab" id="imunoTextoWrap">Texto da nota no laudo<textarea class="field" id="imunoTexto" rows="3"></textarea></label>
           </div>
-        </details>
+        </div>
       </div>
     </div>
   </div>
@@ -10160,6 +10160,6 @@ Especificar o marcador e os resultados (repetir até 20 vezes) (IHQ de PD-L1) : 
 ## Comentários
 Comentários : ___
 </script>
-<script src="entrada-3.0.6.js"></script>
+<script src="entrada-3.0.7.js"></script>
 </body>
 </html>
