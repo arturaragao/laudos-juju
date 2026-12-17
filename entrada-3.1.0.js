@@ -48,9 +48,9 @@
     // os arquivos levam a versão no nome: ou vêm todos da mesma, ou o app não abre
     const tpl = $("appTpl"), entrada = $("entrada"), montado = [...tpl.content.cloneNode(true).childNodes];
     try{
-      await carregar("plataforma-3.0.7.js");
+      await carregar("plataforma-3.1.0.js");
       $("protosDefault").before(...montado); entrada.remove();
-      await carregar("app-3.0.7.js"); tpl.remove();
+      await carregar("app-3.1.0.js"); tpl.remove();
     }catch(e){ montado.forEach(n => n.remove()); if (!entrada.isConnected) document.body.prepend(entrada); mostrar("offline", "Uma parte do site não chegou. Confira a internet e tente de novo."); }
   }
   async function verificar(s){

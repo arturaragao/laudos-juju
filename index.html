@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="app-3.0.7.css">
+<link rel="stylesheet" href="app-3.1.0.css">
 <style>html{background:#faf5f7}html.noite{background:#17131a}#entradaDemora{animation:demora 0s 12s both}@keyframes demora{from{visibility:hidden}to{visibility:visible}}</style>
 </head>
 <body>
@@ -5561,6 +5561,187 @@ Grau : bem diferenciado (G1) | moderadamente diferenciado (G2) | pouco diferenci
 Diagnóstico* : carcinoma indiferenciado | neoplasia maligna pouco diferenciada, a esclarecer por imuno-histoquímica | Outro (especificar)
 Localização : terço superior | terço médio | terço distal | junção esofagogástrica | não especificada
 Procedimento : biópsia endoscópica | mucosectomia | dissecção endoscópica da submucosa
+@id oms-estomago-polipo-fundico
+@titulo Estômago · Pólipo das glândulas fúndicas
+@grupo Gastrointestinal
+@topo Estômago
+@who dig6
+@cap Sem protocolo CAP: OMS 6ª ed. (digestivo)
+@sinoptico nao
+@diag Estômago[ ({Localização})][, {Procedimento}] – {Diagnóstico}[. {Displasia}][. {Margem}].
+@micro [Esporádico] <p>Cortes histológicos de mucosa gástrica oxíntica revelam pólipo epitelial bem circunscrito, constituído por glândulas oxínticas arquiteturalmente desordenadas e microcísticas, revestidas por células parietais e principais achatadas, além de {fovéolas encurtadas e hipoplásicas|hiperplasia e protrusão acentuada de células parietais com expansão cística (compatível com uso de inibidor de bomba de prótons)}. O epitélio foveolar superficial {não apresenta atipias|exibe atipia citológica regenerativa discreta associada a erosão superficial}.</p><p>A mucosa oxíntica adjacente mostra {arquitetura preservada|discreto edema intersticial}, sem infecção por <i>Helicobacter pylori</i>. Ausência de displasia e/ou malignidade nos cortes avaliados.</p>
+@micro [Sindrômico / com displasia] <p>Cortes histológicos de mucosa gástrica oxíntica revelam pólipo constituído por glândulas oxínticas microcísticas revestidas predominantemente por epitélio fúndico{, sem hiperplasia parietal evidente| com hiperplasia foveolar invertida}. Na superfície foveolar observa-se {ausência de displasia|displasia foveolar de baixo grau com transição abrupta para o epitélio adjacente|displasia foveolar de alto grau}.</p><p>Ausência de invasão estromal nos cortes avaliados.</p>
+@essencial Expansão hiperplásica e arquitetura desordenada do compartimento profundo da mucosa oxíntica com dilatação cística de glândulas oxínticas
+@essencial Hiperplasia de células parietais (proeminente nos casos esporádicos ligados a IBP)
+@desejavel Localização exclusiva em mucosa oxíntica (corpo/fundo), com associação negativa com Helicobacter pylori
+@desejavel Displasia foveolar é rara no esporádico (quase sempre baixo grau); exige transição abrupta para separar de atipia regenerativa
+@desejavel IHQ (incluindo beta-catenina) não é recomendada na rotina para separar esporádico de sindrômico (PAF/GAPPS)
+@img est-fgp-tipico.jpg = Glândulas oxínticas dilatadas e microcísticas revestidas por epitélio oxíntico achatado (OMS, Tumores Digestivos)
+@img est-fgp-ibp.jpg = Uso de IBP: expansão cística acentuada com protrusão de células parietais (OMS, Tumores Digestivos)
+@img est-fgp-displasia.jpg = Displasia foveolar de baixo grau na superfície do pólipo com transição abrupta (OMS, Tumores Digestivos)
+@subtipo Esporádico = o mais comum; associado a IBP (protrusão parietal) e mutação CTNNB1 >> Pólipo das glândulas fúndicas esporádico
+@subtipo Sindrômico (PAF / GAPPS) = múltiplos pólipos em pacientes jovens; GAPPS tem hiperplasia foveolar invertida >> Pólipo das glândulas fúndicas sindrômico
+@dif Alterações regenerativas por erosão = maturação superficial preservada e transição gradual, sem limite abrupto
+@dif Pólipo hiperplásico gástrico = fovéolas alongadas/tortuosas em estroma edematoso inflamado, geralmente em mucosa antral ou gastrite
+@incompativel invasão estromal; desmoplasia; células em anel de sinete = pólipo das glândulas fúndicas não é invasivo
+@incompativel mucosa antral exclusiva; metaplasia intestinal difusa = pólipos fúndicos surgem em mucosa oxíntica
+@nota? Pólipos esporádicos associados ao uso de IBP costumam regredir após suspensão do medicamento. Em pacientes jovens com múltiplos pólipos, considerar síndrome hereditária (PAF, GAPPS, MUTYH).
+## Diagnóstico
+Diagnóstico* : pólipo das glândulas fúndicas | pólipo das glândulas fúndicas com displasia foveolar de baixo grau | pólipo das glândulas fúndicas com displasia foveolar de alto grau | Outro (especificar)
+Localização : corpo gástrico | fundo gástrico | mucosa oxíntica não especificada
+Procedimento : biópsia endoscópica | polipectomia
+Displasia : Ausência de displasia | Displasia foveolar de baixo grau | Displasia foveolar de alto grau
+Margem : Margem livre | Margem comprometida | Margem não avaliável
+
+@id oms-estomago-polipo-hiperplasico
+@titulo Estômago · Pólipo hiperplásico gástrico
+@grupo Gastrointestinal
+@topo Estômago
+@who dig6
+@cap Sem protocolo CAP: OMS 6ª ed. (digestivo)
+@sinoptico nao
+@diag Estômago[ ({Localização})][, {Procedimento}] – {Diagnóstico}[. {Displasia}][. {Margem}].
+@micro [Sem displasia] <p>Cortes histológicos de mucosa gástrica revelam pólipo epitelial não neoplásico constituído por fovéolas gástricas marcadamente alongadas, tortuosas, ramificadas e por vezes cisticamente dilatadas, dispostas em lâmina própria expandida, edematosa e ricamente vascularizada. O estroma exibe infiltrado inflamatório {misto discreto a moderado|intenso com erosão superficial e tecido de granulação}{, com ocasionais feixes desorganizados de músculo liso|}. {Ausência de células globoides mucinosas|Presença de células mucinosas globoides reacionais sem atipia (sem caráter neoplásico)}.</p><p>Ausência de displasia e/ou malignidade nos cortes avaliados.</p>
+@micro [Com displasia focal] <p>Cortes histológicos de mucosa gástrica revelam pólipo hiperplásico com fovéolas alongadas, tortuosas e dilatadas em lâmina própria edematosa e inflamada, exibindo foco de displasia epitelial de {baixo grau|alto grau}{, sem evidência de invasão estromal| com foco de adenocarcinoma intramucoso}.</p><p>Mucosa adjacente com {gastrite crônica|gastropatia reativa química|gastrite atrófica}.</p>
+@essencial Pólipo com predomínio de glândulas/fovéolas alongadas e tortuosas revestidas por epitélio foveolar
+@essencial Lâmina própria edematosa e inflamada
+@desejavel Glândulas cisticamente dilatadas, erosões superficiais ou úlceras associadas
+@desejavel Pesquisa ativa de displasia (1-20%) ou carcinoma (2%), sobretudo em pólipos maiores que 10 mm
+@desejavel Células globoides distendidas nas fovéolas são reacionais: não confundir com carcinoma em anel de sinete
+@img est-hp-tipico.jpg = Fovéolas alongadas e tortuosas com dilatação cística em estroma edematoso inflamado (OMS, Tumores Digestivos)
+@subtipo Hiperplasia foveolar polipoide = lesão pequena (< 10 mm) com fovéolas alongadas e edema mínimo >> fovéolas alongadas em lâmina própria minimamente edematosa
+@subtipo Pólipo de prolapso mucoso = antro distal com vasos de parede espessada e feixes musculares da muscular da mucosa >> feixes musculares e vasos espessados
+@dif Pólipo das glândulas fúndicas = composto por cistos de glândulas oxínticas em mucosa oxíntica normal, sem estroma inflamado
+@dif Carcinoma em anel de sinete = células globoides de pólipo hiperplásico ficam confinadas ao epitélio foveolar sem atipia nem infiltração estromal
+@dif Displasia / adenoma foveolar = epitélio neoplásico estratificado com perda da maturação superficial
+@incompativel infiltração estromal por células isoladas atípicas = havendo invasão, relatar adenocarcinoma associado
+@nota? Pólipos hiperplásicos surgem sobre mucosa com injúria crônica (H. pylori, gastropatia química ou gastrite autoimune); lesões maiores de 10 mm exigem amostragem cuidadosa para excluir displasia focal.
+## Diagnóstico
+Diagnóstico* : pólipo hiperplásico gástrico | hiperplasia foveolar polipoide | pólipo hiperplásico com displasia focal | Outro (especificar)
+Localização : antro gástrico | corpo gástrico | fundo gástrico | cárdia | não especificada
+Procedimento : biópsia endoscópica | polipectomia | mucosectomia
+Displasia : Ausência de displasia | Displasia de baixo grau focal | Displasia de alto grau focal
+Margem : Margem livre | Margem comprometida | Margem não avaliável
+
+@id oms-estomago-displasia
+@titulo Estômago · Displasia gástrica
+@grupo Gastrointestinal
+@topo Estômago
+@who dig6
+@cap Sem protocolo CAP: OMS 6ª ed. (digestivo)
+@sinoptico nao
+@diag Estômago[ ({Localização})][, {Procedimento}] – {Diagnóstico}[ ({Subtipo})][. {Margem}].
+@micro [Baixo grau] <p>Cortes histológicos de mucosa gástrica revelam lesão neoplásica intraepitelial não invasiva, constituída por glândulas {tubulares ou vilosas (fenótipo intestinal) com núcleos alongados, pseudoestratificados e hipercromáticos, sem perda acentuada da polaridade|foveolares alongadas (fenótipo gástrico/foveolar) com capa apical de mucina neutra e núcleos basais a levemente estratificados|serrilhadas com projeções em árvore de Natal (fenótipo serrilhado)}. As figuras de mitose são {pouco frequentes|moderadas}, confinadas à porção basal/intermediária. A membrana basal está íntegra, sem evidência de invasão da lâmina própria.</p><p>Mucosa adjacente com {gastrite crônica atrófica e metaplasia intestinal|alterações não significativas}.</p>
+@micro [Alto grau] <p>Cortes histológicos de mucosa gástrica revelam neoplasia intraepitelial não invasiva de alto grau, caracterizada por acentuado desarranjo arquitetural (glândulas confluentes, ramificadas ou cribriformes) e atipia citológica acentuada, com perda da polaridade nuclear, núcleos arredondados a pleomórficos com nucléolos evidentes e mitoses frequentes em todos os níveis, por vezes atípicas. Fenótipo {intestinal|gástrico/foveolar|serrilhado|misto}.</p><p>A membrana basal está íntegra, sem invasão inequívoca da lâmina própria. {Mucosa adjacente com gastrite crônica atrófica e metaplasia intestinal|Não avaliável nos fragmentos}.</p>
+@essencial Lesão neoplásica intraepitelial inequívoca (polipoide ou não polipoide), sem evidência de invasão estromal
+@essencial Alterações citológicas e arquiteturais de baixo grau ou alto grau (alto grau = pTis)
+@essencial Fenótipo intestinal (MUC2+, CD10+, CDX2+) ou fenótipo foveolar com capa apical de mucina neutra (MUC5AC+)
+@desejavel OMS 6ª ed. unifica displasia gástrica e antigos adenomas intestinal e foveolar sob Displasia Gástrica
+@desejavel Diagnóstico de "indefinido para displasia" fica reservado para atipia insuficiente frente a inflamação/erosão ou amostra escassa
+@img est-displasia-baixo.jpg = Displasia gástrica de baixo grau (fenótipo intestinal): núcleos alongados pseudoestratificados com polaridade preservada (OMS, Tumores Digestivos)
+@img est-displasia-alto.jpg = Displasia gástrica de alto grau: glândulas complexas, perda da polaridade nuclear e nucléolos evidentes (OMS, Tumores Digestivos)
+@subtipo Intestinal = glândulas tubulovilosas com núcleos em charuto pseudoestratificados (MUC2+, CD10+, CDX2+) >> glândulas tubulares ou vilosas (fenótipo intestinal)
+@subtipo Foveolar (gástrico) = células cúbicas/colunares baixas com capa apical de mucina neutra (MUC5AC+) >> fovéolas alongadas (fenótipo gástrico/foveolar) com capa apical de mucina neutra
+@subtipo Serrilhado = projeções alongadas com contorno em árvore de Natal (MUC5AC+) >> glândulas serrilhadas com projeções em árvore de Natal
+@dif Atipia regenerativa / gastropatia reativa = transição gradual para a superfície/epitélio normal e preservação das quatro camadas celulares (capa apical, base da capa, citoplasma e núcleo)
+@dif Adenocarcinoma intramucoso (pT1a) = invasão da lâmina própria por células isoladas, glândulas fusionadas irregulares, brotamentos ou glândulas abortivas
+@incompativel invasão da lâmina própria; invasão da submucosa; células isoladas infiltrando estroma = havendo invasão, estadiar como adenocarcinoma (pT1a ou superior)
+@nota? Na biópsia endoscópica, o subdiagnóstico é frequente (ressecções endoscópicas subsequentes revelam alto grau ou carcinoma em parcela significativa dos casos). Recomenda-se correlação endoscópica e ressecção/vigilância conforme protocolo.
+## Diagnóstico
+Diagnóstico* : displasia gástrica de baixo grau | displasia gástrica de alto grau (pTis) | epitélio gástrico com atipias, indefinido para displasia | Outro (especificar)
+Subtipo : fenótipo intestinal | fenótipo gástrico (foveolar) | fenótipo serrilhado | fenótipo misto
+Localização : antro gástrico | corpo gástrico | fundo gástrico | cárdia | incisura angular | não especificada
+Procedimento : biópsia endoscópica | mucosectomia | dissecção endoscópica da submucosa (ESD)
+Margem : Margem livre | Margem comprometida | Margem não avaliável
+
+@id oms-estomago-adenoma-pilorico
+@titulo Estômago · Adenoma da glândula pilórica
+@grupo Gastrointestinal
+@topo Estômago
+@who dig6
+@cap Sem protocolo CAP: OMS 6ª ed. (digestivo)
+@sinoptico nao
+@diag Estômago[ ({Localização})][, {Procedimento}] – {Diagnóstico}[. {Displasia}][. {Margem}].
+@micro [Adenoma da glândula pilórica] <p>Cortes histológicos de mucosa gástrica revelam neoplasia epitelial polipoide não invasiva, constituída por glândulas densamente agrupadas de diferenciação pilórica/células mucosas do colo, revestidas por células cúbicas a colunares baixas com citoplasma amplo, claro a discretamente eosinofílico, de aspecto em vidro fosco, sem capa apical de mucina definida. Os núcleos são arredondados a ovoides, basais, com nucléolos inconspícuos.</p><p>O componente epitelial exibe {baixo grau citológico, sem perda de polaridade|áreas de alto grau com núcleos densos, perda de polaridade e aumento de mitoses (pTis)}. Lesão confinada à mucosa nos cortes avaliados.</p>
+@essencial Proliferação polipoide de glândulas densamente agrupadas do tipo pilórico/células mucosas do colo
+@essencial Citoplasma espumoso em vidro fosco, SEM capa apical de mucina definida
+@desejavel Positividade consistente para MUC6 (MUC5AC na superfície); IHQ de mucinas não é obrigatória em casos típicos
+@desejavel Associado frequentemente a gastrite autoimune com metaplasia pseudopilórica (ou síndromes como PAF/GAPPS/Lynch)
+@img est-pga.jpg = Adenoma da glândula pilórica: glândulas agrupadas com citoplasma em vidro fosco e ausência de capa apical de mucina (OMS, Tumores Digestivos)
+@dif Displasia/adenoma foveolar = apresenta capa apical de mucina neutra bem definida e MUC5AC difuso
+@dif Adenoma da glândula oxíntica = predomínio de células principais basofílicas e células parietais na mucosa profunda, sob epitélio foveolar normal
+@incompativel capa apical de mucina proeminente difusa = favorece fenótipo foveolar, não pilórico
+@incompativel invasão da submucosa = havendo invasão além da muscular da mucosa, classificar como adenocarcinoma associado
+@nota? Até metade dos casos pode conter focos de displasia de alto grau ou adenocarcinoma intramucoso; indica-se ressecção completa.
+## Diagnóstico
+Diagnóstico* : adenoma da glândula pilórica de baixo grau | adenoma da glândula pilórica de alto grau (pTis) | Outro (especificar)
+Localização : corpo gástrico | fundo gástrico | cárdia | antro gástrico | não especificada
+Procedimento : biópsia endoscópica | polipectomia | mucosectomia | ESD
+Displasia : Baixo grau | Alto grau (pTis)
+Margem : Margem livre | Margem comprometida | Margem não avaliável
+
+@id oms-estomago-adenoma-oxintico
+@titulo Estômago · Adenoma da glândula oxíntica
+@grupo Gastrointestinal
+@topo Estômago
+@who dig6
+@cap Sem protocolo CAP: OMS 6ª ed. (digestivo)
+@sinoptico nao
+@diag Estômago[ ({Localização})][, {Procedimento}] – {Diagnóstico}[. {Margem}].
+@micro [Adenoma da glândula oxíntica] <p>Cortes histológicos de mucosa gástrica oxíntica não atrófica revelam neoplasia intramucosa profunda, recoberta por epitélio foveolar normal, constituída por agregados densos de glândulas anastomosadas e ramificadas. As células neoplásicas exibem atipia citológica discreta e diferenciação predominante em células principais de citoplasma basofílico{, acompanhadas por células parietais dispersas na porção superficial|}. As mitoses são raras.</p><p>A interface com a mucosa adjacente é {expansiva (pushing), confinada à mucosa|com deslocamento mucoso tipo prolapso, sem infiltração estromal verdadeira}. Submucosa livre nos cortes avaliados.</p>
+@essencial Lesão intramucosa pequena em mucosa oxíntica, sem invasão da submucosa
+@essencial Células com atipia citonuclear discreta e diferenciação predominante em células principais (e menor proporção de parietais)
+@desejavel Positividade difusa e forte para ciclina D1 ajuda a distinguir de glândulas oxínticas normais em biópsias
+@desejavel MUC6 difuso+, pepsinogênio I+ (células principais) e H+/K+ ATPase+ (células parietais)
+@desejavel Quando invade a submucosa, passa a ser classificado como adenocarcinoma gástrico tipo glândula fúndica (GA-FG)
+@img est-oga.jpg = Adenoma da glândula oxíntica: glândulas profundas anastomosadas com predomínio de células principais basofílicas sob epitélio foveolar normal (OMS, Tumores Digestivos)
+@dif Adenocarcinoma gástrico tipo glândula fúndica (GA-FG) = invasão inequívoca da submucosa (não confundir com prolapso/interface expansiva)
+@dif Tumor neuroendócrino (NET) = embora OGA possa expressar sinaptofisina, cromogranina A é negativa e há diferenciação glandular oxíntica
+@dif Glândulas oxínticas normais = arquitetura preservada sem glândulas anastomosadas nem positividade difusa para ciclina D1
+@incompativel invasão da submucosa = havendo invasão submucosa, diagnosticar adenocarcinoma gástrico tipo glândula fúndica (GA-FG)
+@incompativel cromogranina A positiva difusa = sugere tumor neuroendócrino, não adenoma oxíntico
+@nota? O adenoma da glândula oxíntica (OGA) e o adenocarcinoma tipo glândula fúndica (GA-FG) formam um espectro contínuo; o divisor diagnóstico é o comprometimento da camada submucosa.
+## Diagnóstico
+Diagnóstico* : adenoma da glândula oxíntica | Outro (especificar)
+Localização : corpo gástrico | fundo gástrico | mucosa oxíntica não especificada
+Procedimento : biópsia endoscópica | polipectomia | mucosectomia | ESD
+Margem : Margem livre | Margem comprometida | Margem não avaliável
+
+@id oms-estomago-adenocarcinoma
+@titulo Estômago · Adenocarcinoma gástrico (OMS 6ª ed.)
+@grupo Gastrointestinal
+@topo Estômago
+@who dig6
+@cap Stomach 4.4.0.0 + OMS 6ª ed.
+@sinoptico nao
+@diag Estômago[ ({Localização})][, {Procedimento}] – {Subtipo OMS}[, {Grau}][. {Profundidade}][. {Margens}].
+@micro [Adenocarcinoma tubular / papilífero] <p>Cortes histológicos de mucosa/parede gástrica revelam neoplasia epitelial maligna infiltrando a lâmina própria{ e a submucosa| e a muscular própria| até a subserosa| até a serosa}, constituída por {glândulas tubulares irregulares e ramificadas|projeções papilíferas com eixos fibrovasculares}, revestidas por células colunares atípicas com núcleos pleomórficos e mitoses frequentes, em estroma desmoplásico. Trata-se de adenocarcinoma {tubular|papilífero} (tipo intestinal de Lauren), {de baixo grau (bem a moderadamente diferenciado)|de alto grau (pouco diferenciado)}.</p><p>Invasão linfovascular {não identificada|presente}. Invasão perineural {não identificada|presente}. {Margens cirúrgicas livres|Margem comprometida (__)}.</p>
+@micro [Carcinoma pouco coeso / anel de sinete] <p>Cortes histológicos de parede gástrica revelam neoplasia epitelial maligna infiltrando {a lâmina própria|a submucosa|a muscular própria|até a serosa}, constituída por células pouco coesas, isoladas e em pequenos cordões, {com predomínio (mais de 90%) de células em anel de sinete (vacúolo de mucina intracitoplasmático deslocando o núcleo)|com componente misto de células em anel de sinete e células pouco coesas sem anel de sinete|sem células em anel de sinete}, associadas a estroma {fibroso abundante (linite plástica)|discreto}.</p><p>Trata-se de carcinoma pouco coeso (tipo difuso de Lauren), sem gradação histológica aplicável. Invasão linfovascular {não identificada|presente}. Invasão perineural {não identificada|presente}.</p>
+@essencial Tumor epitelial maligno com diferenciação glandular (adenocarcinoma)
+@essencial Invasão inequívoca da lâmina própria ou de camadas mais profundas da parede gástrica
+@desejavel Estadiamento TNM 9ª ed.: epicentro > 20 mm distal à JEG = estadiar como câncer gástrico (<= 20 mm cruzando JEG = esôfago)
+@desejavel Em carcinoma pouco coeso, margens longitudinais < 40 mm podem exigir congelação pela extensão serosa oculta
+@desejavel Biomarcadores preditivos estabelecidos em doença avançada: HER2, MMR/MSI, PD-L1 (CPS) e Claudina-18.2 (positiva se >= 75% moderada/forte membranosa)
+@img est-adeno-tubular.jpg = Adenocarcinoma tubular gástrico: glândulas irregulares infiltrando estroma desmoplásico (OMS, Tumores Digestivos)
+@img est-adeno-pcc.jpg = Carcinoma pouco coeso com células em anel de sinete infiltrando a parede (OMS, Tumores Digestivos)
+@subtipo Tubular = glândulas tubulares irregulares/ramificadas (tipo intestinal de Lauren) >> glândulas tubulares irregulares e ramificadas
+@subtipo Papilífero = projeções papilíferas com eixos fibrovasculares >> projeções papilíferas com eixos fibrovasculares
+@subtipo Pouco coeso / anel de sinete = células isoladas/cordões; anel de sinete puro quando > 90% >> células pouco coesas, isoladas e em pequenos cordões
+@subtipo Mucinoso = lagos de mucina extracelular em mais de 50% do tumor >> glândulas e células flutuando em lagos de mucina extracelular (> 50%)
+@subtipo Com estroma linfoide (EBV) = sincícios sólidos em estroma rico em linfócitos (EBER+) >> lençóis sinciciais em denso estroma linfoide
+@subtipo Tipo glândula fúndica (GA-FG) = invasão da submucosa por glândulas oxínticas bem diferenciadas >> glândulas oxínticas bem diferenciadas invadindo a submucosa
+@dif Displasia de alto grau = restrita ao epitélio/glândulas pré-existentes, sem invasão da lâmina própria
+@dif Células globoides em pólipo hiperplásico = mucina intraepitelial benigna, sem atipia nem infiltração estromal
+@incompativel ausência de invasão da lâmina própria = sem invasão estromal, classificar como displasia de alto grau (pTis), não adenocarcinoma
+@nota? Recomenda-se avaliação imuno-histoquímica complementar de HER2, proteínas de reparo do DNA (MLH1, PMS2, MSH2, MSH6), PD-L1 (CPS) e Claudina-18.2 conforme indicação clínica.
+## Diagnóstico
+Diagnóstico* : adenocarcinoma gástrico | carcinoma pouco coeso gástrico | Outro (especificar)
+Subtipo OMS* : adenocarcinoma tubular | adenocarcinoma papilífero | carcinoma pouco coeso (com células em anel de sinete) | carcinoma com células em anel de sinete (>90%) | adenocarcinoma mucinoso | adenocarcinoma misto | carcinoma com estroma linfoide | adenocarcinoma tipo glândula fúndica (GA-FG) | carcinoma produtor de AFP | adenocarcinoma micropapilar | carcinoma sarcomatoide
+Grau : baixo grau (bem a moderadamente diferenciado) | alto grau (pouco diferenciado) | não aplicável (carcinoma pouco coeso)
+Localização : cárdia (>20 mm da JEG) | fundo | corpo | antro | piloro | estômago SOE
+Procedimento : biópsia endoscópica | mucosectomia / ESD | gastrectomia parcial | gastrectomia total
+Profundidade : mucosa (lâmina própria / muscular da mucosa - pT1a) | submucosa (pT1b) | muscular própria (pT2) | subserosa (pT3) | serosa / peritônio visceral (pT4a) | estruturas adjacentes (pT4b)
+Margens : Margens livres | Margem comprometida (especificar) | Margens não avaliáveis
 @id ampola-adenocarcinoma
 @titulo Ampola de Vater · Carcinoma
 @grupo Gastrointestinal
@@ -10160,6 +10341,6 @@ Especificar o marcador e os resultados (repetir até 20 vezes) (IHQ de PD-L1) : 
 ## Comentários
 Comentários : ___
 </script>
-<script src="entrada-3.0.7.js"></script>
+<script src="entrada-3.1.0.js"></script>
 </body>
 </html>

@@ -946,9 +946,13 @@ body.tutu-v2:not(.sepia-night) #laudo { background:#ffffff; border-color:transpa
 #exams button.exam-group { display:flex; align-items:center; gap:6px; width:100%; border:0 !important; background:transparent !important; box-shadow:none !important; color:var(--muted) !important; text-align:left; cursor:pointer; border-radius:6px; }
 #exams button.exam-group:hover { color:var(--text); }
 #exams .exam-seta { display:inline-block; transition:transform .15s; font-size:10px; }
-#exams .exam-bloco:not(.fechado) .exam-seta, #exams.buscando .exam-seta { transform:rotate(90deg); }
+#exams .exam-bloco:not(.fechado) > .exam-group .exam-seta, #exams .exam-sub-bloco:not(.fechado) > .exam-subgroup .exam-seta, #exams.buscando .exam-seta { transform:rotate(90deg); }
 #exams .exam-n { margin-left:auto; font-weight:400; opacity:.6; letter-spacing:0; }
-#exams:not(.buscando) .exam-bloco.fechado > .exam { display:none; }
+#exams:not(.buscando) .exam-bloco.fechado > .exam, #exams:not(.buscando) .exam-bloco.fechado > .exam-sub-bloco, #exams:not(.buscando) .exam-sub-bloco.fechado > .exam { display:none; }
+#exams .exam-sub-bloco { display:flex; flex-direction:column; padding-left:10px; }
+#exams .exam-sub-bloco[hidden] { display:none; }
+#exams button.exam-subgroup { display:flex; align-items:center; gap:6px; width:100%; border:0 !important; background:transparent !important; box-shadow:none !important; color:var(--muted) !important; text-align:left; cursor:pointer; border-radius:6px; padding:5px 8px 3px; font-family:var(--f-label); font-weight:600; font-size:11px; letter-spacing:.04em; }
+#exams button.exam-subgroup:hover { color:var(--text); }
 #v2Pilulas:not(:has(> :not([hidden]))) { display:none; }
 #tutuApp.v2-sem-lateral #rightTabIA { display:none !important; }
 #tutuApp.v2-sem-lateral #v2Lupa { display:flex; align-items:center; justify-content:center; min-height:36px; margin-top:6px; border-radius:10px; background:var(--paper); border:1px solid var(--line); padding:0; }
