@@ -967,6 +967,28 @@ body.tutu-v2, .tutu-v2 #tutuApp, .tutu-v2 button, .tutu-v2 input, .tutu-v2 selec
 #v2Lupa b { display:inline-flex; vertical-align:middle; }
 #tutuApp:not(.right-mini) #v2Lupa .v2-calc-ico { width:15px; height:15px; }
 
+#tutuApp.left-mini:not(.left-peek) .v2-left-head #maskGlossBtn { display:none; }
+#maskGlossBtn { flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; padding:0; border-radius:8px; }
+dialog.mask-gloss-dialog { width:min(1080px,94vw); max-height:88vh; padding:0; border:1px solid var(--line); border-radius:14px; background:var(--paper); color:var(--text); box-shadow:0 24px 60px rgba(0,0,0,.22); }
+dialog.mask-gloss-dialog[open] { display:flex; flex-direction:column; }
+dialog.mask-gloss-dialog::backdrop { background:rgba(15,18,26,.42); backdrop-filter:blur(2px); }
+.mask-gloss-head { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:14px 18px; border-bottom:1px solid var(--line); }
+.mask-gloss-head h2 { margin:0; font-size:17px; }
+.mask-gloss-count { font-size:12px; color:var(--muted); }
+#maskGlossSearch { flex:1 1 240px; min-width:180px; padding:7px 11px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--text); }
+.mask-gloss-tabs { display:flex; flex-wrap:wrap; gap:6px; padding:10px 18px; border-bottom:1px solid var(--line); background:var(--bg); }
+.mask-gloss-tab { padding:4px 10px; font-size:12px; border-radius:999px; border:1px solid var(--line); background:var(--paper); color:var(--text); cursor:pointer; }
+.mask-gloss-tab.on { background:var(--text); color:var(--paper); border-color:var(--text); }
+.mask-gloss-body { overflow-y:auto; padding:14px 18px 20px; display:flex; flex-direction:column; gap:16px; }
+.mask-gloss-gtitle { margin:0 0 8px; font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
+.mask-gloss-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:10px; }
+.mask-gloss-card { border:1px solid var(--line); border-radius:10px; padding:10px 12px; background:var(--bg); }
+.mask-gloss-card.mask-gloss-wide { grid-column:1 / -1; }
+.mask-gloss-card h4 { margin:0 0 8px; font-size:13px; font-weight:700; color:var(--text); }
+.mask-gloss-items { display:flex; flex-direction:column; gap:3px; }
+.mask-gloss-item { text-align:left; border:0; background:transparent; color:var(--text); padding:5px 7px; border-radius:6px; font-size:13px; cursor:pointer; line-height:1.3; }
+.mask-gloss-item:hover, .mask-gloss-item.on { background:color-mix(in srgb, var(--accent, #2f6f8f) 14%, transparent); font-weight:600; }
+
 /* O que só existe aqui: lacunas na folha, sincronia e tela de entrada. Usa os tokens e os tamanhos da casca. */
 .app:not(#tutuApp) { visibility:hidden; }
 #laudo .gap { cursor:pointer; border-radius:6px; padding:0 5px; margin:0 1px; background:#f2ecfa; color:#5b3e8c; box-shadow:inset 0 -1px 0 #b9a3e3; -webkit-box-decoration-break:clone; box-decoration-break:clone; transition:background .15s ease; }
