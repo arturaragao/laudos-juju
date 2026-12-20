@@ -1,6 +1,6 @@
-/* Gerado pelo build: não editar. Versão 3.2.0. */
-const CACHE = "laudos-juju-v3.2.0";
-const SHELL = ["index.html","app-3.2.0.js","app-3.2.0.css","plataforma-3.2.0.js","entrada-3.2.0.js","manifest.webmanifest","icones/laudos-juju-192.png","icones/laudos-juju-512.png","icones/laudos-juju-maskable-512.png","icones/laudos-juju.svg"];
+/* Gerado pelo build: não editar. Versão 3.3.0. */
+const CACHE = "laudos-juju-v3.3.0";
+const SHELL = ["index.html","app-3.3.0.js","app-3.3.0.css","plataforma-3.3.0.js","entrada-3.3.0.js","manifest.webmanifest","icones/laudos-juju-192.png","icones/laudos-juju-512.png","icones/laudos-juju-maskable-512.png","icones/laudos-juju.svg"];
 // Tudo ou nada: se um arquivo falhar, esta versão não instala e a anterior continua inteira.
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {

@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="app-3.2.0.css">
+<link rel="stylesheet" href="app-3.3.0.css">
 <style>html{background:#faf5f7}html.noite{background:#17131a}#entradaDemora{animation:demora 0s 12s both}@keyframes demora{from{visibility:hidden}to{visibility:visible}}</style>
 </head>
 <body>
@@ -2379,14 +2379,37 @@ Diagnóstico* : Necrose, soe | Outro (especificar)
 @titulo Estômago · Neoplasia maligna indiferenciada
 @grupo Gastrointestinal
 @topo Estômago
-@cap Sem protocolo CAP: máscara importada de Microscopia.md
-@who nenhum
+@cap Stomach 4.4.0.0 + OMS 6ª ed. (inclui máscara original de Microscopia.md)
+@who dig6
 @sinoptico nao
-@diag Estômago – {Diagnóstico}.
-@micro <p>Cortes histológicos revelam neoplasia composta por blocos compostos de células de médio a grande porte, citoplasma eosinofílico e núcleo pleomórfico, vesiculosos, por vezes com nucléolo visível. O índice mitótico é alto. De permeio, há áreas de hemorragia e necrose. A neoplasia infiltra a parede gástrica e baço. Linfonodos livres de neoplasia. Baço com neoplasia. Margem do pâncreas livre.</p>
-@nota? A neoplasia está localizada retrogástrica, infiltrado a parede gástrica. A presença de componente de Lipossarcoma bem diferenciado em algumas das amostragem pode indicar tratar-se de LIPOSSARCOMA DESDIFERENCIADO. Estudo imuno-histoquímico está indicado para melhor caracterização. Margens cirúrgicas comprometidas.
+@diag Estômago[ ({Localização})][, {Procedimento}] – {Diagnóstico}[. {Padrão}][. {Painel SWI-SNF}][. {Margens}].
+@micro [Padrão original (retrogástrica / pleomórfica)] <p>Cortes histológicos revelam neoplasia composta por blocos compostos de células de médio a grande porte, citoplasma eosinofílico e núcleo pleomórfico, vesiculosos, por vezes com nucléolo visível. O índice mitótico é alto. De permeio, há áreas de hemorragia e necrose. A neoplasia infiltra a parede gástrica e baço. Linfonodos livres de neoplasia. Baço com neoplasia. Margem do pâncreas livre.</p>
+@micro [Carcinoma indiferenciado (OMS)] <p>Cortes histológicos de parede gástrica revelam neoplasia epitelial maligna composta por lençóis sólidos ou pouco coesos de células poligonais anaplásicas grandes a médias, com {frequentes células gigantes tumorais pleomórficas multinucleadas|raras células gigantes tumorais}, extensas áreas de necrose e estroma {fibroso|mixoide|mucinoso}. {Em amostragem ampla identifica-se componente glandular menor focal.|Ausência de diferenciação glandular ou escamosa nos cortes avaliados.} A neoplasia infiltra {a submucosa|a muscular própria|até a subserosa|até a serosa|estruturas adjacentes (__)}.</p><p>Invasão linfovascular {não identificada|presente}. Invasão perineural {não identificada|presente}. {Margens cirúrgicas livres|Margem comprometida (__)}.</p>
+@micro [Padrão rabdoide / sarcomatoide (OMS)] <p>Cortes histológicos de parede gástrica revelam neoplasia maligna pouco coesa com predomínio de {células de fenótipo rabdoide, com citoplasma eosinofílico excêntrico, núcleos vesiculosos grandes, macronucléolos proeminentes e ocasionais células binucleadas ou multinucleadas|células fusiformes anaplásicas em fascículos (morfologia sarcomatoide)|células anaplásicas permeadas por células gigantes tipo osteoclasto não neoplásicas}, acompanhada de necrose tumoral abundante. Imuno-histoquímica evidencia {pan-citoqueratina focal/variável, EMA positivo e vimentina positiva (dot-like perinuclear)|perda nuclear de SMARCA4 (BRG1) / SMARCB1 (INI1) com controle interno positivo}.</p>
+@essencial Carcinoma gástrico com células epiteliais malignas sem evidência histológica específica de diferenciação
+@desejavel Amostragem extensa para pesquisar componente glandular menor (sugere desdiferenciação)
+@desejavel Painel IHQ: pan-citoqueratina (variável), EMA (útil se pobre em queratina), vimentina (dot-like perinuclear) e proteínas SWI/SNF (SMARCB1/INI1, SMARCA4/BRG1, SMARCA2, ARID1A)
+@desejavel Avaliar associação possível com deficiência de MMR ou EBV quando houver perda de SWI/SNF
+@img est-indif-rabdoide.jpg = Padrão rabdoide com núcleos vesiculosos aumentados e macronucléolos proeminentes (OMS, Tumores Digestivos)
+@img est-indif-celulas-gigantes.jpg = Padrão sólido indiferenciado com células gigantes tumorais multinucleadas (OMS, Tumores Digestivos)
+@img est-indif-perda-smarca4.jpg = Perda nuclear de SMARCA4 (BRG1) com controle interno positivo em linfócitos (OMS, Tumores Digestivos)
+@subtipo Rabdoide = células eosinofílicas excêntricas, frequentemente bi/multinucleadas com macronucléolos >> padrão rabdoide com núcleos vesiculosos e macronucléolos
+@subtipo Sarcomatoide fusiforme = padrão raro com células alongadas anaplásicas >> fascículos de células fusiformes anaplásicas
+@subtipo Com células gigantes tipo osteoclasto = células gigantes não neoplásicas permeando o tumor >> células gigantes tipo osteoclasto não neoplásicas
+@dif Carcinoma associado ao EBV com estroma linfoide = padrão sincicial em denso infiltrado linfocitário; pode sobrepor-se a perda de SWI/SNF
+@dif Linfomas agressivos (incluindo anaplásico de grandes células) = sem diferenciação epitelial nem marcação por pan-citoqueratina/EMA
+@dif Melanoma metastático = excluir diante de células pleomórficas/rabdoides com macronucléolos
+@dif Neoplasias de células germinativas = considerar no diferencial de lençóis anaplásicos pleomórficos
+@dif Sarcomas com morfologia epitelioide = atenção à positividade para vimentina e perda de SWI/SNF; pesquisar EMA/pan-citoqueratina e foco glandular
+@incompativel diferenciação glandular ou escamosa extensa e dominante = classificar como adenocarcinoma ou carcinoma de células escamosas/adenoescamoso conforme o padrão
+@nota? A neoplasia está localizada retrogástrica, infiltrado a parede gástrica. A presença de componente de Lipossarcoma bem diferenciado em algumas das amostragem pode indicar tratar-se de LIPOSSARCOMA DESDIFERENCIADO. Estudo imuno-histoquímico está indicado para melhor caracterização. Margens cirúrgicas comprometidas. (Complemento OMS: carcinoma indiferenciado gástrico é raro [~0,2%, homens, média 60 anos], altamente agressivo, com maioria indo a óbito em 1 ano; termos aceitos: carcinoma anaplásico e pleomórfico; termo não recomendado: carcinoma de células gigantes. Avaliar estádio, SWI/SNF e genótipo.)
 ## Diagnóstico
-Diagnóstico* : Neoplasia maligna indiferenciada | Outro (especificar)
+Diagnóstico* : Neoplasia maligna indiferenciada | carcinoma indiferenciado gástrico (SOE) | carcinoma anaplásico | carcinoma pleomórfico | Outro (especificar)
+Padrão : clássico (sólido/pouco coeso com células gigantes tumorais) | rabdoide | fusiforme sarcomatoide | com células gigantes tipo osteoclasto (não neoplásicas) | com componente glandular menor focal
+Localização : envolvimento difuso (> 1 região) | cárdia / proximal | corpo | fundo | antro | retrogástrica (infiltrando parede) | não especificada
+Procedimento : biópsia endoscópica | gastrectomia parcial | gastrectomia total | ressecção ampliada
+Painel SWI-SNF : perda de SMARCA4 (BRG1) | perda de SMARCB1 (INI1) | perda de SMARCA2 / ARID1A | SWI/SNF preservado | não realizado
+Margens : Margens livres | Margem comprometida (especificar) | Margens não avaliáveis
 @id mic-estomago-tumor-estromal-gastrointestinal
 @titulo Estômago · Tumor estromal gastrointestinal
 @grupo Gastrointestinal
@@ -5715,38 +5738,270 @@ Margem : Margem livre | Margem comprometida | Margem não avaliável
 @cap Stomach 4.4.0.0 + OMS 6ª ed.
 @sinoptico nao
 @diag Estômago[ ({Localização})][, {Procedimento}] – {Subtipo OMS}[, {Grau}][. {Profundidade}][. {Margens}].
-@micro [Adenocarcinoma tubular / papilífero] <p>Cortes histológicos de mucosa/parede gástrica revelam neoplasia epitelial maligna infiltrando a lâmina própria{ e a submucosa| e a muscular própria| até a subserosa| até a serosa}, constituída por {glândulas tubulares irregulares e ramificadas|projeções papilíferas com eixos fibrovasculares}, revestidas por células colunares atípicas com núcleos pleomórficos e mitoses frequentes, em estroma desmoplásico. Trata-se de adenocarcinoma {tubular|papilífero} (tipo intestinal de Lauren), {de baixo grau (bem a moderadamente diferenciado)|de alto grau (pouco diferenciado)}.</p><p>Invasão linfovascular {não identificada|presente}. Invasão perineural {não identificada|presente}. {Margens cirúrgicas livres|Margem comprometida (__)}.</p>
+@micro [Adenocarcinoma tubular / papilífero] <p>Cortes histológicos de mucosa/parede gástrica revelam neoplasia epitelial maligna infiltrando a lâmina própria{ e a submucosa| e a muscular própria| até a subserosa| até a serosa}, constituída por {glândulas tubulares irregulares e ramificadas|glândulas anastomosadas e espiculadas (padrão crawling)|projeções papilíferas com eixos fibrovasculares|lençóis sólidos com mínima formação tubular (padrão sólido)}, revestidas por células colunares atípicas com núcleos pleomórficos e mitoses frequentes, em estroma desmoplásico. Trata-se de adenocarcinoma {tubular|papilífero} (tipo intestinal de Lauren), {de baixo grau (bem a moderadamente diferenciado)|de alto grau (pouco diferenciado)}.</p><p>Invasão linfovascular {não identificada|presente}. Invasão perineural {não identificada|presente}. {Margens cirúrgicas livres|Margem comprometida (__)}.</p>
 @micro [Carcinoma pouco coeso / anel de sinete] <p>Cortes histológicos de parede gástrica revelam neoplasia epitelial maligna infiltrando {a lâmina própria|a submucosa|a muscular própria|até a serosa}, constituída por células pouco coesas, isoladas e em pequenos cordões, {com predomínio (mais de 90%) de células em anel de sinete (vacúolo de mucina intracitoplasmático deslocando o núcleo)|com componente misto de células em anel de sinete e células pouco coesas sem anel de sinete|sem células em anel de sinete}, associadas a estroma {fibroso abundante (linite plástica)|discreto}.</p><p>Trata-se de carcinoma pouco coeso (tipo difuso de Lauren), sem gradação histológica aplicável. Invasão linfovascular {não identificada|presente}. Invasão perineural {não identificada|presente}.</p>
+@micro [Adenocarcinoma mucinoso / misto] <p>Cortes histológicos de parede gástrica revelam neoplasia epitelial maligna infiltrando {a submucosa|a muscular própria|até a subserosa|até a serosa}, constituída por {glândulas/tiras epiteliais flutuando em lagos de mucina extracelular (> 50% do tumor, mucinoso tipo diferenciado)|células isoladas/anéis de sinete flutuando em lagos de mucina extracelular (> 50% do tumor, mucinoso tipo indiferenciado)|dois componentes distintos: glandular (tubular/papilífero) e pouco coeso/anel de sinete (adenocarcinoma misto)}.</p><p>Invasão linfovascular {não identificada|presente}. Invasão perineural {não identificada|presente}. {Margens cirúrgicas livres|Margem comprometida (__)}.</p>
+@micro [Subtipos raros OMS] <p>Cortes histológicos de parede gástrica revelam neoplasia epitelial maligna infiltrando {a lâmina própria|a submucosa|a muscular própria|até a serosa}, caracterizada por {lençóis/sincícios de células poligonais imersos em denso infiltrado linfocitário intraepitelial (carcinoma com estroma linfoide)|células poligonais eosinofílicas semelhantes a hepatócitos (hepatoide)|glândulas colunares com citoplasma claro rico em glicogênio (diferenciação enteroblástica)|pequenos ninhos sem eixo fibrovascular em espaços claros com polaridade invertida (micropapilar)|glândulas oxínticas anastomosadas invadindo a submucosa (tipo glândula fúndica / GA-FG)|componente epitelial e sarcomatoide (carcinossarcoma)}.</p><p>Invasão linfovascular {não identificada|presente}. Invasão perineural {não identificada|presente}. {Margens cirúrgicas livres|Margem comprometida (__)}.</p>
 @essencial Tumor epitelial maligno com diferenciação glandular (adenocarcinoma)
 @essencial Invasão inequívoca da lâmina própria ou de camadas mais profundas da parede gástrica
 @desejavel Estadiamento TNM 9ª ed.: epicentro > 20 mm distal à JEG = estadiar como câncer gástrico (<= 20 mm cruzando JEG = esôfago)
+@desejavel Gradação em 2 níveis (baixo/alto grau) aplica-se apenas aos subtipos tubular e papilífero
 @desejavel Em carcinoma pouco coeso, margens longitudinais < 40 mm podem exigir congelação pela extensão serosa oculta
 @desejavel Biomarcadores preditivos estabelecidos em doença avançada: HER2, MMR/MSI, PD-L1 (CPS) e Claudina-18.2 (positiva se >= 75% moderada/forte membranosa)
-@img est-adeno-tubular.jpg = Adenocarcinoma tubular gástrico: glândulas irregulares infiltrando estroma desmoplásico (OMS, Tumores Digestivos)
-@img est-adeno-pcc.jpg = Carcinoma pouco coeso com células em anel de sinete infiltrando a parede (OMS, Tumores Digestivos)
+@desejavel Pós-EMR/ESD (JGCA): diferenciado tolera intramucoso ulcerado ou submucoso até 30 mm (margem vertical e LVI negativas); indiferenciado só intramucoso sem úlcera até 20 mm (margens e LVI negativas)
+@desejavel IHQ dirigida em subtipos específicos: EBER (ISH) no carcinoma com estroma linfoide; AFP, SALL4 e claudina-6 nos produtores de AFP/hepatoide/enteroblástico; E-caderina no componente pouco coeso do misto
+@img est-adeno-tubular.jpg = Adenocarcinoma tubular gástrico: glândulas irregulares com restos necróticos luminais infiltrando estroma desmoplásico (OMS, Tumores Digestivos)
+@img est-adeno-pcc.jpg = Carcinoma pouco coeso com células em anel de sinete em camadas na lâmina própria (OMS, Tumores Digestivos)
+@img est-adeno-misto-ecad.jpg = Adenocarcinoma misto: perda seletiva de E-caderina no componente pouco coeso com preservação no tubular (OMS, Tumores Digestivos)
 @subtipo Tubular = glândulas tubulares irregulares/ramificadas (tipo intestinal de Lauren) >> glândulas tubulares irregulares e ramificadas
+@subtipo Tubular (padrão crawling) = glândulas anastomosadas, abortivas e espiculadas (RHOA, CLDN18::ARHGAP) >> glândulas anastomosadas e espiculadas (padrão crawling)
+@subtipo Tubular sólido (pouco diferenciado) = ilhas sólidas com mínima formação glandular (por1) >> lençóis sólidos com mínima formação tubular
 @subtipo Papilífero = projeções papilíferas com eixos fibrovasculares >> projeções papilíferas com eixos fibrovasculares
 @subtipo Pouco coeso / anel de sinete = células isoladas/cordões; anel de sinete puro quando > 90% >> células pouco coesas, isoladas e em pequenos cordões
-@subtipo Mucinoso = lagos de mucina extracelular em mais de 50% do tumor >> glândulas e células flutuando em lagos de mucina extracelular (> 50%)
+@subtipo Mucinoso = lagos de mucina extracelular em mais de 50% do tumor (diferenciado ou indiferenciado) >> glândulas e células flutuando em lagos de mucina extracelular (> 50%)
+@subtipo Misto = dois ou mais componentes distintos (ex.: tubular/papilífero + PCC/SRCC); relatar todos >> dois componentes distintos: glandular (tubular/papilífero) e pouco coeso/anel de sinete
 @subtipo Com estroma linfoide (EBV) = sincícios sólidos em estroma rico em linfócitos (EBER+) >> lençóis sinciciais em denso estroma linfoide
+@subtipo Produtor de AFP (hepatoide / enteroblástico) = células eosinofílicas tipo hepatócito ou claras tipo intestino fetal (AFP/SALL4/claudina-6+) >> células poligonais eosinofílicas ou glândulas claras fetais
+@subtipo Micropapilar = aglomerados sem eixo fibrovascular com polaridade invertida (inside-out) >> pequenos ninhos sem eixo fibrovascular em espaços claros com polaridade invertida
 @subtipo Tipo glândula fúndica (GA-FG) = invasão da submucosa por glândulas oxínticas bem diferenciadas >> glândulas oxínticas bem diferenciadas invadindo a submucosa
+@subtipo Sarcomatoide (carcinossarcoma) = componente de adenocarcinoma e componente sarcomatoide >> componente epitelial e sarcomatoide
 @dif Displasia de alto grau = restrita ao epitélio/glândulas pré-existentes, sem invasão da lâmina própria
 @dif Células globoides em pólipo hiperplásico = mucina intraepitelial benigna, sem atipia nem infiltração estromal
+@dif Metaplasia intestinal / hiperplasia foveolar = sem arquitetura anastomosada/crawling nem atipia estrutural (pegadinha em biópsia frente a tubular bem diferenciado)
+@dif Adenoma da glândula oxíntica (OGA) / deslocamento submucoso = sem invasão verdadeira da submucosa (cuidado com prolapso de glândulas não neoplásicas)
+@dif Carcinoma neuroendócrino (NEC) / CEC = excluir por IHQ frente a adenocarcinoma tubular sólido
+@dif Carcinoma hepatocelular metastático = negativo para SALL4 e claudina-6 (diferencia de adenocarcinoma hepatoide gástrico primário)
 @incompativel ausência de invasão da lâmina própria = sem invasão estromal, classificar como displasia de alto grau (pTis), não adenocarcinoma
-@nota? Recomenda-se avaliação imuno-histoquímica complementar de HER2, proteínas de reparo do DNA (MLH1, PMS2, MSH2, MSH6), PD-L1 (CPS) e Claudina-18.2 conforme indicação clínica.
+@incompativel glândulas deslocadas benignas na submucosa sem atipia = deslocamento mucoso/prolapso não é invasão submucosa (não estadiar como pT1b nem GA-FG)
+@nota? Recomenda-se avaliação imuno-histoquímica complementar de HER2, proteínas de reparo do DNA (MLH1, PMS2, MSH2, MSH6), PD-L1 (CPS) e Claudina-18.2 conforme indicação clínica. Painel com MMR, p53, E-caderina e ISH para EBER permite aproximar os subtipos moleculares do TCGA (EBV, MSI, GS, CIN).
 ## Diagnóstico
 Diagnóstico* : adenocarcinoma gástrico | carcinoma pouco coeso gástrico | Outro (especificar)
-Subtipo OMS* : adenocarcinoma tubular | adenocarcinoma papilífero | carcinoma pouco coeso (com células em anel de sinete) | carcinoma com células em anel de sinete (>90%) | adenocarcinoma mucinoso | adenocarcinoma misto | carcinoma com estroma linfoide | adenocarcinoma tipo glândula fúndica (GA-FG) | carcinoma produtor de AFP | adenocarcinoma micropapilar | carcinoma sarcomatoide
+Subtipo OMS* : adenocarcinoma tubular | adenocarcinoma tubular (padrão crawling) | adenocarcinoma tubular sólido (pouco diferenciado) | adenocarcinoma papilífero | carcinoma pouco coeso (com células em anel de sinete) | carcinoma com células em anel de sinete (>90%) | adenocarcinoma mucinoso | adenocarcinoma mucinoso (tipo diferenciado) | adenocarcinoma mucinoso (tipo indiferenciado) | adenocarcinoma misto | carcinoma com estroma linfoide | adenocarcinoma tipo glândula fúndica (GA-FG) | carcinoma produtor de AFP | adenocarcinoma hepatoide | adenocarcinoma com diferenciação enteroblástica | adenocarcinoma micropapilar | carcinoma sarcomatoide
 Grau : baixo grau (bem a moderadamente diferenciado) | alto grau (pouco diferenciado) | não aplicável (carcinoma pouco coeso)
 Localização : cárdia (>20 mm da JEG) | fundo | corpo | antro | piloro | estômago SOE
 Procedimento : biópsia endoscópica | mucosectomia / ESD | gastrectomia parcial | gastrectomia total
+Macroscopia (Tipo 0 / Borrmann) : Tipo 0-I (protruso) | Tipo 0-IIa (levemente elevado) | Tipo 0-IIb (plano) | Tipo 0-IIc (deprimido) | Tipo 0-III (escavado) | Borrmann 1 (polipoide) | Borrmann 2 (ulcerado com bordas elevadas) | Borrmann 3 (ulcerado infiltrativo) | Borrmann 4 (difusamente infiltrativo / linite plástica) | Borrmann 5 (inclassificável) | não informada
 Profundidade : mucosa (lâmina própria / muscular da mucosa - pT1a) | submucosa (pT1b) | muscular própria (pT2) | subserosa (pT3) | serosa / peritônio visceral (pT4a) | estruturas adjacentes (pT4b)
+Invasão linfovascular : Não identificada | Presente | Não avaliável
+Invasão perineural : Não identificada | Presente | Não avaliável
+Resposta ao tratamento (TRG) : Sem neoadjuvância | Resposta completa | Resposta quase completa / parcial | Ausente / mínima | Não avaliável
+Margens : Margens livres | Margem comprometida (especificar) | Margens não avaliáveis
+
+@id oms-estomago-carcinoma-escamoso
+@titulo Estômago · Carcinoma de células escamosas
+@grupo Gastrointestinal
+@topo Estômago
+@who dig6
+@cap Stomach 4.4.0.0 + OMS 6ª ed.
+@sinoptico nao
+@diag Estômago[ ({Localização})][, {Procedimento}] – {Diagnóstico}[, {Grau}][. {Profundidade}][. {Margens}].
+@micro [CEC convencional] <p>Cortes histológicos de parede gástrica revelam neoplasia epitelial maligna infiltrativa, constituída por lençóis e ninhos sólidos de células escamosas (tipo queratinócito) com citoplasma eosinofílico, núcleos pleomórficos e vesiculosos e {pontes intercelulares e queratinização com formação de pérolas córneas (padrão queratinizante)|ausência de queratinização evidente (padrão não queratinizante)}, {associados a áreas de necrose tumoral|sem necrose extensa}. {Há alterações adenoides ou microcísticas focais no interior dos ninhos escamosos, sem formação de glândulas verdadeiras.|Não se identifica componente glandular nem outro tipo histológico nos cortes amplamente amostrados.} A neoplasia infiltra {a lâmina própria|a submucosa|a muscular própria|até a subserosa|até a serosa}.</p><p>Invasão linfovascular {não identificada|presente}. Invasão perineural {não identificada|presente}. {Margens cirúrgicas livres|Margem comprometida (__)}.</p>
+@micro [CEC verrucoso] <p>Cortes histológicos de mucosa/parede gástrica revelam neoplasia escamosa queratinizante muito bem diferenciada, com atipia citológica mínima, exibindo projeções papilíferas superficiais grosseiras e crescimento bulboso em profundidade. Ausência de componente de adenocarcinoma ou de outro tipo histológico nos cortes avaliados.</p><p>{Margens cirúrgicas livres|Margem comprometida (__)}.</p>
+@essencial Evidência histológica de diferenciação escamosa (células tipo queratinócito com pontes intercelulares e/ou queratinização)
+@essencial Comprovação inequívoca de invasão
+@desejavel Amostragem exaustiva para excluir componente de adenocarcinoma ou outro tipo histológico
+@desejavel Exclusão de extensão distal de CEC esofágico e de metástase de CEC de outro órgão
+@img est-cec-queratinizante.jpg = CEC queratinizante bem diferenciado com pérolas córneas (OMS, Tumores Digestivos)
+@img est-cec-nao-queratinizante.jpg = CEC não queratinizante em ninhos e trabéculas infiltrando a parede gástrica (OMS, Tumores Digestivos)
+@img est-cec-adenoide-microcistico.jpg = Alteração adenoide/microcística em CEC puro: não qualifica como carcinoma adenoescamoso (OMS, Tumores Digestivos)
+@subtipo Queratinizante = ninhos escamosos com pérolas córneas e/ou queratinização focal >> células escamosas com queratinização e pérolas córneas
+@subtipo Não queratinizante = ninhos e trabéculas sem pérolas córneas >> células escamosas sem queratinização evidente
+@subtipo Verrucoso (80510/3) = queratinizante muito bem diferenciado, atipia mínima, projeções papilíferas grosseiras e crescimento bulboso >> projeções papilíferas grosseiras e crescimento bulboso
+@dif Carcinoma adenoescamoso gástrico = exige componente verdadeiro de adenocarcinoma (>= 25%); alteração adenoide/microcística em CEC puro não basta
+@dif Extensão distal de CEC esofágico = correlação endoscópica/macroscópica com junção esofagogástrica e esôfago distal
+@dif Metástase de CEC de outro órgão = exclusão clínico-radiológica desejável antes de firmar primário gástrico
+@incompativel componente de adenocarcinoma >= 25% = classificar como carcinoma adenoescamoso gástrico
+@incompativel extensão contígua de CEC primário do esôfago = estadiar como carcinoma de esôfago
+@nota? Neoplasia primária rara (0,04-0,5% dos cânceres gástricos), geralmente diagnosticada em estádio avançado, com disseminação hepática frequente e comportamento aparentemente mais agressivo que o adenocarcinoma no mesmo estádio.
+## Diagnóstico
+Diagnóstico* : carcinoma de células escamosas gástrico | carcinoma de células escamosas verrucoso | Outro (especificar)
+Padrão / Subtipo : queratinizante | não queratinizante | com alteração adenoide/microcística | verrucoso (80510/3)
+Grau : bem diferenciado | moderadamente diferenciado | pouco diferenciado | não aplicável (verrucoso)
+Localização : terço superior | terço médio | terço inferior | não especificada
+Procedimento : biópsia endoscópica | gastrectomia parcial | gastrectomia total | mucosectomia / ESD
+Profundidade : lâmina própria (pT1a) | submucosa (pT1b) | muscular própria (pT2) | subserosa (pT3) | serosa / peritônio visceral (pT4a) | estruturas adjacentes (pT4b)
+Margens : Margens livres | Margem comprometida (especificar) | Margens não avaliáveis
+
+@id oms-estomago-carcinoma-adenoescamoso
+@titulo Estômago · Carcinoma adenoescamoso
+@grupo Gastrointestinal
+@topo Estômago
+@who dig6
+@cap Stomach 4.4.0.0 + OMS 6ª ed.
+@sinoptico nao
+@diag Estômago[ ({Localização})][, {Procedimento}] – {Diagnóstico}[. {Proporção}][. {Profundidade}][. {Margens}].
+@micro [Adenoescamoso clássico] <p>Cortes histológicos de parede gástrica revelam neoplasia epitelial maligna bifásica, constituída por componentes distintos de adenocarcinoma {tubular bem diferenciado|moderadamente diferenciado|pouco diferenciado|com células caliciformes mucinosas} (cerca de {#}%) e carcinoma de células escamosas {bem diferenciado|moderadamente diferenciado|pouco diferenciado} (cerca de {#}%), {com zonas de transição nítidas entre os componentes|com focos híbridos de células mucinosas no interior de ninhos escamosos}. A neoplasia infiltra {a submucosa|a muscular própria|até a subserosa|até a serosa|estruturas adjacentes (__)}.</p><p>{Coloração para mucina destaca o componente glandular e IHQ (p63/p40, 34βE12 e/ou CK5/6) confirma o componente escamoso.|Estudo complementar não realizado.} Invasão linfovascular {não identificada|presente}. Invasão perineural {não identificada|presente}. {Margens cirúrgicas livres|Margem comprometida (__)}.</p>
+@micro [Biópsia superficial / cautela] <p>Cortes histológicos de biópsia gástrica exibem proliferação de células escamosas malignas eosinofílicas{, associadas a focos de diferenciação glandular/mucinosa| sem componente glandular inequívoco neste fragmento superficial}. Caso o componente glandular não esteja representado na amostra superficial, considerar que a porção superficial do carcinoma adenoescamoso pode ser indistinguível de CEC puro.</p>
+@essencial Carcinoma gástrico com ambos os componentes distintos: adenocarcinoma e carcinoma de células escamosas
+@essencial Cada componente (glandular e escamoso) deve representar >= 25% do tumor
+@desejavel Coloração para mucina para destacar o componente de adenocarcinoma e IHQ (p63/p40, 34βE12, CK5/6) para confirmar extensão do componente escamoso
+@desejavel Exclusão de extensão distal de carcinoma adenoescamoso do esôfago inferior por correlação endoscópica/macroscópica
+@img est-adenoesc-transicao-caliciforme.jpg = Transição entre áreas escamosas puras (direita) e glândulas ricas em células caliciformes (esquerda) (OMS, Tumores Digestivos)
+@img est-adenoesc-misto.jpg = Coexistência de CEC pouco diferenciado (esquerda) e adenocarcinoma tubular bem diferenciado (direita) (OMS, Tumores Digestivos)
+@img est-adenoesc-zona-transicao.jpg = Zona de transição nítida entre adenocarcinoma tubular (acima) e lençol escamoso (abaixo) (OMS, Tumores Digestivos)
+@dif CEC gástrico puro com alteração adenoide/microcística = espaços pseudoglandulares sem glândulas verdadeiras nem mucina não fecham adenoescamoso
+@dif Adenocarcinoma com componente escamoso focal (< 25%) = não atinge o corte OMS de >= 25% de cada componente
+@dif Carcinoma adenoescamoso do esôfago inferior = mais comum; afastar extensão distal por anatomia/endoscopia
+@incompativel alteração adenoide ou microcística isolada sem adenocarcinoma verdadeiro = insuficiente para carcinoma adenoescamoso
+@incompativel componente escamoso ou glandular menor que 25% = não cumpre a definição da OMS de carcinoma adenoescamoso
+@nota? Neoplasia rara (< 0,4% dos cânceres gástricos), predominante em homens (média 62 anos; tamanho médio 60 mm). Metástases linfonodais derivam geralmente do componente de adenocarcinoma (mas podem conter escamoso ou ambos). Maior proporção do componente escamoso associa-se a pior prognóstico.
+## Diagnóstico
+Diagnóstico* : carcinoma adenoescamoso gástrico | Outro (especificar)
+Proporção : relatar % de adenocarcinoma e % de CEC (ambos >= 25%) | não quantificável em biópsia pequena
+Localização : cárdia | fundo | corpo | antro | piloro | não especificada
+Procedimento : biópsia endoscópica | gastrectomia parcial | gastrectomia total
+Profundidade : lâmina própria (pT1a) | submucosa (pT1b) | muscular própria (pT2) | subserosa (pT3) | serosa / peritônio visceral (pT4a) | estruturas adjacentes (pT4b)
+Marcadores realizados : mucina | p63/p40 | 34βE12 | CK5/6 | não realizados
+Margens : Margens livres | Margem comprometida (especificar) | Margens não avaliáveis
+@id oms-duodeno-adenoma-nao-ampular
+@titulo Duodeno · Adenoma não ampular
+@grupo Gastrointestinal
+@topo Duodeno
+@who dig6
+@cap Sem protocolo CAP: OMS 6ª ed. (digestivo)
+@sinoptico nao
+@diag Duodeno[ ({Localização})][, {Procedimento}] – {Diagnóstico}[ ({Subtipo})][. {Margem}].
+@micro [Tipo intestinal] <p>Cortes histológicos de mucosa duodenal não ampular revelam lesão epitelial glandular não invasiva, de padrão {tubular|tubuloviloso|viloso}, revestida por células colunares altas de diferenciação intestinal. Os núcleos são alongados, basais e pseudoestratificados, com nucléolos inconspícuos{, sem perda acentuada da polaridade (baixo grau)|, porém com maior complexidade arquitetural, estratificação e atipia nuclear acentuada (alto grau / pTis)}. {Células de Paneth, caliciformes ou endócrinas entremeadas|Discretas células caliciformes}. Ausência de invasão estromal nos cortes avaliados.</p><p>Mucosa duodenal adjacente {sem alterações significativas|com múltiplos focos adenomatosos em pregas mucosas (contexto sindrômico / PAF)}. Margem {livre|comprometida|não avaliável}.</p>
+@micro [Glândula pilórica / serrilhado] <p>Cortes histológicos de mucosa duodenal não ampular revelam lesão epitelial glandular não invasiva constituída por {glândulas tipo pilóricas densamente aglomeradas, revestidas por células cúbicas a colunares baixas com citoplasma espumoso em vidro fosco e núcleos redondos basais (adenoma da glândula pilórica)|vilosidades complexas com serrilhamento em fenda, criptas ectópicas e células colunares altas eosinofílicas (adenoma serrilhado tradicional)|arquitetura serrilhada com displasia (lesão serrilhada séssil com displasia)}. Observa-se displasia epitelial de {baixo grau|alto grau (pTis)}. Ausência de invasão estromal nos cortes avaliados.</p><p>Margem {livre|comprometida|não avaliável}.</p>
+@essencial Lesão mucosa séssil ou pediculada em localização duodenal não ampular
+@essencial Padrão tubular, glandular ou tubulopapilar compacto não invasivo com displasia epitelial
+@desejavel Diferenciação epitelial intestinal (CDX2+, MUC2+; coexpressão frequente CK7/CK20), pilórica (MUC6+ extenso, MUC5AC variável) ou padrão serrilhado (para subtipagem)
+@desejavel Pólipos adenomatosos com displasia de alto grau são estadiados como pTis
+@desejavel Na PAF, aplicar classificação de Spigelman (número, tamanho, histologia, grau de displasia) — não se aplica à polipose por MUTYH
+@img duo-adenoma-intestinal.jpg = Adenoma duodenal tipo intestinal de baixo grau: túbulos revestidos por células colunares altas com núcleos basais alongados e células de Paneth/caliciformes (OMS, Tumores Digestivos)
+@img duo-adenoma-pilorico.jpg = Adenoma da glândula pilórica duodenal: glândulas agrupadas com citoplasma claro/espumoso em vidro fosco e núcleos basais redondos (OMS, Tumores Digestivos)
+@img duo-adenoma-serrilhado.jpg = Adenoma serrilhado tradicional duodenal: vilosidades complexas com serrilhamento em fenda e criptas ectópicas (OMS, Tumores Digestivos)
+@subtipo Tipo intestinal = mais comum (9x mais frequente que PGA); padrão tubular ou tubuloviloso, CDX2+/MUC2+, via APC/WNT >> células colunares altas de diferenciação intestinal
+@subtipo Glândula pilórica (PGA) = predomina no duodeno proximal; citoplasma em vidro fosco, MUC6+/MUC5AC variável, mutações GNAS/KRAS >> glândulas tipo pilóricas densamente aglomeradas
+@subtipo Lesão serrilhada séssil com displasia = semelhante à contraparte colorretal; frequentemente associada a displasia/carcinoma >> arquitetura serrilhada com displasia
+@subtipo Adenoma serrilhado tradicional (TSA) = serrilhamento em fenda, criptas ectópicas e citoplasma eosinofílico >> vilosidades complexas com serrilhamento em fenda
+@dif Adenoma ampular = origina-se na superfície duodenal ou no canal da ampola de Vater
+@dif Adenocarcinoma invasivo em biópsia/citologia = atipia do alto grau pode ser indistinguível na citologia; invasão exige avaliação arquitetural tecidual
+@dif Metaplasia foveolar / heterotopia gástrica / hiperplasia de Brunner = sem arquitetura compactada displásica de adenoma
+@incompativel invasão estromal; desmoplasia infiltrativa = havendo invasão, classificar como adenocarcinoma duodenal não ampular
+@incompativel envolvimento da ampola de Vater = se a lesão estiver na papila ou canal ampular, usar neoplasia adenomatosa ampular
+@nota? Termo não recomendado pela OMS 6ª ed.: "adenoma da glândula de Brunner". Em casos esporádicos, lesões > 20 mm com displasia de alto grau na biópsia inicial indicam risco de progressão maligna. Na PAF (25% dos casos são sindrômicos), a classificação de Spigelman gradua a carga polipoide (não aplicável a MUTYH).
+## Diagnóstico
+Diagnóstico* : adenoma duodenal não ampular com displasia de baixo grau | adenoma duodenal não ampular com displasia de alto grau (pTis) | Outro (especificar)
+Subtipo : tipo intestinal | adenoma da glândula pilórica (PGA) | adenoma serrilhado tradicional (TSA) | lesão serrilhada séssil com displasia (SSL)
+Localização : duodeno proximal (D1/D2), não ampular | duodeno distal (D3/D4), não ampular | duodeno não ampular, SOE
+Procedimento : biópsia endoscópica | polipectomia | mucosectomia | dissecção endoscópica da submucosa (ESD) | ressecção cirúrgica
+Margem : Margem livre | Margem comprometida | Margem não avaliável
+
+@id oms-ampola-neoplasia-adenomatosa
+@titulo Ampola · Neoplasia adenomatosa ampular
+@grupo Gastrointestinal
+@topo Ampola
+@who dig6
+@cap Sem protocolo CAP: OMS 6ª ed. (digestivo)
+@sinoptico nao
+@diag Ampola de Vater[ ({Localização})][, {Procedimento}] – {Diagnóstico}[ ({Diferenciação})][. {Margem}].
+@micro [Adenoma ampular duodenal] <p>Cortes histológicos de mucosa da superfície duodenal da papila de Vater revelam neoplasia intraepitelial polipoide não invasiva, de padrão {tubular|tubuloviloso|viloso}, constituída predominantemente por células colunares altas de diferenciação {intestinal (núcleos alongados basais, eventualmente com células caliciformes, de Paneth ou endócrinas)|pilórica (citoplasma espumoso em vidro fosco)|mista}. Observa-se displasia epitelial de {baixo grau (polaridade preservada e nucléolos inconspícuos)|alto grau (complexidade arquitetural, estratificação nuclear acentuada, atipia e perda de polaridade — pTis)}. Ausência de invasão estromal nos cortes avaliados.</p><p>Margem {livre|comprometida|não avaliável}.</p>
+@micro [IAPN] <p>Cortes histológicos da cavidade intra-ampular (mais de 75% do volume confinado ao canal ampular) revelam neoplasia intraepitelial exofítica de padrão {papilar|tubulopapilar|tubular} não invasiva, revestida por epitélio de diferenciação {intestinal (núcleos alongados)|pancreatobiliar/gástrica (células cúbicas a colunares baixas com eixos fibrovasculares delicados)|mista intestinal e pancreatobiliar}. Observa-se displasia de {baixo grau|alto grau (pTis)|baixo e alto grau coexistentes (mais de 80% das IAPNs)}. Ausência de carcinoma invasivo nos cortes avaliados.</p><p>Margem {livre|comprometida|não avaliável}.</p>
+@essencial Neoplasia intraepitelial séssil ou pediculada macroscopicamente visível na superfície duodenal da ampola ou dentro do canal ampular
+@desejavel Padrão tubular, tubuloviloso, viloso ou papilar com epitélio displásico; diferenciação intestinal e/ou pancreatobiliar/gástrica (para subtipagem)
+@desejavel Na IAPN, > 75% do tumor fica confinado ao canal ampular (< 25% na superfície duodenal ou ductos extra-Oddi)
+@desejavel Displasia de alto grau é estadiada como pTis; havendo invasão, estadiar pelo componente invasivo
+@img amp-adenoma-baixo-grau.jpg = Adenoma ampular duodenal com displasia de baixo grau (tipo intestinal): células colunares altas com núcleos basais alongados e caliciformes (OMS, Tumores Digestivos)
+@img amp-adenoma-alto-grau.jpg = Adenoma ampular duodenal com displasia de alto grau: maior complexidade arquitetural, estratificação e perda de polaridade nuclear (OMS, Tumores Digestivos)
+@img amp-iapn-intestinal.jpg = Neoplasia papilar-tubular intra-ampular (IAPN) tipo intestinal: transição de baixo grau (esquerda) para alto grau (direita) (OMS, Tumores Digestivos)
+@subtipo Adenoma ampular duodenal = superfície duodenal da papila; maioria intestinal (CDX2+, MUC2+, MUC1-; CK7/CK20 comum) >> neoplasia intraepitelial polipoide na superfície duodenal da papila
+@subtipo IAPN = > 75% dentro do canal ampular; > 80% misturam baixo e alto grau; intestinal (CDX2+/MUC2+) ou pancreatobiliar (MUC1+/MUC5AC+/MUC6+), > 50% CK7+/CK20+ >> neoplasia intraepitelial exofítica preenchendo o canal ampular
+@dif IPMN / IPNB extra-Oddi = epicentro fora do esfíncter de Oddi, com extensão mínima ou ausente para a ampola
+@dif Carcinoma invasivo oculto = biópsias endoscópicas têm alta taxa de falso-negativo; ~75% das IAPNs ressecadas abrigam carcinoma invasivo
+@dif Atipia reativa (citologia) = distinção com baixo grau pode ser difícil; alto grau é citologicamente indistinguível de invasão
+@incompativel invasão inequívoca do estroma = havendo invasão, diagnosticar adenocarcinoma ampular e estadiar pelo componente invasivo
+@nota? Termo não recomendado pela OMS 6ª ed.: "neoplasia papilar pancreatobiliar não invasiva com displasia de baixo/alto grau". Em ressecções de IAPN, ~75% apresentam carcinoma invasivo (às vezes sutil); na ausência de invasão após ressecção completa, a sobrevida em 3 e 5 anos é de 100%. Na PAF, adenomas ampulares < 10 mm podem ser vigiados.
+## Diagnóstico
+Diagnóstico* : adenoma ampular duodenal de baixo grau | adenoma ampular duodenal de alto grau (pTis) | neoplasia papilar-tubular intra-ampular (IAPN) de baixo grau | neoplasia papilar-tubular intra-ampular (IAPN) de alto grau (pTis) | Outro (especificar)
+Localização : superfície duodenal da papila de Vater | canal intra-ampular (intra-Oddi, >75%) | ampular, SOE
+Diferenciação : intestinal | pancreatobiliar / gástrica | mista (intestinal e pancreatobiliar) | glândula pilórica (raro)
+Procedimento : biópsia endoscópica | ampulectomia | duodenopancreatectomia (Whipple)
+Margem : Margem livre | Margem comprometida | Margem não avaliável
+
+@id oms-duodeno-adenocarcinoma-nao-ampular
+@titulo Duodeno · Adenocarcinoma não ampular
+@grupo Gastrointestinal
+@topo Duodeno
+@who dig6
+@cap Small_Int 4.3.0.0 + OMS 6ª ed.
+@sinoptico nao
+@diag Duodeno não ampular[ ({Localização})][, {Procedimento}] – {Subtipo OMS}[, {Grau}][. {Profundidade}][. {Margens}].
+@micro [Adenocarcinoma tubular] <p>Cortes histológicos de parede duodenal sem envolvimento da ampola de Vater revelam neoplasia epitelial maligna infiltrativa constituída por glândulas tubulares irregulares em estroma desmoplásico. As células neoplásicas exibem {citoplasma claro a mucinoso apical tipo foveolar/pilórico e núcleos basais (padrão gástrico)|pequenas glândulas tubulares anguladas com epitélio cúbico a colunar baixo e núcleos arredondados pleomórficos sem pseudoestratificação (padrão pancreatobiliar)|epitélio colunar basofílico com núcleos alongados pseudoestratificados (padrão intestinal)|características mistas/híbridas}, de {baixo grau (G1/G2)|alto grau (G3)}. Invasão até {a lâmina própria|a submucosa|a muscular própria|a subserosa/tecido perimuscular|a serosa|estruturas adjacentes (__)}. Invasão linfovascular {não identificada|presente}. Invasão perineural {não identificada|presente}.</p><p>Ampola de Vater preservada macro e microscopicamente. Margens {livres|comprometidas (__)}. Linfonodos: {#} examinado(s), {livres|com metástase em __}.</p>
+@micro [Subtipo não tubular] <p>Cortes histológicos de parede duodenal sem envolvimento da ampola de Vater revelam neoplasia epitelial maligna infiltrativa caracterizada por {tiras e agrupamentos epiteliais flutuando em lagos de mucina extracelular (adenocarcinoma mucinoso)|lençóis sólidos de células grandes eosinofílicas com núcleos vesiculosos, nucléolos proeminentes e linfócitos infiltrantes tumorais aumentados (carcinoma medular)|células pouco coesas infiltrando isoladamente ou em cordões, com ou sem células em anel de sinete|lençóis de células grandes pouco coesas com perda de SMARCB1/INI1 se fenótipo rabdoide (carcinoma indiferenciado)|componentes glandular e escamoso (carcinoma adenoescamoso)}. Invasão até {a submucosa|a muscular própria|a subserosa|a serosa|estruturas adjacentes (__)}. Invasão linfovascular {não identificada|presente}. Invasão perineural {não identificada|presente}.</p><p>Ampola de Vater preservada. Margens {livres|comprometidas (__)}. Linfonodos: {#} examinado(s), {livres|com metástase em __}.</p>
+@essencial Neoplasia epitelial glandular em localização duodenal não ampular (ampola preservada macro e microscopicamente)
+@essencial Evidência inequívoca de invasão
+@desejavel IHQ para proteínas MMR e/ou MSI são exigidas (rastreio de síndrome de Lynch e seleção para imunoterapia anti-PD-1; 7,6-21,6% no delgado, 50-73% na doença celíaca)
+@desejavel Avaliação de ERBB2 (HER2) auxilia na seleção para terapia alvo (duodeno enriquecido em CDKN2A e ERBB2)
+@desejavel Recuperação de pelo menos 8 linfonodos examinados associa-se a melhor sobrevida (UICC TNM 9ª ed., 2025)
+@img duo-adeno-gastrico.jpg = Adenocarcinoma duodenal não ampular com histomorfologia gástrica: células colunares foveolares/pilóricas com citoplasma claro apical em estroma desmoplásico (OMS, Tumores Digestivos)
+@img duo-adeno-pancreatobiliar.jpg = Adenocarcinoma duodenal não ampular com histomorfologia pancreatobiliar: pequenas glândulas tubulares anguladas com núcleos arredondados pleomórficos (OMS, Tumores Digestivos)
+@img duo-adeno-intestinal.jpg = Adenocarcinoma duodenal não ampular com histomorfologia intestinal: glândulas amplas com epitélio basofílico e núcleos alongados pseudoestratificados (OMS, Tumores Digestivos)
+@subtipo Gástrico / pancreatobiliar (40-50%) = gástrico (MUC5AC+, MUC6+) e pancreatobiliar (MUC1+); sem diferença de sobrevida global entre subtipos tubulares no duodeno >> células colunares foveolares/pilóricas ou pequenas glândulas tubulares anguladas
+@subtipo Intestinal = menos frequente no duodeno; CDX2+, MUC2+; aspecto colorretal >> glândulas com núcleos alongados pseudoestratificados
+@subtipo Misto = quase metade exibe histomorfologia e imunofenótipo mistos >> características mistas/híbridas
+@subtipo Mucinoso = tiras e grupos epiteliais flutuando em lagos de mucina extracelular >> lagos de mucina extracelular
+@subtipo Medular = lençóis sólidos com TILs aumentados; fortemente ligado a MSI-H / MMR-d >> lençóis sólidos de células grandes eosinofílicas com linfócitos infiltrantes
+@subtipo Indiferenciado = inclui fenótipo rabdoide com perda nuclear de SMARCB1/INI1 >> lençóis de células grandes pouco coesas
+@dif Adenocarcinoma ductal pancreático infiltrando o duodeno = pode colonizar a mucosa duodenal e simular adenoma ou primário; definir epicentro por macroscopia, clínica e imagem
+@dif Adenocarcinoma ampular = apresenta envolvimento macroscópico ou microscópico da ampola de Vater
+@incompativel envolvimento macro ou microscópico da ampola = havendo envolvimento ampular, usar adenocarcinoma ampular
+@incompativel ausência de invasão estromal = sem invasão, classificar como adenoma duodenal não ampular com displasia de alto grau (pTis)
+@nota? O subtipo tubular (intestinal, gástrico ou pancreatobiliar) não se associa significativamente à sobrevida global no adenocarcinoma duodenal não ampular. Rastreio de MMR/MSI e avaliação de ERBB2 (HER2) são recomendados conforme contexto clínico. Estadiamento pelo UICC TNM 9ª ed. (2025).
+## Diagnóstico
+Diagnóstico* : adenocarcinoma duodenal não ampular | Outro (especificar)
+Subtipo OMS* : adenocarcinoma tubular, padrão gástrico | adenocarcinoma tubular, padrão pancreatobiliar | adenocarcinoma tubular, padrão intestinal | adenocarcinoma tubular, padrão misto | adenocarcinoma tubular, SOE | adenocarcinoma mucinoso | carcinoma pouco coeso / em anel de sinete | carcinoma medular | carcinoma adenoescamoso | carcinoma indiferenciado | carcinoma indiferenciado rabdoide (SMARCB1/INI1)
+Grau : G1, bem diferenciado | G2, moderadamente diferenciado | G3, pouco diferenciado | não aplicável
+Localização : primeira/segunda porção (D1/D2), não ampular | terceira/quarta porção (D3/D4), não ampular | duodeno não ampular, SOE
+Procedimento : biópsia endoscópica | ressecção segmentar | duodenopancreatectomia (Whipple)
+Profundidade : lâmina própria (pT1a) | submucosa (pT1b) | muscular própria (pT2) | subserosa / tecido perimuscular (pT3) | serosa / órgãos adjacentes (pT4)
+Margens : Margens livres | Margem comprometida (especificar) | Margens não avaliáveis
+
+@id oms-ampola-adenocarcinoma
+@titulo Ampola · Adenocarcinoma ampular
+@grupo Gastrointestinal
+@topo Ampola
+@who dig6
+@cap Ampulla of Vater + OMS 6ª ed.
+@sinoptico nao
+@diag Ampola de Vater[ ({Localização})][, {Procedimento}] – {Subtipo OMS}[, {Grau}][. Tamanho invasivo: {# cm}][. {Profundidade}][. {Margens}].
+@micro [Tubular (intestinal / pancreatobiliar / misto)] <p>Cortes histológicos de ampola de Vater revelam neoplasia epitelial maligna infiltrativa com epicentro ampular ({intra-ampular — associado a IAPN|intra-ampular — origem ductal plana|periampular duodenal — superfície duodenal da papila|ampular SOE}), constituída por {glândulas de células colunares altas com núcleos alongados pseudoestratificados, lembrando adenocarcinoma colônico (tipo intestinal)|pequenas glândulas tubulares amplamente separadas por estroma desmoplásico, revestidas por camada única de células cúbicas a colunares baixas pleomórficas sem pseudoestratificação relevante (tipo pancreatobiliar/gástrico)|componentes distintos intestinais e pancreatobiliares ou glândulas híbridas/ambíguas (tipo misto/híbrido, predomínio __)}, de {baixo grau (G1/G2)|alto grau (G3)}. Lesão precursora {ausente|adenoma ampular duodenal|IAPN}. Invasão até {ampola/esfíncter de Oddi|submucosa duodenal|muscular própria duodenal|pâncreas (<=0,5 cm)|pâncreas (>0,5 cm)|tecido peripancreático/periduodenal|serosa duodenal|estruturas adjacentes (__)}. Invasão linfovascular {não identificada|presente}. Invasão perineural {não identificada|presente}.</p><p>Margens {livres|comprometidas (__)}. Linfonodos: {#} examinado(s), {livres|com metástase em __}.</p>
+@micro [Subtipo não tubular] <p>Cortes histológicos de ampola de Vater revelam neoplasia epitelial maligna infiltrativa com epicentro ampular, caracterizada por {tiras e agrupamentos epiteliais flutuando em lagos de mucina extracelular representando mais de 50% do tumor (mucinoso)|grandes nódulos sinciciais de bordas expansivas com infiltrado inflamatório tipo Crohn (medular)|células pouco coesas infiltrando isoladamente ou em pequenos cordões, com células em anel de sinete ao menos focais (pouco coeso)|componentes glandular e escamoso com mais de 30% escamoso (adenoescamoso)|lençóis sólidos / células gigantes tipo osteoclasto CD68+ / fenótipo rabdoide com perda de SMARCB1/INI1 (indiferenciado)}. Invasão linfovascular {não identificada|presente}. Invasão perineural {não identificada|presente}.</p><p>Margens {livres|comprometidas (__)}. Linfonodos: {#} examinado(s), {livres|com metástase em __}.</p>
+@essencial Neoplasia epitelial glandular em localização ampular (epicentro documentado na ampola de Vater)
+@essencial Evidência inequívoca de invasão
+@desejavel Documentar o tamanho do componente invasivo (fator prognóstico emergente independente) e o compartimento de origem (intra-ampular IAPN/ductal, periampular duodenal ou SOE)
+@desejavel Painel MUC1, MUC2, CDX2 e CK20 auxilia na subtipagem tubular (intestinal: MUC2+/CDX2+; pancreatobiliar/gástrico: MUC1+), lembrando que ~40% são mistos e até 30% permanecem híbridos (tubular SOE)
+@desejavel IHQ de MMR ou PCR para MSI (10-15% MMR-deficientes) para rastreio hereditário e imunoterapia anti-PD-L1; NGS em doença avançada (ALK, FGFR2, NRG1, NTRK, RET, ROS1, BRAF, BRCA1/2, KRAS, PALB2, ERBB2)
+@img amp-adeno-misto.jpg = Adenocarcinoma tubular ampular misto: predomínio intestinal (direita e inferior) com transição para fenótipo gastropancreatobiliar (superior esquerdo) (OMS, Tumores Digestivos)
+@img amp-adeno-pancreatobiliar.jpg = Adenocarcinoma ampular tipo pancreatobiliar: pequenas glândulas tubulares dispersas em estroma desmoplásico (OMS, Tumores Digestivos)
+@img amp-adeno-mucinoso.jpg = Adenocarcinoma mucinoso da ampola: tiras e agrupamentos de epitélio neoplásico flutuando em lagos de mucina estromal (OMS, Tumores Digestivos)
+@subtipo Intestinal = núcleos alongados pseudoestratificados; MUC2+/CDX2+; pode coexpressar CK7/CK20 >> glândulas de células colunares altas com núcleos alongados pseudoestratificados
+@subtipo Pancreatobiliar / gástrico = pequenas glândulas em desmoplasia, pleomórficas; MUC1+ (gástrico agrupado aqui) >> pequenas glândulas tubulares amplamente separadas por estroma desmoplásico
+@subtipo Misto / híbrido = ~40% dos casos; até 30% permanecem ambíguos mesmo com IHQ (tubular SOE) >> componentes distintos intestinais e pancreatobiliares ou glândulas híbridas/ambíguas
+@subtipo Mucinoso = > 50% de mucina extracelular estromal; raramente coloide puro >> lagos de mucina extracelular representando mais de 50% do tumor
+@subtipo Pouco coeso / anel de sinete = infiltração isolada/cordões; diferenciar de raras células flutuando na mucina >> células pouco coesas infiltrando isoladamente ou em pequenos cordões
+@subtipo Medular = ~3%; sincicial com infiltrado tipo Crohn; ligado a MSI-H e PD-L1 >> grandes nódulos sinciciais de bordas expansivas
+@subtipo Adenoescamoso = raro (~1%); > 30% componente escamoso (p63+/p40+); relatar mesmo focos menores >> componentes glandular e escamoso com mais de 30% escamoso
+@subtipo Indiferenciado = sólido, osteoclasto-like (gigantes CD68+) ou rabdoide (perda SMARCB1/INI1) >> lençóis sólidos / células gigantes tipo osteoclasto CD68+ / fenótipo rabdoide
+@dif Carcinoma pancreático ou de colédoco distal = definir epicentro por dissecção anatômica cuidadosa para excluir invasão secundária da ampola
+@dif Carcinoma duodenal não ampular = ausência de envolvimento ampular define origem duodenal não ampular
+@dif Carcinoma escamoso puro metastático = lesão puramente escamosa na ampola deve levantar suspeita de metástase
+@incompativel epicentro fora da ampola = se no duodeno sem envolver ampola, usar adenocarcinoma não ampular; se no pâncreas/colédoco, usar protocolo correspondente
+@nota? Estadiamento pelo UICC TNM 9ª ed. (2025) e AJCC v9. Sobrevida global em 5 anos ~55% (40-70%); metástase linfonodal é o fator prognóstico independente mais forte (até 60% dos casos). Relatar sempre o tamanho do componente invasivo e status de MMR/MSI.
+## Diagnóstico
+Diagnóstico* : adenocarcinoma ampular | Outro (especificar)
+Subtipo OMS* : adenocarcinoma tubular, tipo intestinal | adenocarcinoma tubular, tipo pancreatobiliar / gástrico | adenocarcinoma tubular com características mistas / híbridas | adenocarcinoma tubular, SOE | adenocarcinoma mucinoso | carcinoma pouco coeso / anel de sinete | carcinoma medular | carcinoma adenoescamoso | carcinoma indiferenciado | carcinoma indiferenciado com células gigantes tipo osteoclasto | carcinoma indiferenciado rabdoide (SMARCB1/INI1)
+Grau : G1, bem diferenciado | G2, moderadamente diferenciado | G3, pouco diferenciado | não aplicável
+Localização : intra-ampular (associado a IAPN) | intra-ampular (origem ductal plana) | periampular duodenal (superfície duodenal da papila) | ampular, SOE
+Procedimento : biópsia endoscópica | ampulectomia | duodenopancreatectomia (Whipple)
+Profundidade : ampola / esfíncter de Oddi (pT1a) | invasão periesfincteriana / submucosa duodenal (pT1b) | muscular própria duodenal (pT2) | pâncreas <=0,5 cm (pT3a) | pâncreas >0,5 cm / tecido peripancreático ou periduodenal / serosa duodenal (pT3b) | tronco celíaco / AMS / artéria hepática comum (pT4)
 Margens : Margens livres | Margem comprometida (especificar) | Margens não avaliáveis
 @id ampola-adenocarcinoma
 @titulo Ampola de Vater · Carcinoma
 @grupo Gastrointestinal
 @topo Ampola de Vater
-@cap Ampulla 4.3.0.0
+@who dig6
+@cap Ampulla 4.3.0.0 + OMS 6ª ed.
 @fonte Word oficial do CAP
 @micro [Tipo intestinal] <p>Cortes histológicos de ampola de Vater revelam neoplasia epitelial maligna composta por glândulas e túbulos revestidos por células colunares altas, com núcleos alongados, pseudoestratificados, de cromatina grosseira, {com|sem} necrose luminal. O estroma é {desmoplásico|escasso}. A neoplasia infiltra {a ampola e o esfíncter de Oddi|a submucosa duodenal|o pâncreas|o tecido peripancreático}. Origem em {lesão precursora (__)|sem lesão precursora identificada}.</p><p>Invasão linfovascular {não identificada|presente}. Invasão perineural {não identificada|presente}. Margens cirúrgicas {livres de neoplasia|comprometidas (__)}. Linfonodos: {#} examinado(s), {todos livres de metástase|com metástase em __}.</p>
 @micro [Tipo pancreatobiliar] <p>Cortes histológicos de ampola de Vater revelam neoplasia epitelial maligna composta por glândulas pequenas, irregulares, revestidas por células cuboides com núcleos arredondados e nucléolo visível. O estroma é desmoplásico. A neoplasia infiltra {a ampola e o esfíncter de Oddi|a parede duodenal|o pâncreas|o tecido peripancreático}.</p><p>Invasão linfovascular {não identificada|presente}. Invasão perineural {não identificada|presente}. Margens cirúrgicas {livres de neoplasia|comprometidas (__)}. Linfonodos: {#} examinado(s), {todos livres de metástase|com metástase em __}.</p>
@@ -5754,19 +6009,25 @@ Margens : Margens livres | Margem comprometida (especificar) | Margens não aval
 @essencial Carcinoma da ampola: definir o tipo (intestinal, pancreatobiliar, misto) e o tipo histológico e grau, pois mudam o prognóstico.
 @essencial Documentar a extensão: esfíncter de Oddi, parede duodenal, pâncreas e tecido peripancreático.
 @essencial Relatar lesão precursora (adenoma ou neoplasia papilar-tubular intra-ampular) quando houver.
+@essencial Critério OMS 6ª ed.: epicentro documentado na ampola de Vater (duodenal ampular, intra-ampular associado a IAPN, ductal ampular ou ampular SOE).
 @desejavel IHQ para o tipo quando duvidoso: CDX2 e CK20 (intestinal) e CK7 (pancreatobiliar); MUC1.
 @desejavel Perfil de reparo de DNA (MMR).
+@desejavel OMS 6ª ed.: ~40% são mistos/híbridos (até 30% permanecem híbridos mesmo com IHQ, classificados como tubular SOE); carcinomas gástricos são agrupados com pancreatobiliares; medir e relatar o tamanho do componente invasivo; NGS em doença avançada (ALK, FGFR2, NRG1, NTRK, RET, ROS1, BRAF, BRCA1/2, KRAS, PALB2, ERBB2); TNM 9ª ed. (UICC/AJCC).
 @subtipo Intestinal = glândulas colunares com núcleos alongados >> glândulas revestidas por células colunares altas de núcleos alongados e pseudoestratificados
 @subtipo Pancreatobiliar = glândulas pequenas com desmoplasia >> glândulas pequenas revestidas por células cuboides de núcleos arredondados, em estroma desmoplásico
 @subtipo Mista = componentes dos dois tipos >> glândulas de aspecto intestinal e pancreatobiliar
+@subtipo Mucinoso = > 50% de mucina extracelular estromal (raramente coloide puro) >> glândulas e tiras epiteliais flutuando em lagos de mucina estromal
+@subtipo Medular = ~3%; sincicial com infiltrado tipo Crohn, ligado a MSI-H e PD-L1 >> grandes nódulos sinciciais com infiltrado inflamatório tipo Crohn
+@subtipo Adenoescamoso = raro (~1%); > 30% de componente escamoso (p63+/p40+) >> componentes glandular e escamoso
+@subtipo Indiferenciado = sólido, células gigantes tipo osteoclasto (CD68+) ou rabdoide (perda SMARCB1/INI1) >> células pouco coesas ou gigantes multinucleadas CD68+
 @dif Carcinoma de duodeno = epicentro na mucosa duodenal, fora da ampola
 @dif Carcinoma de pâncreas ou colédoco = centro na cabeça pancreática ou no ducto, sem lesão ampular
 @dif Adenoma da ampola com displasia = sem invasão do estroma
 ## Espécime
 Procedimento* : Ampulectomia | Duodenopancreatectomia (cirurgia de Whipple) | Outro (especificar) | Não especificado
 ## Tumor
-Sítio do tumor* : Intra-ampular | (Peri)ampular-duodenal (originado da superfície duodenal da papila) | Misto intra-ampular e (peri)ampular-duodenal, SOE | Outro (especificar) | Não pode ser determinado | Não especificado
-Tipo histológico* : Adenocarcinoma, tipo pancreatobiliar | Adenocarcinoma, tipo intestinal | Adenocarcinoma com características mistas (tipos pancreatobiliar e intestinal) | Adenocarcinoma, SOE | Adenocarcinoma originado em neoplasia papilar-tubular intra-ampular (IAPN) | Adenocarcinoma mucinoso | Carcinoma pouco coeso | Carcinoma de células em anel de sinete | Carcinoma medular | Carcinoma adenoescamoso | Carcinoma neuroendócrino de grandes células | Carcinoma neuroendócrino de células pequenas | Carcinoma indiferenciado, SOE | Neoplasia mista neuroendócrina e não neuroendócrina (MiNEN) (especificar os componentes) |  | Outro tipo histológico não listado (especificar) | Carcinoma, SOE
+Sítio do tumor* : Intra-ampular | Intra-ampular (associado a IAPN) | Intra-ampular (origem ductal plana) | (Peri)ampular-duodenal (originado da superfície duodenal da papila) | Misto intra-ampular e (peri)ampular-duodenal, SOE | Ampular, SOE | Outro (especificar) | Não pode ser determinado | Não especificado
+Tipo histológico* : Adenocarcinoma, tipo pancreatobiliar | Adenocarcinoma tubular, tipo pancreatobiliar / gástrico (OMS 6ª ed.) | Adenocarcinoma, tipo intestinal | Adenocarcinoma com características mistas (tipos pancreatobiliar e intestinal) | Adenocarcinoma tubular com características híbridas / ambíguas (tubular SOE) | Adenocarcinoma, SOE | Adenocarcinoma originado em neoplasia papilar-tubular intra-ampular (IAPN) | Adenocarcinoma mucinoso | Carcinoma pouco coeso | Carcinoma de células em anel de sinete | Carcinoma medular | Carcinoma adenoescamoso | Carcinoma neuroendócrino de grandes células | Carcinoma neuroendócrino de células pequenas | Carcinoma indiferenciado, SOE | Carcinoma indiferenciado com células gigantes tipo osteoclasto | Carcinoma indiferenciado com fenótipo rabdoide (SMARCB1/INI1) | Neoplasia mista neuroendócrina e não neuroendócrina (MiNEN) (especificar os componentes) |  | Outro tipo histológico não listado (especificar) | Carcinoma, SOE
 ?se Tipo histológico = Carcinoma, SOE
 Comentário sobre o tipo histológico : ___
 Grau histológico* : G1, bem diferenciado | G2, moderadamente diferenciado | G3, pouco diferenciado | Outro (especificar) | GX, não pode ser avaliado | Não aplicável
@@ -5817,7 +6078,7 @@ pM : Não aplicável - pM não pode ser determinado a partir do(s) espécime(s) 
 ## Achados adicionais
 Achados adicionais :: Nenhum identificado | Displasia/adenoma | Outro (especificar)
 ## Estudos especiais
-Estudos auxiliares : Especificar | Não realizado
+Estudos auxiliares : Especificar | Não realizado | MMR/MSI | Painel MUC1/MUC2/CDX2/CK7/CK20 | SMARCB1/INI1 (se fenótipo rabdoide) | NGS (doença avançada)
 ## Comentários
 Comentários : ___
 
@@ -6574,26 +6835,34 @@ Comentários : ___
 @titulo Intestino delgado · Carcinoma
 @grupo Gastrointestinal
 @topo Intestino delgado
-@cap Small_Int 4.3.0.0
+@who dig6
+@cap Small_Int 4.3.0.0 + OMS 6ª ed.
 @fonte Word oficial do CAP
 @micro [Adenocarcinoma] <p>Cortes histológicos de {duodeno|jejuno|íleo} revelam neoplasia epitelial maligna composta por glândulas irregulares e fusionadas, revestidas por células colunares com núcleos alongados, pseudoestratificados, de cromatina grosseira, {com|sem} necrose luminal, em estroma desmoplásico. A neoplasia mede {#cm} e infiltra {a submucosa|a muscular própria|a subserosa|a serosa|o tecido peripancreático|estruturas adjacentes (__)}. Mucosa adjacente {sem alterações|com adenoma|com doença de Crohn|com doença celíaca}. Invasão linfovascular {não identificada|presente}. Invasão perineural {não identificada|presente}. Margens cirúrgicas {livres de neoplasia|comprometidas (__)}. Linfonodos: {#} examinado(s), {todos livres de metástase|com metástase em __}.</p>
 @micro [Mucinoso ou células em anel de sinete] <p>Cortes histológicos de {duodeno|jejuno|íleo} revelam neoplasia epitelial maligna composta por {glândulas e células flutuando em lagos de mucina|células com vacúolo mucinoso que desloca o núcleo, isoladas e em pequenos grupos}. A neoplasia mede {#cm} e infiltra {a submucosa|a muscular própria|a subserosa|a serosa}. Invasão linfovascular {não identificada|presente}. Invasão perineural {não identificada|presente}. Margens cirúrgicas {livres de neoplasia|comprometidas (__)}. Linfonodos: {#} examinado(s), {todos livres de metástase|com metástase em __}.</p>
 @micro [Outro tipo] <p>Cortes histológicos de {duodeno|jejuno|íleo} revelam neoplasia {com diferenciação escamosa e glandular|composta por células pouco coesas|pouco diferenciada, com componente neuroendócrino|__}. A neoplasia mede {#cm} e infiltra {a submucosa|a muscular própria|a subserosa|a serosa}. Invasão linfovascular {não identificada|presente}. Invasão perineural {não identificada|presente}. Margens cirúrgicas {livres de neoplasia|comprometidas (__)}. Linfonodos: {#} examinado(s), {todos livres de metástase|com metástase em __}.</p>
 @essencial Tipo histológico e grau; tamanho; profundidade (submucosa, muscular própria, subserosa, serosa, estruturas vizinhas).
 @essencial Margens (proximal, distal, mesentérica/radial) e linfonodos.
+@essencial OMS 6ª ed. (duodeno não ampular): ausência macroscópica e microscópica de envolvimento da ampola de Vater define origem não ampular em tumores próximos à papila.
 @desejavel Perfil de reparo de DNA (MMR): relevante em doença de Crohn ou celíaca e Lynch.
 @desejavel Precursor: adenoma, displasia em Crohn/celíaca.
+@desejavel OMS 6ª ed.: subtipagem do adenocarcinoma tubular duodenal (gástrico MUC5AC+/MUC6+, pancreatobiliar MUC1+, intestinal CDX2+/MUC2+, misto) não tem impacto independente na sobrevida global; corte prognóstico de 8 linfonodos examinados; avaliar ERBB2 (HER2) e MMR/MSI; TNM 9ª ed. (UICC 2025).
 @subtipo Mucinoso = mais de 50% de mucina >> glândulas e células flutuando em lagos de mucina
 @subtipo Células em anel de sinete = vacúolo mucinoso >> células isoladas com vacúolo que desloca o núcleo
 @subtipo Medular = lâminas sincícias com infiltrado linfoide >> lâminas de células com abundante infiltrado linfocitário
+@subtipo Padrão gástrico (duodeno) = células colunares foveolares/pilóricas; MUC5AC+/MUC6+ >> células colunares foveolares/pilóricas com citoplasma claro apical
+@subtipo Padrão pancreatobiliar (duodeno) = pequenas glândulas tubulares anguladas; MUC1+ >> pequenas glândulas tubulares anguladas com núcleos pleomórficos
+@subtipo Padrão intestinal (duodeno) = aspecto colorretal; CDX2+/MUC2+ >> núcleos alongados pseudoestratificados
+@subtipo Indiferenciado rabdoide = perda nuclear de SMARCB1/INI1 >> lençóis de células grandes pouco coesas eosinofílicas
 @dif Metástase de adenocarcinoma de cólon, pâncreas ou pulmão = sem lesão precursora, CDX2 e CK7 ajudam
 @dif GIST = fusiforme, DOG1 e KIT positivos
 @dif Linfoma = células linfoides, CD45 positivo
+@dif Adenocarcinoma ampular = envolvimento macroscópico ou microscópico da ampola de Vater
 ## Espécime
 Procedimento* : Ressecção segmentar | Ressecção ileocólica | Duodenopancreatectomia (cirurgia de Whipple) | Outro (especificar) | Não especificado
 ## Tumor
-Sítio do tumor* : Duodeno | Jejuno | Íleo | Intestino delgado, SOE | Outro (especificar)
-Tipo histológico* : Adenocarcinoma, SOE | Adenocarcinoma mucinoso (mais de 50% mucinoso) | Carcinoma pouco coeso | Carcinoma de células em anel de sinete | Carcinoma medular | Carcinoma adenoescamoso | Carcinoma de células escamosas | Carcinoma neuroendócrino de grandes células | Carcinoma neuroendócrino de células pequenas | Carcinoma neuroendócrino (pouco diferenciado) | Neoplasia mista neuroendócrina e não neuroendócrina (MiNEN) (especificar os componentes) |  | Carcinoma indiferenciado, SOE | Outro tipo histológico não listado (especificar)
+Sítio do tumor* : Duodeno | Duodeno não ampular (primeira/segunda porção) | Duodeno não ampular (terceira/quarta porção) | Jejuno | Íleo | Intestino delgado, SOE | Outro (especificar)
+Tipo histológico* : Adenocarcinoma, SOE | Adenocarcinoma tubular, padrão gástrico | Adenocarcinoma tubular, padrão pancreatobiliar | Adenocarcinoma tubular, padrão intestinal | Adenocarcinoma tubular, padrão misto | Adenocarcinoma mucinoso (mais de 50% mucinoso) | Carcinoma pouco coeso | Carcinoma de células em anel de sinete | Carcinoma medular | Carcinoma adenoescamoso | Carcinoma de células escamosas | Carcinoma neuroendócrino de grandes células | Carcinoma neuroendócrino de células pequenas | Carcinoma neuroendócrino (pouco diferenciado) | Neoplasia mista neuroendócrina e não neuroendócrina (MiNEN) (especificar os componentes) |  | Carcinoma indiferenciado, SOE | Carcinoma indiferenciado com fenótipo rabdoide (SMARCB1/INI1) | Outro tipo histológico não listado (especificar)
 ?se Tipo histológico = Outro tipo histológico não listado (especificar)
 Comentário sobre o tipo histológico : ___
 Grau histológico* : G1, bem diferenciado | G2, moderadamente diferenciado | G3, pouco diferenciado | G4, indiferenciado | Outro (especificar) | GX, não pode ser avaliado | Não aplicável
@@ -6636,9 +6905,9 @@ Sufixo T : Não aplicável | (m) múltiplos tumores primários sincrônicos em u
 pN* : pN não atribuído (nenhum linfonodo enviado ou encontrado) | pN não atribuído (não pode ser determinado com base nas informações patológicas disponíveis) | pN0 = Sem metástase em linfonodo regional | pN1 = Metástase em um ou dois linfonodos regionais | pN2 = Metástase em três ou mais linfonodos regionais
 pM : Não aplicável - pM não pode ser determinado a partir do(s) espécime(s) enviado(s) | pM1 = Metástase à distância
 ## Achados adicionais
-Achados adicionais :: Nenhum identificado | Adenoma(s) | Doença de Crohn | Doença celíaca | Outro(s) pólipo(s) (especificar o(s) tipo(s)) | Outro (especificar)
+Achados adicionais :: Nenhum identificado | Adenoma(s) | Doença de Crohn | Doença celíaca | Metaplasia foveolar gástrica / heterotopia gástrica | Agregados linfoides tipo Crohn | Outro(s) pólipo(s) (especificar o(s) tipo(s)) | Outro (especificar)
 ## Estudos especiais
-Estudos auxiliares : Especificar | Não realizado
+Estudos auxiliares : Especificar | Não realizado | MMR/MSI | ERBB2 (HER2) | Painel MUC5AC/MUC6/MUC1/CDX2/MUC2 | SMARCB1/INI1 (se fenótipo rabdoide)
 ## Comentários
 Comentários : ___
 
@@ -10341,6 +10610,6 @@ Especificar o marcador e os resultados (repetir até 20 vezes) (IHQ de PD-L1) : 
 ## Comentários
 Comentários : ___
 </script>
-<script src="entrada-3.2.0.js"></script>
+<script src="entrada-3.3.0.js"></script>
 </body>
 </html>
